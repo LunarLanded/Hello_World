@@ -16,10 +16,11 @@ hand cannot say anything precise about six different kinds of failure.
 Each dial page carries its indicators, sources, band definitions, and the
 conditions that would move it back.
 
-> **Bands drafted, not yet calibrated**
+> **Bands are a v0.1 draft**
 >
-> All six dials now carry full 0–100 band definitions with historical
-> anchors. What remains is **calibration**: scoring the ten fixed historical
-> dates by hand and rewriting whatever bands land in the wrong places. Until
-> that is done the bands are a draft, and anchors marked *verify at
-> calibration* have not been checked against primary sources.
+> All six dials carry full 0–100 band definitions with historical anchors,
+> and the nine historical test dates have been scored against them (see
+> [Calibration](../calibration.md)). Anchors marked *verify at calibration*
+> were checked against primary sources while scoring the first reading; what
+> that found is recorded in each reading's rationale rather than by editing the
+> band text, because changing a band means a new method version.

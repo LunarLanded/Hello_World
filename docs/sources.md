@@ -33,7 +33,7 @@ Seven verified open endpoints, no keys, bodies checked:
 | **NASA GISTEMP** CSV | temperature anomaly | monthly anomalies from **1880** — the backfill comes free |
 | **Our World in Data** CSV | emissions | full historical series |
 | **Federal Register** API | policy reversibility, pardons/clemency | 8,560 presidential documents, paginated |
-| **WHO GHO** OData | outbreaks | open OData, real indicator catalogue |
+| **WHO Disease Outbreak News** feed | outbreaks | every bulletin since 2015, paged; the endpoint is undocumented (handler `who_gho`, re-pointed from WHO's GHO catalogue on 2026-10-05) |
 | **Epoch AI** CSV | compute, concentration ×3 | carries `Training compute (FLOP)` + `Publication date` |
 | **CourtListener** API v4 | judicial constraint | 29,881 results on a test query, no auth (2026-09); a free token required since 2026-11 |
 | **US Press Freedom Tracker** API | press freedom | structured incidents — arrests, denied credentials |

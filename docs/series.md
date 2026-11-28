@@ -1984,6 +1984,11 @@ sub-index.**
 
 ## What would make this a real trend line
 
-Per-month API paging for the five point-in-time sources, so nuclear, biological,
-democratic integrity and coordination stop being straight lines between four
-hand-placed points. Until then this is a scaffold with two live wires in it.
+This section used to say that paging the point-in-time sources month by month
+would get there. That paging has since run for three sources, and the result is
+written up above: it produced one genuine sub-index measurement and showed that
+wiring a series straight into a dial goes wrong on the months nobody chose as
+an anchor. Nuclear, biological, democratic integrity and coordination are still
+straight lines between hand-placed points. What would move them now is better
+sources and human coding, not more paging. Until then this is a scaffold with
+two live wires in it.
