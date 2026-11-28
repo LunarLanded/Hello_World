@@ -1,6 +1,6 @@
 # Method
 
-Method version **v0.1 — draft, uncalibrated**. Source of truth is
+Method version **v0.1 — draft**, tested against nine historical dates (see [Calibration](calibration.md)). Source of truth is
 [`method/v0.1/rubric.yml`](https://github.com/LunarLanded/Hello_World/blob/main/method/v0.1/rubric.yml).
 This page is a reading of that file; where they disagree, the file wins.
 

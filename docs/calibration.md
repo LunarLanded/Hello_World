@@ -144,6 +144,6 @@ that month. Nothing was machine-ingested; these are hand readings against the
 public historical record, and they carry the biases of a single scorer, which is
 what the [adversarial reviewer](method.md#integrity-rules) is for.
 
-The annual 2015–2026 series is **not** included — that is Phase 2 backfill, and
-its recent end falls past the point where it can be scored without primary-source
-checking.
+The monthly 2015–2026 series is not part of this table. It was built in Phase 2
+and is described, with what its data can and cannot show, in
+[Series](series.md).

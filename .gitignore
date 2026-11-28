@@ -1,7 +1,3 @@
-# MkDocs build output
-site/
-.cache/
-
 # Python
 __pycache__/
 *.py[cod]
