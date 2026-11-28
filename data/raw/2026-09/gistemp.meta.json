@@ -1,0 +1,10 @@
+{
+  "source_id": "gistemp",
+  "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+  "status": 200,
+  "content_type": "text/csv",
+  "fetched_at": "2026-09-12T15:56:55+00:00",
+  "sha256": "c9ce0750ca93a8241c42fe86cd5bf54d07b28b21ae650b0ae49a206907018cd9",
+  "bytes": 12887,
+  "handler_version": "1"
+}

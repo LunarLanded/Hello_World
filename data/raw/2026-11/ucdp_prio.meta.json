@@ -1,0 +1,10 @@
+{
+  "source_id": "ucdp_prio",
+  "url": "https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261-csv.zip",
+  "status": 200,
+  "content_type": "application/x-zip-compressed",
+  "fetched_at": "2026-11-19T08:35:15+00:00",
+  "sha256": "5f951743222964674a446e32a5a871077b29bd13349588d85fc59953d89c878a",
+  "bytes": 45955,
+  "handler_version": "1"
+}

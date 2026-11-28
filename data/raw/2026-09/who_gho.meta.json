@@ -1,0 +1,10 @@
+{
+  "source_id": "who_gho",
+  "url": "https://ghoapi.azureedge.net/api/Indicator",
+  "status": 200,
+  "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
+  "fetched_at": "2026-09-12T15:56:58+00:00",
+  "sha256": "caaa85e54fa68d42e080222c69e1d1dd484dd4c22dc763f86fb18fa90ece61e6",
+  "bytes": 414703,
+  "handler_version": "1"
+}

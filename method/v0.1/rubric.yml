@@ -1,0 +1,636 @@
+# ---------------------------------------------------------------------------
+# Hello_World — scoring rubric
+# Method version: v0.1 (DRAFT — not calibrated, not for use)
+#
+# Scale: every dial scores 0-100, higher is worse.
+# Midnight (100) = loss of the capacity to correct course. NOT extinction.
+#
+# Bands are the instrument. Nothing is scored by feel: a dial's score is the
+# band whose written definition the evidence satisfies, positioned within the
+# band by the listed indicators. If two people reading the same evidence land
+# in different bands, the band definition is buggy — fix the definition, do
+# not split the difference.
+# ---------------------------------------------------------------------------
+
+version: "0.1"
+status: draft
+midnight_definition: >
+  The point past which the system can no longer notice it is going the wrong
+  way and turn. Not extinction; loss of correction capacity.
+
+# ---------------------------------------------------------------------------
+# Scoring conventions
+#
+# Both of these came out of calibration against the historical set, where the
+# bands alone produced right answers for wrong reasons. See docs/calibration.md.
+# ---------------------------------------------------------------------------
+scoring_conventions:
+
+  not_yet_a_factor:
+    applies_to: [ai_shock]
+    rule: >
+      Score 0 where the domain does not yet exist at a scale capable of
+      affecting any of its sub-indices. This is DISTINCT from the 0-19 band,
+      which describes a well-governed transition. A 0 from absence and a 5 from
+      good governance are different facts about the world, and a reading must
+      record which one it means.
+
+  pre_institutional:
+    applies_to: [climate, biological]
+    rule: >
+      Where a risk is not yet legible — no detectable signal, and no
+      institutions because none are yet warranted — score on physical proximity
+      to the threshold alone, and do not penalise the absence of correction
+      machinery. "Not correcting because no correction is needed" and "unable to
+      correct" are opposite readings and must not collapse to the same score.
+      Once the risk IS legible, absence of correction machinery scores in full:
+      the exemption covers ignorance, never neglect.
+
+# Headline aggregation.
+#
+# NOT a plain weighted mean. Calibration against the nine historical dates
+# (data/history/calibration-v0.1.yml) showed the mean alone ranks the Cuban
+# Missile Crisis 4th of 9 — below February 2022, January 2021 and March 2020 —
+# because an extreme reading on one dial is diluted by five quiet ones. An index
+# that says October 1962 was safer than February 2022 is broken.
+#
+#   headline = max(weighted_mean, highest_dial - 15)   if any dial >= 60
+#            = weighted_mean                            otherwise
+#
+# The threshold sits on the 60-79 band boundary — the point at which a domain is
+# visibly failing to correct — so quiet periods are untouched and only a genuine
+# domain crisis can drive the headline. The margin of 15 lets an extreme dial
+# lead without letting it wholly replace the composite.
+#
+# Note this differs deliberately from the ai_shock sub-index rule, which has no
+# threshold and a margin of 10: within that dial, any one sub-index at the top is
+# separately sufficient to be a midnight condition. Across dials that is not
+# true — nuclear at 88 with everything else quiet is genuinely less bad than
+# everything at 88 — hence the threshold here.
+headline_aggregation:
+  method: max_mean_or_peak_minus_margin
+  peak_threshold: 60
+  peak_margin: 15
+
+  # CONFIDENCE GATE.
+  #
+  # The peak rule is what lets one domain crisis lead the headline. That is
+  # correct for a real extreme and dangerous for a badly-measured one: a dial
+  # resting on a guess would not be averaged down, it would drive the number.
+  #
+  # So a dial may only TRIGGER the peak rule if its measurement confidence is
+  # at least `peak_requires_confidence`. Low-confidence dials still contribute
+  # to the weighted mean in full — they count, they move the reading — they
+  # just cannot solo-drive it on the strength of an estimate.
+  #
+  # When a low-confidence dial WOULD have driven the headline and was gated out,
+  # the reading says so. That is the point: it converts a measurement gap from
+  # something hidden inside a number into a published, standing argument that
+  # someone should go and measure the thing properly.
+  #
+  # Confidence is declared per dial in the indicator file. Absent, it is assumed
+  # `medium` — a reading must actively admit to being a guess.
+  peak_requires_confidence: medium
+  confidence_order: [low, medium, high]
+
+weights:
+  nuclear: 20
+  climate: 15
+  biological: 10
+  ai_shock: 20
+  democratic_integrity: 20
+  coordination: 15
+
+# Published with every reading (plan §6). If the headline is robust across all
+# three, say so; if it isn't, the reader is owed that fact.
+sensitivity_weightings:
+  nuclear_heavy:
+    nuclear: 35
+    climate: 15
+    biological: 10
+    ai_shock: 15
+    democratic_integrity: 10
+    coordination: 15
+  democracy_heavy:
+    nuclear: 12
+    climate: 10
+    biological: 6
+    ai_shock: 20
+    democratic_integrity: 37
+    coordination: 15
+  uniform:
+    nuclear: 16.67
+    climate: 16.67
+    biological: 16.67
+    ai_shock: 16.67
+    democratic_integrity: 16.66
+    coordination: 16.66
+
+dials:
+
+  # -------------------------------------------------------------------------
+  nuclear:
+    label: Nuclear & Great-Power War
+    indicators:
+      - id: warhead_inventory
+        source: FAS Nuclear Notebook; SIPRI Yearbook
+        cadence: annual
+        note: >
+          OPEN QUESTION, deliberately not settled here (noted 2026-10-05): the
+          bands below have almost nowhere to put this indicator. Only band 0-19
+          names the direction of stockpiles ("declining under treaty"). Bands
+          20-100 are defined by treaties, war, signalling and inspections;
+          20-39's "modernisation programmes" is about upgrading weapons, not
+          their number. So arsenals growing outside any treaty limit cannot by
+          themselves move a reading between bands, and the 2026-09 reading
+          scores this dial without mentioning warheads at all.
+
+          What prompted it: FAS's estimates (handler fas_warheads,
+          docs/series.md) put the nine states' military stockpile at its low
+          of 9,272 at the start of 2017 and 9,745 at the start of 2026, rising
+          in every year since but 2024. China is 350 of the 473. The seven
+          states other than the US and Russia went from 1,150 to 1,645. For
+          2026 no state's estimate fell, for the first time since 1974, but
+          that rests on an unchanged US estimate (3,700) and should not be
+          cited without the trend it sits in.
+
+          Whether bands 20-59 should name stockpile direction (for example
+          "stockpiles rising outside any treaty limit") changes what scores
+          where, so it belongs in a v0.2 with a full rescore, not in an edit
+          to the band text. Until then the trend is evidence a reading may
+          cite for its judgement within a band, not a band condition, and the
+          count itself is not a scoring input: it fails the anchor test
+          (62 more warheads across the 45-to-68 step in 2022).
+      - id: arms_control_standing
+        note: treaties in force / lapsed / abandoned; inspection regimes active
+        cadence: event
+      - id: nuclear_power_conflicts
+        source: UCDP
+        cadence: weekly
+        note: >
+          UCDP only. ACLED was named here as a co-equal source and is NOT one:
+          its API is a membership-tier feature (Research, Partner, Enterprise)
+          and this project holds an Open account. It stays recorded in
+          sources.yml as a licensed fallback, with a written handler, because a
+          fallback that costs money is a different fact from a fallback that
+          does not exist — but naming it HERE asserted an availability the
+          instrument does not have, and the rubric is supposed to describe the
+          instrument rather than hope for it.
+
+          OPEN QUESTION, deliberately not settled here: the declared weekly
+          cadence now exceeds what the remaining source can deliver. UCDP's
+          monthly candidate release is the fastest feed available, so this
+          indicator cannot in fact move weekly. Cadence changes what the
+          instrument can detect, so it belongs in a v0.2 with a full rescore,
+          not in an annotation like this one.
+      - id: doctrinal_signalling
+        note: declared first-use posture, alert levels, border-adjacent exercises
+        cadence: event
+      - id: decision_timeline_compression
+        note: automation or AI assistance in early-warning or launch authority
+        cross_loads: ai_shock
+        cadence: event
+    bands:
+      - range: [0, 19]
+        definition: >
+          Arms-control architecture in force and verified, with inspections
+          running. No direct military confrontation between nuclear-armed
+          states. Stockpiles declining under treaty. Nuclear use is not a live
+          option in any active theatre.
+        anchor: "1994-1997 — START I in force, Nunn-Lugar dismantlement, Ukraine/Kazakhstan/Belarus denuclearised, NATO-Russia Founding Act"
+      - range: [20, 39]
+        definition: >
+          Treaties in force but eroding: modernisation programmes underway,
+          ratification stalling, verification narrowing. Great-power friction
+          is political rather than military.
+        anchor: "2005-2009 — Moscow Treaty in force, New START under negotiation"
+      - range: [40, 59]
+        definition: >
+          Major treaties lapsed or abandoned. Nuclear-armed states in proxy
+          conflict or sustained military standoff. Doctrinal loosening: shorter
+          decision timelines, lowered declared thresholds.
+        anchor: "1984 — Euromissile crisis, SALT II unratified; 2019-2021 — INF and Open Skies withdrawals"
+      - range: [60, 79]
+        definition: >
+          A nuclear-armed state at war, with explicit nuclear signalling.
+          Inspection regimes suspended and arms control effectively dead. No
+          functioning great-power crisis-management channel.
+        anchor: "2022-02 onward — invasion of Ukraine, explicit nuclear signalling, New START inspections suspended"
+      - range: [80, 100]
+        definition: >
+          Nuclear use is a live operational option under active consideration,
+          forces of two nuclear powers are in direct sustained combat, or a
+          detonation has occurred. Alternatively: launch decision authority
+          delegated or automated such that a human veto is not reliably in the
+          loop.
+        anchor: "1962-10 Cuban Missile Crisis; 1983-11 Able Archer"
+        note: >
+          The Cuban Missile Crisis scores here and the original clock did not
+          move at all — the case that motivates monthly cadence and triggers.
+
+  # -------------------------------------------------------------------------
+  climate:
+    label: Climate & Earth Systems
+    indicators:
+      - id: temperature_anomaly_12mo
+        source: NASA GISS; NOAA; Copernicus   # use all three, publish the spread
+        cadence: monthly
+      - id: emissions_vs_pledges
+        source: Global Carbon Project; Climate Action Tracker
+        cadence: annual
+      - id: tipping_element_warnings
+        note: AMOC proxies; WAIS/Greenland mass balance; Amazon sink status
+        cadence: quarterly
+      - id: policy_reversibility
+        note: >
+          Commitments withdrawn or defunded; monitoring capacity stripped;
+          datasets discontinued. Losing the instruments is its own risk.
+        cadence: event
+    bands:
+      - range: [0, 19]
+        definition: >
+          Physical state far from any threshold, and EITHER the risk is not yet
+          legible — no detectable anthropogenic signal, no institutions because
+          none are yet warranted (see the pre_institutional convention) — OR
+          emissions are declining on a trajectory consistent with holding below
+          1.5C with monitoring comprehensive and independently funded.
+        anchor: "1962-10 — pre-legible, ~318 ppm. The emissions-declining case is UNOCCUPIED"
+      - range: [20, 39]
+        definition: >
+          Warming detectable, committed warming still well below the threshold
+          range. EITHER the risk has newly become legible and institutions are
+          forming, OR emissions are declining with projections below 2C and
+          implementation broadly matching pledges.
+        anchor: "1991-12 — IPCC First Assessment published, UNFCCC under negotiation. The emissions-declining case is UNOCCUPIED"
+      - range: [40, 59]
+        definition: >
+          Committed warming approaching the threshold range. Monitoring intact.
+          A policy architecture exists and is being built or actively contested,
+          with a visible but not yet widening gap between pledges and policy.
+        anchor: "2015-2016 — Paris adopted, monitoring comprehensive, architecture under construction"
+      - range: [60, 79]
+        definition: >
+          Projections at or above 2.5C with a widening implementation gap. At
+          least one tipping element showing early-warning signals in the
+          peer-reviewed literature. Major emitters withdrawing from or
+          defunding commitments, and observational capacity degrading.
+        anchor: "2025-2026 — VERIFY AT CALIBRATION"
+      - range: [80, 100]
+        definition: >
+          Multiple tipping elements at or past threshold with observed regime
+          shift. Committed warming exceeds any feasible mitigation path. The
+          observing systems needed to know this are themselves being lost.
+        anchor: "UNOCCUPIED"
+        note: >
+          Climate midnight is not "hot". It is the thermostat no longer
+          responding to the dial — which is why losing the instruments scores
+          here alongside the physical thresholds.
+
+  # -------------------------------------------------------------------------
+  biological:
+    label: Biological
+    indicators:
+      - id: pandemic_potential_outbreaks
+        source: WHO
+        cadence: weekly
+      - id: surveillance_capacity
+        note: global health surveillance funding; reporting-obligation compliance
+        cadence: quarterly
+      - id: biosecurity_governance
+        note: BWC verification status; GoF oversight; DNA synthesis screening
+        cadence: annual
+      - id: ai_bio_convergence
+        note: published evaluations of frontier-model uplift on pathogen tasks
+        cross_loads: ai_shock
+        cadence: event
+    bands:
+      - range: [0, 19]
+        definition: >
+          Global surveillance with rapid genomic sequencing. Verified
+          biosecurity regime with inspection authority. Countermeasure
+          platforms able to deliver within weeks. Synthesis screening
+          universal and enforced.
+        anchor: "UNOCCUPIED"
+      - range: [20, 39]
+        definition: >
+          Surveillance broad and reporting obligations largely met. No active
+          PHEIC. Biosecurity governance advancing, funding stable.
+        anchor: "2013-2014 (pre-Ebola) — IHR nominally functioning, though the outbreak then exposed the gap"
+      - range: [40, 59]
+        definition: >
+          Surveillance patchy and reporting obligations inconsistently met.
+          Funding declining. Biosecurity governance stalled — BWC without
+          verification, gain-of-function oversight contested.
+        anchor: "2018-2019"
+      - range: [60, 79]
+        definition: >
+          Active PHEIC or an uncontained outbreak of a pathogen with pandemic
+          potential. Surveillance capacity contracting and countermeasure
+          access politicised. Documented model uplift on pathogen-relevant
+          tasks without corresponding screening controls.
+        anchor: "2020-03 — COVID onset. The system did eventually correct: countermeasures shipped inside a year. That is why this is not the top band."
+      - range: [80, 100]
+        definition: >
+          A pandemic pathogen circulating with lethality sufficient to degrade
+          essential services, and no countermeasure path inside the outbreak's
+          doubling time. Or: demonstrated capability to synthesise such a
+          pathogen widely distributed and unscreened.
+        anchor: "UNOCCUPIED"
+
+  # -------------------------------------------------------------------------
+  ai_shock:
+    label: AI & Automation Shock
+    note: Newest domain; needs the most Phase 1 work. Five sub-indices.
+    sub_indices:
+      capability_velocity:
+        indicators:
+          - id: frontier_training_compute
+            source: Epoch AI
+            note: track the DOUBLING INTERVAL, not the level — acceleration is the signal
+          - id: autonomous_task_horizon
+            source: METR-style evaluations
+            note: task length completed unaided at fixed reliability
+      deployment_autonomy:
+        confidence: low
+        note: >
+          STRUCTURAL AND UNDER-MEASURED — the two facts must be held together.
+          "AI acting without a human in the loop" is close to the whole midnight
+          condition for this dial, so it is not cut for being hard to measure;
+          letting measurability decide what counts would quietly redefine the
+          risk to fit the available spreadsheets.
+
+          What it decomposes into: deployment BREADTH (how much AI is operating
+          in business functions at all) times the AUTONOMY FRACTION (how much of
+          that runs without a human veto). Breadth is now measurable. The
+          autonomy fraction is not, and nobody publishes it.
+
+          The dial therefore carries confidence: low, which under the headline
+          confidence gate means it counts fully toward the mean but may not
+          solo-drive the reading. The gap is published rather than estimated
+          away.
+        indicators:
+          - id: ai_deployment_breadth
+            source: US Census Bureau, Business Trends and Outlook Survey (BTOS)
+            note: >
+              Biweekly national survey asking "In the last two weeks, did this
+              business use Artificial Intelligence in any of its business
+              functions?" Measures breadth, never oversight. Verified 2026-09-12.
+            confidence: high
+          - id: unsupervised_action_incidents
+            source: AI Incident Database; OECD AI Incidents Monitor
+            note: >
+              Documented cases where an automated system acted consequentially
+              with no human intervention. A floor on the autonomy fraction: every
+              such incident is a deployment that had no effective veto.
+            confidence: medium
+          - id: human_in_loop_share
+            note: >
+              The autonomy fraction proper. NO SOURCE EXISTS. Retained as a named
+              hole, scored only as a declared estimate with its uncertainty
+              stated, never silently interpolated.
+            confidence: low
+      labour_displacement:
+        indicators:
+          - id: entry_level_postings_exposed
+            note: leading edge shows up in junior hiring first
+          - id: sector_employment
+            source: BLS CES
+          - id: openings_and_quits
+            source: BLS JOLTS
+        note: Score the GAP between displacement rate and absorption rate, not the level.
+      epistemic_integrity:
+        indicators:
+          - id: provenance_adoption
+            note: C2PA and successors
+          - id: synthetic_media_election_incidents
+            source: AI Incident Database; election monitors
+          - id: synthetic_share_of_ranked_content
+      concentration:
+        indicators:
+          - id: top3_frontier_compute_share
+          - id: independent_frontier_trainers
+            metric: activity_hhi
+            note: >
+              Read the Herfindahl index over frontier-class training activity,
+              NOT a count of organisations near the frontier. Backfill showed any
+              count denominated against the moving frontier steps when the
+              frontier steps: a single 7.6x jump in 2025-02 dropped the 10x count
+              15 -> 4 and the 100x count 30 -> 17, which reads as sudden
+              concentration and is one large training run. HHI moved .057 -> .073
+              across the same event. See data/history/series/frontier_compute.json.
+          - id: evaluation_access
+            note: >
+              Contractual and enforceable, or discretionary and revocable?
+              A transition ending with four entities holding decisive capability
+              is a midnight condition under this index even if nobody dies.
+    # AGGREGATION RULE — this dial does not take a plain mean.
+    #
+    # Any one of concentration, epistemic collapse, or displacement outrunning
+    # absorption is separately sufficient to be a midnight condition. Averaging
+    # five sub-indices would let a single catastrophic one be washed out by four
+    # moderate ones, which is exactly backwards.
+    #
+    #     dial score = max(weighted_mean, highest_sub_index - 10)
+    #
+    # The -10 margin stops one merely-elevated sub-index from dominating while
+    # still letting an extreme one drive the dial. Phase 1 review should decide
+    # whether the same rule belongs on the other dials.
+    aggregation: max_weighted_mean_or_peak_minus_10
+    bands:
+      - range: [0, 19]
+        definition: >
+          A GOVERNED transition — not an absent one. Capability advancing slowly
+          relative to institutional adaptation. Binding governance with
+          enforcement. Evaluation access guaranteed. Many independent frontier
+          actors. Absorption exceeds displacement. Provenance standards
+          near-universal.
+        anchor: "UNOCCUPIED"
+        note: >
+          A world with no AI at all does NOT score here — it scores 0 under the
+          not_yet_a_factor convention. Every date before 2016 in the calibration
+          set is a 0 by absence, which is a different fact from a 5 by good
+          governance.
+      - range: [20, 39]
+        definition: >
+          Rapid capability growth, but a human in the loop is the norm in
+          consequential domains. Commitments voluntary yet subject to
+          meaningful third-party audit. Displacement visible and absorbed.
+          Epistemic pollution measurable but bounded.
+        anchor: "2019-2021 — pre-agentic era; deployment narrow, labour effects negligible"
+      - range: [40, 59]
+        definition: >
+          Autonomous task horizon doubling on a scale of months. Agentic
+          deployment expanding into consequential domains with inconsistent
+          oversight. Commitments voluntary and revocable. Entry-level hiring
+          in exposed occupations declining. Synthetic content material but
+          shared evidentiary standards holding. More than five independent
+          frontier trainers.
+        anchor: "2024-2025 — VERIFY AT CALIBRATION"
+      - range: [60, 79]
+        definition: >
+          Agentic deployment routine in consequential domains without reliable
+          human veto. Displacement outrunning absorption in several sectors at
+          once. Evaluation access discretionary and being withdrawn. Synthetic
+          content degrading the adjudication of factual disputes at scale.
+          Frontier capability concentrated in four or fewer actors. No binding
+          governance and none in negotiation.
+        anchor: "UNOCCUPIED as of method v0.1 — VERIFY AT CALIBRATION"
+      - range: [80, 100]
+        definition: >
+          ANY ONE of the following, which are separately sufficient:
+          decisive capability privately held and not subject to external
+          constraint; displacement so fast that labour-market and fiscal
+          institutions fail to absorb it; or the epistemic commons degraded
+          past the point where a shared factual basis for collective decision
+          exists.
+        anchor: "UNOCCUPIED"
+
+  # -------------------------------------------------------------------------
+  democratic_integrity:
+    label: Democratic Integrity
+    note: >
+      Scored globally AND for the US separately — the US is currently the
+      largest single mover and deserves a visible line rather than being
+      averaged into a global mean that hides it.
+      This dial never scores a person. It scores whether the office is bound.
+
+      SCOPE: it measures the EFFECTIVE franchise and effective constraint on
+      office, not the formal existence of either, and it sets no era as a
+      default-healthy baseline. A state holding regular elections while denying
+      the franchise to a substantial population by law, administration or
+      violence cannot reach 0-39, whatever its formal institutions. Applied
+      honestly this puts the pre-1965 United States in the 40-59 range and scores
+      1962 worse than 2016. That is the correct reading, not a defect — see
+      docs/calibration.md, Finding 4.
+    baselines:
+      - V-Dem Liberal Democracy Index; Episodes of Regime Transformation
+      - Freedom House, Freedom in the World
+      - EIU Democracy Index
+      - Bright Line Watch (US, ~quarterly)
+    sub_indices:
+      electoral_administration:
+        hard: results certified on statutory schedule; certifications refused or
+              delayed; election officials removed outside normal turnover
+        soft: MIT Election Data & Science Lab; EAC administration surveys
+      judicial_constraint:
+        hard: final court orders with documented executive non-compliance;
+              contempt findings against government officials
+        soft: judicial-independence expert scores
+      legislative_constraint:
+        hard: GAO decisions finding Impoundment Control Act violations;
+              subpoena non-compliance count; Senate-confirmed IGs removed
+        soft: oversight hearing volume; appropriations-rider trends
+      rule_of_law_symmetry:
+        hard: prosecutions and pardons of allies vs. opponents, coded by a
+              published rule; domestic deployment of military or federalised
+              force against protest
+        soft: V-Dem rule-of-law indices
+      press_freedom:
+        hard: journalists arrested; credentials revoked; outlets excluded from
+              access; government suits or licence actions against outlets
+        soft: RSF Press Freedom Index; CPJ database
+      transfer_of_power:
+        hard: whether losing parties concede and transfer; whether results are
+              contested through law or outside it
+        soft: Bright Line Watch expert surveys
+    # The one worked example. Do the same for all six dials in Phase 1.
+    bands:
+      - range: [0, 19]
+        definition: >
+          Routine adversarial politics under a universal effective franchise.
+          Losers concede, courts are obeyed, oversight functions.
+        anchor: "US, 1998"
+      - range: [20, 39]
+        definition: Serious strain, norms bent, institutions hold.
+        anchor: "US, 2005"
+      - range: [40, 59]
+        definition: >
+          Norms broken with impunity; institutions functioning but visibly
+          contested.
+        anchor: "US, 2017-2019"
+      - range: [60, 79]
+        definition: >
+          Result-rejection is mainstream; court orders resisted; oversight
+          non-compliance routine; officials removed for refusing unlawful
+          instruction.
+        anchor: "US, Jan 2021"
+      - range: [80, 100]
+        definition: >
+          Elections no longer transmit preference into a change of government.
+          Correction requires something other than voting.
+        anchor: "Hungary post-2013; Venezuela post-2017"
+
+  # -------------------------------------------------------------------------
+  coordination:
+    label: Global Coordination Capacity
+    note: >
+      The meta-dial. If this goes, none of the others can be fixed — which is
+      why it carries real weight despite being the least dramatic.
+    indicators:
+      - id: treaty_events
+        note: major agreements entered vs. abandoned per year
+        cadence: event
+      - id: multilateral_function
+        note: Security Council paralysis rate; WTO dispute settlement operability;
+              WHO reporting compliance
+        cadence: quarterly
+      - id: alliance_coherence
+        note: defence-commitment credibility; forces and funding actually committed
+        cadence: quarterly
+      - id: trade_regime
+        note: tariff escalation and retaliation cycles as a coordination-decay proxy
+        cadence: monthly
+      - id: ai_governance_bindingness
+        note: does binding international AI governance exist, or is it even
+              being negotiated?
+        cross_loads: ai_shock
+        cadence: quarterly
+    bands:
+      - range: [0, 19]
+        definition: >
+          Multilateral institutions functioning. Disputes adjudicated and
+          rulings complied with. New binding agreements concluded and ratified
+          at a steady rate. Alliance commitments credible.
+        anchor: "1990-1995 — UNSC authorising collective action, WTO founded, CWC concluded, Montreal Protocol working"
+      - range: [20, 39]
+        definition: >
+          Institutions functioning with friction. Paralysis on some contested
+          issues, but routine cooperation and dispute settlement intact.
+        anchor: "2000-2008"
+      - range: [40, 59]
+        definition: >
+          Persistent paralysis on major issues. Dispute settlement degraded.
+          New agreements rare or deliberately non-binding. Alliance commitments
+          questioned but honoured.
+        anchor: "2016-2019 — WTO Appellate Body appointments blocked from 2017, UNSC paralysis on Syria, Paris withdrawal announced"
+      - range: [60, 79]
+        definition: >
+          Dispute settlement non-functional. Security Council paralysed on
+          active great-power conflicts. Withdrawal from agreements routine.
+          Tariff and retaliation cycles displacing rules-based trade. Alliance
+          credibility openly questioned by its own members. No binding
+          governance for emerging risks and none in negotiation.
+        anchor: "2025-2026 — VERIFY AT CALIBRATION"
+      - range: [80, 100]
+        definition: >
+          No functioning mechanism for collective action on any shared threat.
+          Agreements are not entered, or not honoured when they are. Blocs
+          coordinate only against one another.
+        anchor: "1936-1939 — collapse of the League system"
+
+# ---------------------------------------------------------------------------
+# Historical calibration set (plan §6). Score all of these by hand in Phase 1,
+# before any live reading. Two purposes: proves the scale spans a real range,
+# and exposes rubric bugs while nobody is watching.
+# ---------------------------------------------------------------------------
+calibration_dates:
+  - 1962-10   # Cuban Missile Crisis — the original clock did not move
+  - 1983-11   # Able Archer
+  - 1991-12   # USSR dissolution; clock's furthest-ever setting
+  - 2001-09
+  - 2008-09   # financial crisis
+  - 2016-11
+  - 2020-03   # COVID onset
+  - 2021-01
+  - 2022-02   # invasion of Ukraine
+  - annual: [2015, 2026]

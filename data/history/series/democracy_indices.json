@@ -1,0 +1,503 @@
+{
+  "source_id": "vdem",
+  "metric": "democracy_indices",
+  "unit": "V-Dem indices, 0-1, as [estimate, 68% low, 68% high] for the US; world = countries by regime type and country-mean Liberal Democracy Index",
+  "dial": "democratic_integrity",
+  "url": "https://raw.githubusercontent.com/vdeminstitute/vdemdata/f4dd26922e658442524dfd954bf14f7ebe622d5d/data/vdem.RData",
+  "sha256": "ad484e4616bb1fa90cfb6d3486495abb1189ccab22c2cb267d687c60ac7673fb",
+  "fetched_at": "2026-11-19T08:38:55+00:00",
+  "points": 11,
+  "provisional_points": 1,
+  "provisional_note": "the newest year is provisional: V-Dem's next release will re-estimate it. Every year is 'as of' the release named in file.package_version; never mix releases",
+  "file": {
+    "url": "https://raw.githubusercontent.com/vdeminstitute/vdemdata/f4dd26922e658442524dfd954bf14f7ebe622d5d/data/vdem.RData",
+    "commit": "f4dd26922e658442524dfd954bf14f7ebe622d5d",
+    "package_version": "16.0",
+    "bytes": 33878255,
+    "sha256": "39b412d39a061c18f20c98e4ad4d6355b05a0441df31be4ee9aec420dc3d95ea"
+  },
+  "indices": {
+    "v2x_libdem": "Liberal Democracy Index",
+    "v2x_polyarchy": "Electoral Democracy Index",
+    "v2x_jucon": "judicial constraints on the executive (judicial_constraint)",
+    "v2xlg_legcon": "legislative constraints on the executive (legislative_constraint)",
+    "v2x_rule": "rule of law (rule_of_law_symmetry)",
+    "v2x_freexp_altinf": "freedom of expression and alternative information (press_freedom)"
+  },
+  "series": {
+    "2015": {
+      "us": {
+        "v2x_libdem": [
+          0.848,
+          0.815,
+          0.891
+        ],
+        "v2x_polyarchy": [
+          0.9,
+          0.872,
+          0.933
+        ],
+        "v2x_jucon": [
+          0.961,
+          0.942,
+          0.994
+        ],
+        "v2xlg_legcon": [
+          0.949,
+          0.922,
+          0.991
+        ],
+        "v2x_rule": [
+          0.981,
+          0.973,
+          0.994
+        ],
+        "v2x_freexp_altinf": [
+          0.961,
+          0.948,
+          0.984
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.407,
+        "closed_autocracy": 24,
+        "electoral_autocracy": 61,
+        "electoral_democracy": 53,
+        "liberal_democracy": 41
+      }
+    },
+    "2016": {
+      "us": {
+        "v2x_libdem": [
+          0.83,
+          0.794,
+          0.871
+        ],
+        "v2x_polyarchy": [
+          0.885,
+          0.852,
+          0.918
+        ],
+        "v2x_jucon": [
+          0.962,
+          0.944,
+          0.996
+        ],
+        "v2xlg_legcon": [
+          0.949,
+          0.924,
+          0.994
+        ],
+        "v2x_rule": [
+          0.972,
+          0.959,
+          0.989
+        ],
+        "v2x_freexp_altinf": [
+          0.948,
+          0.927,
+          0.973
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.405,
+        "closed_autocracy": 25,
+        "electoral_autocracy": 59,
+        "electoral_democracy": 56,
+        "liberal_democracy": 39
+      }
+    },
+    "2017": {
+      "us": {
+        "v2x_libdem": [
+          0.749,
+          0.702,
+          0.803
+        ],
+        "v2x_polyarchy": [
+          0.834,
+          0.796,
+          0.886
+        ],
+        "v2x_jucon": [
+          0.931,
+          0.898,
+          0.984
+        ],
+        "v2xlg_legcon": [
+          0.863,
+          0.802,
+          0.953
+        ],
+        "v2x_rule": [
+          0.936,
+          0.912,
+          0.97
+        ],
+        "v2x_freexp_altinf": [
+          0.911,
+          0.885,
+          0.956
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.404,
+        "closed_autocracy": 25,
+        "electoral_autocracy": 61,
+        "electoral_democracy": 54,
+        "liberal_democracy": 39
+      }
+    },
+    "2018": {
+      "us": {
+        "v2x_libdem": [
+          0.739,
+          0.69,
+          0.791
+        ],
+        "v2x_polyarchy": [
+          0.824,
+          0.783,
+          0.876
+        ],
+        "v2x_jucon": [
+          0.948,
+          0.922,
+          0.992
+        ],
+        "v2xlg_legcon": [
+          0.85,
+          0.781,
+          0.946
+        ],
+        "v2x_rule": [
+          0.942,
+          0.919,
+          0.972
+        ],
+        "v2x_freexp_altinf": [
+          0.903,
+          0.872,
+          0.945
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.403,
+        "closed_autocracy": 23,
+        "electoral_autocracy": 62,
+        "electoral_democracy": 55,
+        "liberal_democracy": 39
+      }
+    },
+    "2019": {
+      "us": {
+        "v2x_libdem": [
+          0.74,
+          0.691,
+          0.793
+        ],
+        "v2x_polyarchy": [
+          0.818,
+          0.775,
+          0.869
+        ],
+        "v2x_jucon": [
+          0.947,
+          0.921,
+          0.992
+        ],
+        "v2xlg_legcon": [
+          0.887,
+          0.834,
+          0.967
+        ],
+        "v2x_rule": [
+          0.94,
+          0.919,
+          0.976
+        ],
+        "v2x_freexp_altinf": [
+          0.891,
+          0.857,
+          0.938
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.402,
+        "closed_autocracy": 22,
+        "electoral_autocracy": 64,
+        "electoral_democracy": 55,
+        "liberal_democracy": 38
+      }
+    },
+    "2020": {
+      "us": {
+        "v2x_libdem": [
+          0.734,
+          0.681,
+          0.785
+        ],
+        "v2x_polyarchy": [
+          0.815,
+          0.773,
+          0.868
+        ],
+        "v2x_jucon": [
+          0.928,
+          0.895,
+          0.986
+        ],
+        "v2xlg_legcon": [
+          0.887,
+          0.834,
+          0.967
+        ],
+        "v2x_rule": [
+          0.939,
+          0.918,
+          0.974
+        ],
+        "v2x_freexp_altinf": [
+          0.901,
+          0.87,
+          0.946
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.397,
+        "closed_autocracy": 24,
+        "electoral_autocracy": 63,
+        "electoral_democracy": 57,
+        "liberal_democracy": 35
+      }
+    },
+    "2021": {
+      "us": {
+        "v2x_libdem": [
+          0.756,
+          0.713,
+          0.819
+        ],
+        "v2x_polyarchy": [
+          0.821,
+          0.775,
+          0.875
+        ],
+        "v2x_jucon": [
+          0.93,
+          0.896,
+          0.984
+        ],
+        "v2xlg_legcon": [
+          0.948,
+          0.921,
+          0.994
+        ],
+        "v2x_rule": [
+          0.964,
+          0.948,
+          0.986
+        ],
+        "v2x_freexp_altinf": [
+          0.934,
+          0.91,
+          0.969
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.389,
+        "closed_autocracy": 28,
+        "electoral_autocracy": 59,
+        "electoral_democracy": 57,
+        "liberal_democracy": 35
+      }
+    },
+    "2022": {
+      "us": {
+        "v2x_libdem": [
+          0.769,
+          0.717,
+          0.822
+        ],
+        "v2x_polyarchy": [
+          0.833,
+          0.792,
+          0.889
+        ],
+        "v2x_jucon": [
+          0.93,
+          0.896,
+          0.984
+        ],
+        "v2xlg_legcon": [
+          0.948,
+          0.921,
+          0.994
+        ],
+        "v2x_rule": [
+          0.966,
+          0.952,
+          0.987
+        ],
+        "v2x_freexp_altinf": [
+          0.944,
+          0.921,
+          0.973
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.384,
+        "closed_autocracy": 33,
+        "electoral_autocracy": 55,
+        "electoral_democracy": 54,
+        "liberal_democracy": 37
+      }
+    },
+    "2023": {
+      "us": {
+        "v2x_libdem": [
+          0.789,
+          0.75,
+          0.844
+        ],
+        "v2x_polyarchy": [
+          0.857,
+          0.816,
+          0.899
+        ],
+        "v2x_jucon": [
+          0.93,
+          0.896,
+          0.984
+        ],
+        "v2xlg_legcon": [
+          0.933,
+          0.891,
+          0.987
+        ],
+        "v2x_rule": [
+          0.972,
+          0.959,
+          0.991
+        ],
+        "v2x_freexp_altinf": [
+          0.936,
+          0.91,
+          0.967
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.381,
+        "closed_autocracy": 33,
+        "electoral_autocracy": 56,
+        "electoral_democracy": 56,
+        "liberal_democracy": 34
+      }
+    },
+    "2024": {
+      "us": {
+        "v2x_libdem": [
+          0.751,
+          0.705,
+          0.807
+        ],
+        "v2x_polyarchy": [
+          0.843,
+          0.804,
+          0.889
+        ],
+        "v2x_jucon": [
+          0.902,
+          0.86,
+          0.977
+        ],
+        "v2xlg_legcon": [
+          0.863,
+          0.815,
+          0.966
+        ],
+        "v2x_rule": [
+          0.963,
+          0.948,
+          0.987
+        ],
+        "v2x_freexp_altinf": [
+          0.904,
+          0.871,
+          0.948
+        ],
+        "regime": "liberal democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.374,
+        "closed_autocracy": 34,
+        "electoral_autocracy": 59,
+        "electoral_democracy": 56,
+        "liberal_democracy": 30
+      }
+    },
+    "2025": {
+      "us": {
+        "v2x_libdem": [
+          0.571,
+          0.51,
+          0.617
+        ],
+        "v2x_polyarchy": [
+          0.735,
+          0.689,
+          0.792
+        ],
+        "v2x_jucon": [
+          0.844,
+          0.779,
+          0.947
+        ],
+        "v2xlg_legcon": [
+          0.61,
+          0.479,
+          0.768
+        ],
+        "v2x_rule": [
+          0.924,
+          0.898,
+          0.967
+        ],
+        "v2x_freexp_altinf": [
+          0.729,
+          0.661,
+          0.807
+        ],
+        "regime": "electoral democracy"
+      },
+      "world": {
+        "countries": 179,
+        "mean_libdem": 0.372,
+        "closed_autocracy": 35,
+        "electoral_autocracy": 57,
+        "electoral_democracy": 56,
+        "liberal_democracy": 31
+      },
+      "provisional": true
+    }
+  }
+}

@@ -1,0 +1,367 @@
+# ---------------------------------------------------------------------------
+# Hello_World — historical calibration, method v0.1
+#
+# The nine discrete dates from rubric.yml scored by hand against the bands.
+# Purpose (plan §6): prove the scale spans a real range, and expose rubric bugs
+# while nobody is watching. It did both — see docs/calibration.md for findings.
+#
+# Scored with hindsight about facts, but scoring the situation as it stood in
+# that month. Sources are the standard historical record; nothing here was
+# machine-ingested.
+#
+# The annual 2015-2026 series is NOT included: it is Phase 2 backfill work, and
+# 2026 falls past the point where this can be scored without primary-source
+# checking.
+# ---------------------------------------------------------------------------
+
+method_version: "0.1"
+kind: calibration
+synthetic: false
+
+dates:
+
+  1962-10:
+    label: Cuban Missile Crisis
+    dials:
+      nuclear:
+        score: 88
+        band: [80, 100]
+        rationale: >
+          Use a live operational option under active consideration. DEFCON 2;
+          Soviet tactical warheads in Cuba with delegation unknown to Washington;
+          the B-59 incident. No arms-control architecture at all — PTBT and the
+          hotline are both 1963, i.e. consequences of this month.
+      climate:
+        score: 5
+        band: [0, 19]
+        rationale: >
+          ~318 ppm, warming not yet separable from noise, Keeling curve four
+          years old. Correction window wide open. Scored on physical proximity
+          alone under the pre_institutional convention: the absence of climate
+          institutions in 1962 is ignorance, not neglect. This is the band's
+          anchor.
+      biological:
+        score: 55
+        band: [40, 59]
+        rationale: >
+          Smallpox still endemic. No BWC until 1972; both superpowers running
+          offensive programmes. Surveillance minimal.
+      ai_shock:
+        score: 0
+        band: null
+        rationale: >
+          Not yet a material factor — 0 under the not_yet_a_factor convention,
+          which is a different fact from a low score earned by good governance.
+      democratic_integrity:
+        score: 48
+        band: [40, 59]
+        rationale: >
+          Federal institutions functioning among the enfranchised, but the
+          franchise itself denied to a large population by law and violence —
+          VRA is three years away. The dial measures the EFFECTIVE franchise, so
+          this cannot reach 0-39 whatever the formal institutions; it sits at
+          40-59 rather than higher because the system was in fact correcting.
+          The rubric's scope note now states this baseline explicitly.
+      coordination:
+        score: 55
+        band: [40, 59]
+        rationale: >
+          UN functioning but Security Council deadlocked by veto. No arms
+          control regime. Decolonisation straining the system.
+
+  1983-11:
+    label: Able Archer
+    dials:
+      nuclear:
+        score: 82
+        band: [80, 100]
+        rationale: >
+          Soviet leadership under Operation RYaN believed a first strike might
+          be imminent. Pershing II deployment, KAL 007 in September, the Petrov
+          false alarm in September. Below Cuba only because Washington did not
+          know it was in a crisis and it decayed without confrontation.
+      climate:
+        score: 12
+        band: [0, 19]
+        rationale: >
+          ~343 ppm. Charney Report four years old; IPCC five years away. Signal
+          emerging but not yet institutionally legible, so scored on physical
+          proximity under the pre_institutional convention.
+      biological:
+        score: 40
+        band: [40, 59]
+        rationale: >
+          BWC in force but unverified, and being violated — Sverdlovsk 1979.
+          Offset by smallpox eradication certified 1980. HIV emerging and
+          unrecognised.
+      ai_shock:
+        score: 0
+        band: null
+        rationale: Not yet a material factor — 0 under the not_yet_a_factor convention.
+      democratic_integrity:
+        score: 25
+        band: [20, 39]
+        rationale: Post-VRA, post-Watergate reforms. Institutions functioning.
+      coordination:
+        score: 58
+        band: [40, 59]
+        rationale: >
+          Deepest Cold War freeze. INF talks collapsed that same month. Security
+          Council paralysed. NPT and the UN system nonetheless intact.
+
+  1991-12:
+    label: Dissolution of the USSR
+    dials:
+      nuclear:
+        score: 18
+        band: [0, 19]
+        rationale: >
+          START I signed; Presidential Nuclear Initiatives withdrawing tactical
+          weapons unilaterally on both sides. Countervailing risk from command
+          and control across four successor states keeps this off the floor.
+      climate:
+        score: 30
+        band: [20, 39]
+        rationale: >
+          IPCC First Assessment published, UNFCCC under negotiation, monitoring
+          maturing, emissions rising. Scores 20-39 as the newly-legible case —
+          the risk had just become visible and institutions were forming. Under
+          the pre-v0.1 bands this was forced to 42 because 20-39 required
+          declining emissions; that was Finding 2 and is now fixed. This is the
+          band's anchor.
+      biological:
+        score: 35
+        band: [20, 39]
+        rationale: >
+          BWC in force, Soviet programme collapsing, smallpox eradicated, WHO
+          functioning, HIV recognised and being addressed.
+      ai_shock:
+        score: 0
+        band: null
+        rationale: Not yet a material factor — 0 under the not_yet_a_factor convention.
+      democratic_integrity:
+        score: 15
+        band: [0, 19]
+        rationale: >
+          Routine adversarial politics in the US; globally the peak of the third
+          wave of democratisation. The best moment in the series.
+      coordination:
+        score: 15
+        band: [0, 19]
+        rationale: >
+          Security Council authorising collective action under Res 678. CFE
+          signed, CWC nearly concluded, Montreal Protocol working. Matches the
+          1990-1995 anchor.
+
+  2001-09:
+    label: September 11
+    dials:
+      nuclear:
+        score: 35
+        band: [20, 39]
+        rationale: >
+          ABM withdrawal announced that December; India-Pakistan crisis building.
+          Offset by cooperative US-Russia relations and SORT talks.
+      climate:
+        score: 48
+        band: [40, 59]
+        rationale: US repudiated Kyoto in March; Third Assessment published; monitoring intact.
+      biological:
+        score: 52
+        band: [40, 59]
+        rationale: >
+          Anthrax letters in October. The US had rejected the BWC verification
+          protocol that July — a governance failure with lasting consequences.
+      ai_shock:
+        score: 0
+        band: null
+        rationale: Not yet a material factor — 0 under the not_yet_a_factor convention.
+      democratic_integrity:
+        score: 38
+        band: [20, 39]
+        rationale: >
+          An election decided by the Supreme Court nine months earlier, with the
+          loser conceding and the transfer completed. Then PATRIOT Act, detention
+          without trial, surveillance expansion. Strain, institutions holding.
+      coordination:
+        score: 28
+        band: [20, 39]
+        rationale: >
+          Article 5 invoked for the first time; broad coalition; Doha round
+          launched in November. A genuinely cooperative moment.
+
+  2008-09:
+    label: Financial crisis
+    dials:
+      nuclear:
+        score: 38
+        band: [20, 39]
+        rationale: Russia-Georgia war in August; NATO expansion friction; New START talks ahead.
+      climate:
+        score: 52
+        band: [40, 59]
+        rationale: Emissions rising steeply; Kyoto commitment period inadequate; Copenhagen ahead.
+      biological:
+        score: 42
+        band: [40, 59]
+        rationale: >
+          IHR 2005 in force from 2007 — a real improvement. H5N1 concern.
+          Surveillance improving but thinly funded.
+      ai_shock:
+        score: 0
+        band: null
+        rationale: Not yet a material factor — 0 under the not_yet_a_factor convention.
+      democratic_integrity:
+        score: 25
+        band: [20, 39]
+        rationale: Orderly election that November; peaceful transfer.
+      coordination:
+        score: 30
+        band: [20, 39]
+        rationale: >
+          G20 elevated to leaders' level and central-bank swap lines held — a
+          coordination success under stress. Doha stalled; Copenhagen would fail.
+
+  2016-11:
+    label: US election
+    dials:
+      nuclear:
+        score: 45
+        band: [40, 59]
+        rationale: >
+          INF violations alleged; post-Crimea NATO-Russia tension; New START in
+          force but modernisation universal; nuclear rhetoric entering US politics.
+      climate:
+        score: 50
+        band: [40, 59]
+        rationale: >
+          Paris entered into force that month — the strongest the architecture
+          had ever been — and the election immediately threatened it.
+      biological:
+        score: 45
+        band: [40, 59]
+        rationale: Zika PHEIC in February; post-Ebola reforms landing; underfunded.
+      ai_shock:
+        score: 22
+        band: [20, 39]
+        rationale: >
+          AlphaGo in March. Deep-learning boom underway, deployment narrow, no
+          labour effects, human-in-the-loop the norm.
+      democratic_integrity:
+        score: 42
+        band: [40, 59]
+        rationale: >
+          Election conducted, certified, transfer completed. But a major-party
+          candidate declining in advance to commit to accepting the result, plus
+          documented foreign interference. Norm erosion begins here.
+      coordination:
+        score: 48
+        band: [40, 59]
+        rationale: >
+          Brexit in June; Appellate Body blocking about to begin; Security
+          Council paralysed on Syria. Paris is the counterweight.
+
+  2020-03:
+    label: COVID-19 onset
+    dials:
+      nuclear:
+        score: 48
+        band: [40, 59]
+        rationale: INF dead, Open Skies withdrawal announced, New START expiring in under a year with no extension agreed.
+      climate:
+        score: 58
+        band: [40, 59]
+        rationale: Emissions at pre-pandemic peak; US withdrawal from Paris effective that November; projections near 3C.
+      biological:
+        score: 72
+        band: [60, 79]
+        rationale: >
+          PHEIC in January, pandemic declared that month, uncontained.
+          Surveillance failures and politicised countermeasure access. Matches
+          the band anchor.
+      ai_shock:
+        score: 28
+        band: [20, 39]
+        rationale: GPT-3 mid-year; deployment narrow; synthetic media emerging; no labour effects.
+      democratic_integrity:
+        score: 50
+        band: [40, 59]
+        rationale: >
+          Pandemic response politicised; several Inspectors General removed that
+          spring; norm erosion accelerating ahead of the election.
+      coordination:
+        score: 62
+        band: [60, 79]
+        rationale: >
+          The Appellate Body had ceased functioning that December — dispute
+          settlement literally non-functional. WHO defunding announced in April;
+          unilateral border closures; vaccine nationalism ahead.
+
+  2021-01:
+    label: January 6th
+    dials:
+      nuclear:
+        score: 45
+        band: [40, 59]
+        rationale: New START days from expiry at the start of the month; extension agreed late January, in force 3 February.
+      climate:
+        score: 55
+        band: [40, 59]
+        rationale: Rejoining Paris announced 20 January; direction reversing, physical trajectory unchanged.
+      biological:
+        score: 70
+        band: [60, 79]
+        rationale: >
+          Peak pandemic mortality, with vaccines beginning to roll out — the
+          correction visibly working, which is why this is not higher.
+      ai_shock:
+        score: 30
+        band: [20, 39]
+        rationale: Capability accelerating; deployment still narrow.
+      democratic_integrity:
+        score: 68
+        band: [60, 79]
+        rationale: >
+          A violent attempt to prevent certification, and result-rejection
+          mainstream — 147 members of Congress objected after the attack. But
+          certification completed and the transfer occurred on 20 January. Matches
+          the band anchor exactly.
+      coordination:
+        score: 60
+        band: [60, 79]
+        rationale: Vaccine nationalism at its height; dispute settlement still dead; US beginning to re-engage.
+
+  2022-02:
+    label: Invasion of Ukraine
+    dials:
+      nuclear:
+        score: 68
+        band: [60, 79]
+        rationale: >
+          Explicit nuclear signalling on 24 and 27 February; a nuclear-armed
+          state at war. Inspections would suspend that August. Matches the anchor.
+      climate:
+        score: 58
+        band: [40, 59]
+        rationale: Energy crisis and European coal restart; the IRA is six months away.
+      biological:
+        score: 55
+        band: [40, 59]
+        rationale: Omicron receding; vaccines widely available in wealthy countries; pandemic transitioning.
+      ai_shock:
+        score: 35
+        band: [20, 39]
+        rationale: Pre-ChatGPT by nine months; DALL-E 2 two months away. Capability accelerating sharply.
+      democratic_integrity:
+        score: 58
+        band: [40, 59]
+        rationale: >
+          Election denial institutionalised in candidate selection; state-level
+          election administration under sustained pressure.
+      coordination:
+        score: 58
+        band: [40, 59]
+        rationale: >
+          Genuinely mixed. Western alliance response was a coordination success —
+          sanctions, NATO cohesion. Security Council wholly paralysed by veto and
+          much of the global South non-aligned.

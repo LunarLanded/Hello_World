@@ -1,0 +1,25 @@
+{
+  "source_id": "ucdp_prio",
+  "metric": "nuclear_power_active_conflicts",
+  "unit": "conflict-years with a nuclear-armed party",
+  "dial": "nuclear",
+  "url": "https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261-csv.zip",
+  "sha256": "5f951743222964674a446e32a5a871077b29bd13349588d85fc59953d89c878a",
+  "fetched_at": "2026-11-19T09:06:21+00:00",
+  "points": 11,
+  "provisional_points": 0,
+  "provisional_note": null,
+  "series": {
+    "2015": 9,
+    "2016": 9,
+    "2017": 8,
+    "2018": 9,
+    "2019": 10,
+    "2020": 8,
+    "2021": 7,
+    "2022": 8,
+    "2023": 10,
+    "2024": 12,
+    "2025": 15
+  }
+}

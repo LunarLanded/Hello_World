@@ -1,0 +1,286 @@
+# ---------------------------------------------------------------------------
+# GAO decisions under the Impoundment Control Act — hand-kept
+#
+# The rubric's hard indicator for democratic_integrity / legislative_constraint:
+# "GAO decisions finding Impoundment Control Act violations". A nonpartisan
+# legal finding that the executive withheld money Congress appropriated. There
+# is no feed (method/v0.1/sources.yml, dem_legislative_constraint,
+# gao_feeds_checked), so this list is kept by hand.
+#
+# DECISIONS THAT FIND NO VIOLATION ARE RECORDED TOO. A list of violations alone
+# can only grow, and a rubric that cannot register the check working cannot
+# register it failing (README, method integrity rule 2).
+#
+# Rules for adding an entry:
+#   * Read the decision on GAO's own product page. Enter nothing from memory,
+#     news coverage or a secondary list — each of those was tried while seeding
+#     this file and at least one mislabelled 2025 decisions as 2026.
+#   * `conclusion` is GAO's own words, quoted from that page.
+#   * `finding` is violation | no_violation | mixed (some programs yes, some
+#     no). A reconsideration names the decision it revisits in
+#     `reconsideration_of` and is not counted as a separate decision.
+#   * `checked` is the date you read the page.
+#   * Update `coverage.complete_as_of` only after re-reading GAO's list in
+#     full, not after adding one entry.
+#
+# tools/check_events.py validates this file in CI and prints the counts.
+# ---------------------------------------------------------------------------
+
+source: https://www.gao.gov/legal/appropriations-law/impoundment-control-act
+
+coverage:
+  from: "2010-01-01"
+  complete_as_of: "2026-09-24"
+  statement: >
+    Every decision on GAO's Impoundment Control Act list dated 2010-01-01 or
+    later, as that list read on 2026-09-24, each confirmed against its own
+    product page. Earlier decisions exist (the list continues to 2006 and
+    before) and are not entered; the project's history starts in 2015.
+  newest_listed: >
+    GAO's list, read on 2026-09-24, shows no decision after 2025-09-29 —
+    ten decisions in the four months before that, none in the twelve since.
+    Searches of gao.gov found none either. That is recorded as what the list
+    shows, not confirmed as a fact about GAO; re-check before relying on it.
+
+decisions:
+
+  - id: B-337204.2
+    date: 2025-09-29
+    agency: Department of Homeland Security — FEMA
+    subject: Prior-year federal assistance appropriations
+    finding: violation
+    conclusion: >
+      "FEMA has violated the ICA by improperly withholding, delaying, or
+      effectively precluding the obligation or expenditure of budget
+      authority" — Emergency Food and Shelter Program, Shelter and Services
+      Program, Next Generation Warning System Grants Program.
+    url: https://www.gao.gov/products/b-337204.2
+    checked: 2026-09-24
+
+  - id: B-337204.1
+    date: 2025-09-15
+    agency: Department of Homeland Security — FEMA
+    subject: Fiscal year 2025 federal assistance appropriations
+    finding: mixed
+    conclusion: >
+      "FEMA violated the ICA with regard to the Emergency Food and Shelter
+      Program (EFSP) and Shelter and Services Program (SSP)." No violation for
+      ten other programs, including the State Homeland Security Grant Program
+      and Assistance to Firefighter Grants.
+    url: https://www.gao.gov/products/b-337204.1
+    checked: 2026-09-24
+
+  - id: B-337209
+    date: 2025-08-05
+    agency: Department of Agriculture
+    subject: Environmental Quality Incentives Program, Inflation Reduction Act appropriations
+    finding: no_violation
+    conclusion: >
+      "USDA did not violate the ICA by briefly pausing obligations and
+      expenditures for EQIP consistent with the EOs and USDA memoranda."
+    url: https://www.gao.gov/products/b-337209
+    checked: 2026-09-24
+
+  - id: B-337203
+    date: 2025-08-05
+    agency: Department of Health and Human Services — NIH
+    subject: Availability of funds for grants
+    finding: violation
+    conclusion: >
+      "NIH violated the ICA by withholding funds from obligation and
+      expenditure."
+    url: https://www.gao.gov/products/b-337203
+    checked: 2026-09-24
+
+  - id: B-337208
+    date: 2025-07-31
+    agency: Department of Energy
+    subject: Renew America's Schools Program appropriations
+    finding: mixed
+    conclusion: >
+      "DOE violated the ICA when it delayed the obligation of FY 2025 Schools
+      Program funds." FY 2022-2024 funds: "did not violate the ICA ... the low
+      expenditure rate is the result of a permissible programmatic delay."
+    url: https://www.gao.gov/products/b-337208
+    checked: 2026-09-24
+
+  - id: B-337366
+    date: 2025-07-31
+    agency: Department of Homeland Security
+    subject: >
+      Reductions in force — Office for Civil Rights and Civil Liberties,
+      Immigration Detention Ombudsman, Citizenship and Immigration Services
+      Ombudsman
+    finding: no_violation
+    conclusion: >
+      "we find that DHS did not violate the ICA" ... "amounts have not been
+      unlawfully withheld."
+    url: https://www.gao.gov/products/b-337366
+    checked: 2026-09-24
+
+  - id: B-337202
+    date: 2025-07-23
+    agency: Department of Health and Human Services
+    subject: Head Start program funds
+    finding: violation
+    conclusion: >
+      "we conclude that HHS violated the ICA" — Head Start funds withheld from
+      disbursement between January 20 and April 15, 2025.
+    url: https://www.gao.gov/products/b-337202
+    checked: 2026-09-24
+
+  - id: B-337233
+    date: 2025-07-23
+    agency: Department of the Interior
+    subject: Pause of the Large-Scale Water Recycling and Reuse Program
+    finding: no_violation
+    conclusion: >
+      "DOI did not violate the ICA by pausing obligations and expenditures for
+      the Large-Scale Water Recycling and Reuse Program for a period of thirty
+      days consistent with EO 14154."
+    url: https://www.gao.gov/products/b-337233
+    checked: 2026-09-24
+
+  - id: B-337375
+    date: 2025-06-16
+    agency: Institute of Museum and Library Services
+    subject: Reduction of agency functions
+    finding: violation
+    conclusion: >
+      "IMLS has violated the ICA by withholding funds from obligation and
+      expenditure."
+    url: https://www.gao.gov/products/b-337375
+    checked: 2026-09-24
+
+  - id: B-337142.1
+    date: 2025-06-16
+    agency: Department of Energy
+    subject: Actions in response to the Presidential Memorandum on wind energy
+    finding: no_violation
+    conclusion: >
+      "We find no violation of the ICA by DOE."
+    url: https://www.gao.gov/products/b-337142.1
+    checked: 2026-09-24
+
+  - id: B-337137
+    date: 2025-05-22
+    agency: Department of Transportation — Federal Highway Administration
+    subject: Suspension of state electric vehicle infrastructure deployment plans
+    finding: violation
+    conclusion: >
+      "DOT's withholding of funds from expenditure pursuant to FHWA's
+      memorandum constituted a deferral" ... "DOT is not authorized under the
+      ICA to withhold these funds from expenditure."
+    url: https://www.gao.gov/products/b-337137
+    checked: 2026-09-24
+
+  - id: B-335747
+    date: 2024-04-22
+    agency: Department of Homeland Security
+    subject: Border barrier construction and obligations
+    finding: no_violation
+    conclusion: >
+      "DHS has continued to incur obligations against these appropriations at
+      a rate consistent with the ICA."
+    url: https://www.gao.gov/products/b-335747
+    checked: 2026-09-24
+
+  - id: B-331564.2
+    date: 2022-03-17
+    agency: Office of Management and Budget
+    subject: >
+      Reconsideration — 2019 apportionment letters and congressional
+      notification, State Department Foreign Military Financing
+    finding: no_violation
+    reconsideration_of: B-331564.1
+    conclusion: >
+      Reaffirmed: "OMB did not violate the ICA when it conducted interagency
+      discussions that may have delayed the transmission of a congressional
+      notification for FY 2019 FMF funds."
+    url: https://www.gao.gov/products/b-331564.2
+    checked: 2026-09-24
+
+  - id: B-331564.1
+    date: 2022-02-10
+    agency: Office of Management and Budget
+    subject: >
+      2019 apportionment letters and congressional notification, State
+      Department Foreign Military Financing
+    finding: no_violation
+    conclusion: >
+      "OMB did not violate the ICA when it issued three reapportionment
+      letters in August 2019 or when it engaged in interagency policy
+      discussions regarding State's plan to obligate FMF funds for Ukraine."
+    url: https://www.gao.gov/products/b-331564.1
+    checked: 2026-09-24
+
+  - id: B-333110
+    date: 2021-06-15
+    agency: Office of Management and Budget and Department of Homeland Security
+    subject: Pause of border barrier construction and obligations
+    finding: no_violation
+    conclusion: >
+      "We conclude that neither the Proclamation nor its implementation violate
+      the ICA."
+    url: https://www.gao.gov/products/b-333110-0
+    checked: 2026-09-24
+
+  - id: B-331298
+    date: 2020-12-23
+    agency: Department of Commerce — National Weather Service
+    subject: Appropriations enacted in fiscal years 2018 and 2019
+    finding: no_violation
+    conclusion: >
+      "the Weather Service's execution of its fiscal year 2018 and 2019
+      Operations and Procurement appropriations did not violate the
+      Impoundment Control Act of 1974."
+    url: https://www.gao.gov/products/b-331298
+    checked: 2026-09-24
+
+  - id: B-331564
+    date: 2020-01-16
+    agency: Office of Management and Budget
+    subject: Withholding of Ukraine Security Assistance
+    finding: violation
+    conclusion: >
+      "OMB violated the ICA when it withheld USAI funds from obligation for
+      policy reasons."
+    url: https://www.gao.gov/products/b-331564
+    checked: 2026-09-24
+
+  - id: B-329739
+    date: 2018-12-19
+    agency: Department of Homeland Security — Coast Guard
+    subject: Appropriations for the tenth National Security Cutter
+    finding: violation
+    conclusion: >
+      "DHS violated the ICA" — $95 million withheld without a special message.
+    note: >
+      No report was sent to Congress under the ICA because the funds had
+      since been obligated. Still a violation finding.
+    url: https://www.gao.gov/products/b-329739
+    checked: 2026-09-24
+
+  - id: B-329092
+    date: 2017-12-12
+    agency: Department of Energy — ARPA-E
+    subject: Legislative proposals in the fiscal year 2018 budget request
+    finding: violation
+    conclusion: >
+      "ARPA-E withheld the obligation of $91 million without the President
+      transmitting a special message to Congress. Accordingly, ARPA-E violated
+      the Impoundment Control Act."
+    url: https://www.gao.gov/products/b-329092
+    checked: 2026-09-24
+
+  - id: B-320091
+    date: 2010-07-23
+    agency: National Aeronautics and Space Administration
+    subject: Constellation program and appropriations restrictions, part II
+    finding: no_violation
+    conclusion: >
+      "NASA has not violated the Impoundment Control Act or the provision in
+      the Exploration appropriation concerning termination or elimination of a
+      Constellation program, project, or activity."
+    url: https://www.gao.gov/products/b-320091
+    checked: 2026-09-24

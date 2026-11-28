@@ -1,0 +1,495 @@
+# ---------------------------------------------------------------------------
+# WHO public health emergencies of international concern (PHEICs) — hand-kept
+#
+# The biological dial's 60-79 band opens "Active PHEIC or an uncontained
+# outbreak of a pathogen with pandemic potential", the 20-39 band says "No
+# active PHEIC", and triggers.yml pre-registers a WHO PHEIC declaration as a
+# trigger. WHO Disease Outbreak News (data/history/series/
+# disease_outbreak_bulletins.json) cannot say whether one is in force. This
+# file is the dated record that can. It is not a score.
+#
+# WHAT COUNTS — decisions under the International Health Regulations (2005)
+# on whether an event is a PHEIC, each one of these types and nothing else:
+#   declared       the WHO Director-General determines an event a PHEIC
+#   ended          the Director-General determines it no longer is one
+#   not_declared   an IHR Emergency Committee met on an event that was not a
+#                  PHEIC at the time, and the Director-General did not
+#                  determine one. One entry per meeting: each is a separate
+#                  decision, and MERS was looked at six times in 2014-2015.
+#
+# Meetings that review a PHEIC already in force and keep it are NOT entries —
+# polio alone has had 45. Instead, every PHEIC still open on
+# coverage.complete_as_of carries its most recent continuation in `in_force`,
+# and tools/check_events.py fails if that is more than six months old: an
+# emergency nobody has re-read is not known to be in force.
+#
+# Every entry carries an `event` key. A declared, its ended and any
+# not_declared before it share one key, so the checker can see that a
+# declaration is not ended twice, nothing ends before it starts, and nothing
+# is "not declared" while it is in force. A new emergency from the same
+# pathogen is a new key (mpox 2022 and mpox 2024 are two).
+#
+# Since the IHR amendments in force on 2025-09-19, a determination also says
+# whether the event is a "pandemic emergency". `pandemic_emergency` records
+# that answer where WHO gives it; no event has been determined one.
+#
+# `date` is the date WHO's statement gives for the Director-General's
+# decision, and where it gives none, the date of the statement. The two are
+# never more than a day or two apart, except mpox 2024's end, decided on
+# 2025-09-05 and published 2025-10-30.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — read it on
+# WHO's own statement, quote that page's words, record the date it was read.
+# Nothing from memory, news or a secondary list.
+#
+# tools/check_events.py validates this file in CI and prints, by year, the
+# decisions and the months with a PHEIC in force, with and without polio.
+# ---------------------------------------------------------------------------
+
+coverage:
+  # From 2014, not 2015, so that every month of the series knows what was in
+  # force: the polio and West Africa Ebola emergencies were declared in 2014,
+  # and the one before them (H1N1) ended in 2010.
+  from: "2014-01-01"
+  complete_as_of: "2026-10-05"
+  statement: >
+    Every committee on WHO's IHR Emergency Committees page
+    (https://www.who.int/teams/ihr/ihr-emergency-committees, read 2026-10-05),
+    and every WHO news item since 2014 whose address contains
+    "emergency-committee", "public-health-emergency-of-international-concern"
+    or "pheic", found through the API behind WHO's news pages
+    (https://www.who.int/api/news/newsitems, the same family as the Disease
+    Outbreak News endpoint). 120 items, all read. Believed complete; WHO
+    publishes a statement for every committee meeting, so a decision without
+    one would be the gap, and none was found.
+
+in_force:
+  - event: polio-2014
+    last_confirmed: 2026-08-21
+    quote: >
+      "Based on the current situation regarding WPV1 and cVDPVs, and the
+      reports provided by affected countries, the Director-General accepted
+      the Committee's assessment, and on 21 August 2026 determined that the
+      poliovirus situation continues to constitute a public health emergency
+      of international concern (PHEIC) with respect to WPV1 and cVDPV. He
+      further followed the advice of the Committee that the poliovirus
+      situation does not constitute a pandemic emergency."
+    url: https://www.who.int/news/item/25-08-2026-statement-of-the-forty-fifth-meeting-of-the-polio-ihr-emergency-committee
+    checked: 2026-10-05
+    note: The forty-fifth meeting. Polio has been a PHEIC continuously since 2014-05-05.
+
+  - event: ebola-bundibugyo-2026
+    last_confirmed: 2026-08-24
+    quote: >
+      "Concurring with the advice expressed by the Committee during the
+      meeting, the DG determined that the BVD epidemic in the DRC continues to
+      meet the criteria of a public health emergency of international concern
+      (PHEIC), but not those of a pandemic emergency. Accordingly, on 24
+      August 2026, the DG, considering the advice offered by the Committee,
+      issued temporary recommendations to States Parties"
+    url: https://www.who.int/news/item/28-08-2026-second-meeting-of-the-ihr-emergency-committee-on-the-epidemic-of-ebola-bundibugyo-virus-disease-in-the-democratic-republic-of-the-congo---meeting-report
+    checked: 2026-10-05
+    note: The second meeting names only the DRC; the declaration named the DRC and Uganda.
+
+not_included:
+  - what: Hantavirus (Andes virus) cases linked to a cruise ship, May 2026
+    why: >
+      WHO responded (news items of 2026-05-07, 05-09, 05-14, 06-12) but no
+      Emergency Committee was convened, so there is no IHR decision to record.
+      A disease WHO watched without a committee is a Disease Outbreak News
+      matter.
+  - what: Continuation decisions on a PHEIC already in force
+    why: See the header. The latest one per open emergency is in `in_force`.
+
+events:
+  - id: ebola-bundibugyo-declared-2026
+    event: ebola-bundibugyo-2026
+    date: 2026-05-17
+    type: declared
+    pathogen: Bundibugyo virus (Ebola disease)
+    pandemic_emergency: false
+    quote: >
+      "the Director-General of the World Health Organization (WHO), after
+      having consulted the States Parties where the event is known to be
+      currently occurring, is hereby determining that the Ebola disease
+      caused by Bundibugyo virus in the Democratic Republic of the Congo and
+      Uganda constitutes a public health emergency of international concern
+      (PHEIC), but does not meet the criteria of pandemic emergency, as
+      defined in the IHR."
+    url: https://www.who.int/news/item/17-05-2026-epidemic-of-ebola-disease-in-the-democratic-republic-of-the-congo-and-uganda-determined-a-public-health-emergency-of-international-concern
+    checked: 2026-10-05
+    note: >
+      The first PHEIC determined before its Emergency Committee met (under
+      Article 12(2), after consulting the States concerned); the committee
+      met on 2026-05-19 and agreed. The first determination to answer the
+      pandemic-emergency question.
+
+  - id: mpox-2024-ended
+    event: mpox-2024
+    date: 2025-09-05
+    type: ended
+    pathogen: mpox (clade I)
+    pandemic_emergency: false
+    quote: >
+      "Concurring with the advice and considerations expressed by the
+      Committee during the meeting, the WHO Director-General, on 5 September
+      2025, determined that the upsurge of mpox 2024 no longer constitutes a
+      public health emergency of international concern (PHEIC)."
+    url: https://www.who.int/news/item/30-10-2025-fifth-meeting-of-the-international-health-regulations-(2005)-emergency-committee-regarding-the-upsurge-of-mpox-2024
+    checked: 2026-10-05
+    note: >
+      Decided 2025-09-05, published 2025-10-30. The committee gave as one
+      reason that "the protracted PHEIC status of an event may undermine, in
+      the future, the global public health early warning function". Ended
+      before the IHR amendments took effect, so no pandemic-emergency
+      question arose; recorded false because none was determined.
+
+  - id: mpox-2024-declared
+    event: mpox-2024
+    date: 2024-08-14
+    type: declared
+    pathogen: mpox (clade I)
+    quote: >
+      "WHO Director-General Dr Tedros Adhanom Ghebreyesus has determined that
+      the upsurge of mpox in the Democratic Republic of the Congo (DRC) and a
+      growing number of countries in Africa constitutes a public health
+      emergency of international concern (PHEIC) under the International
+      Health Regulations (2005) (IHR)."
+    url: https://www.who.int/news/item/14-08-2024-who-director-general-declares-mpox-outbreak-a-public-health-emergency-of-international-concern
+    checked: 2026-10-05
+
+  - id: mpox-2022-ended
+    event: mpox-2022
+    date: 2023-05-11
+    type: ended
+    pathogen: mpox
+    quote: >
+      "The WHO Director-General expresses his gratitude to the Chair, Members,
+      and Advisors for their advice and concurs with this advice that the
+      event no longer constitutes a PHEIC"
+    url: https://www.who.int/news/item/11-05-2023-fifth-meeting-of-the-international-health-regulations-(2005)-(ihr)-emergency-committee-on-the-multi-country-outbreak-of-monkeypox-(mpox)
+    checked: 2026-10-05
+
+  - id: covid-19-ended
+    event: covid-19
+    date: 2023-05-05
+    type: ended
+    pathogen: SARS-CoV-2
+    quote: >
+      "The WHO Director-General concurs with the advice offered by the
+      Committee regarding the ongoing COVID-19 pandemic. He determines that
+      COVID-19 is now an established and ongoing health issue which no longer
+      constitutes a public health emergency of international concern (PHEIC)."
+    url: https://www.who.int/news/item/05-05-2023-statement-on-the-fifteenth-meeting-of-the-international-health-regulations-(2005)-emergency-committee-regarding-the-coronavirus-disease-(covid-19)-pandemic
+    checked: 2026-10-05
+
+  - id: mpox-2022-declared
+    event: mpox-2022
+    date: 2022-07-23
+    type: declared
+    pathogen: mpox
+    quote: >
+      "the Director-General has determined that the multi-country outbreak of
+      monkeypox constitutes a Public Health Emergency of International
+      Concern."
+    url: https://www.who.int/news/item/23-07-2022-second-meeting-of-the-international-health-regulations-(2005)-(ihr)-emergency-committee-regarding-the-multi-country-outbreak-of-monkeypox
+    checked: 2026-10-05
+    note: The committee "did not reach a consensus"; the Director-General decided.
+
+  - id: mpox-2022-not-declared-2022-06
+    event: mpox-2022
+    date: 2022-06-25
+    type: not_declared
+    pathogen: mpox
+    quote: >
+      "The WHO Director-General concurs with the advice offered by the IHR
+      Emergency Committee regarding the multi-country monkeypox outbreak and,
+      at present, does not determine that the event constitutes a Public
+      Health Emergency of International Concern"
+    url: https://www.who.int/news/item/25-06-2022-meeting-of-the-international-health-regulations-(2005)-emergency-committee--regarding-the-multi-country-monkeypox-outbreak
+    checked: 2026-10-05
+
+  - id: ebola-kivu-ended
+    event: ebola-kivu-2018
+    date: 2020-06-26
+    type: ended
+    pathogen: Ebola virus
+    quote: >
+      "Based on this advice, the report made by the affected State Party and
+      the currently available information, the Director-General accepted the
+      Committee's assessment and on 26 June 2020 declared the end of the
+      Public Health Emergency of International Concern (PHEIC) for this
+      event."
+    url: https://www.who.int/news/item/26-06-2020-final-statement-on-the-8th-meeting-of-the-international-health-regulations
+    checked: 2026-10-05
+
+  - id: covid-19-declared
+    event: covid-19
+    date: 2020-01-30
+    type: declared
+    pathogen: SARS-CoV-2
+    quote: >
+      "The Director-General declared that the outbreak of 2019-nCoV
+      constitutes a PHEIC and accepted the Committee's advice and issued this
+      advice as Temporary Recommendations under the IHR."
+    url: https://www.who.int/news/item/30-01-2020-statement-on-the-second-meeting-of-the-international-health-regulations-(2005)-emergency-committee-regarding-the-outbreak-of-novel-coronavirus-(2019-ncov)
+    checked: 2026-10-05
+
+  - id: covid-19-not-declared-2020-01
+    event: covid-19
+    date: 2020-01-23
+    type: not_declared
+    pathogen: SARS-CoV-2
+    quote: >
+      "On 22 January, the members of the Emergency Committee expressed
+      divergent views on whether this event constitutes a PHEIC or not. At
+      that time, the advice was that the event did not constitute a PHEIC,
+      but the Committee members agreed on the urgency of the situation and
+      suggested that the Committee should be reconvened in a matter of days
+      to examine the situation further."
+    url: https://www.who.int/news/item/23-01-2020-statement-on-the-meeting-of-the-international-health-regulations-(2005)-emergency-committee-regarding-the-outbreak-of-novel-coronavirus-(2019-ncov)
+    checked: 2026-10-05
+    note: The meeting ran over 22 and 23 January. Declared seven days later.
+
+  - id: ebola-kivu-declared
+    event: ebola-kivu-2018
+    date: 2019-07-17
+    type: declared
+    pathogen: Ebola virus
+    quote: >
+      "the Director-General accepted the Committee's assessment and on 17
+      July 2019 declared the Ebola outbreak in the Democratic Republic of the
+      Congo a Public Health Emergency of International Concern (PHEIC)."
+    url: https://www.who.int/news/item/17-07-2019-statement-on-the-meeting-of-the-international-healthregulations-(2005)-emergency-committee-for-ebolavirus-disease-in-the-democratic-republic-of-the-congo-on-17-july-2019
+    checked: 2026-10-05
+    note: Declared at the fourth meeting on this outbreak; the first three declined.
+
+  - id: ebola-kivu-not-declared-2019-06
+    event: ebola-kivu-2018
+    date: 2019-06-14
+    type: not_declared
+    pathogen: Ebola virus
+    quote: >
+      "the Director-General accepted the Committee's assessment that the
+      Ebola outbreak in the Democratic Republic of the Congo does not
+      constitute a Public Health Emergency of International Concern."
+    url: https://www.who.int/news/item/14-06-2019-statement-on-the-meeting-of-the-international-health-regulations-(2005)-emergency-committee-for-ebola-virus-disease-in-the-democratic-republic-of-the-congo
+    checked: 2026-10-05
+
+  - id: ebola-kivu-not-declared-2019-04
+    event: ebola-kivu-2018
+    date: 2019-04-12
+    type: not_declared
+    pathogen: Ebola virus
+    quote: >
+      "the Director-General accepted the Committee's assessment and on 12
+      April 2019 did not declare the Ebola outbreak in the Democratic
+      Republic of the Congo a Public Health Emergency of International
+      Concern."
+    url: https://www.who.int/news/item/12-04-2019-statement-on-the-meeting-of-the-international-health-regulations-(2005)-emergency-committee-for-ebola-virus-disease-in-the-democratic-republic-of-the-congo-on-12th-april-2019
+    checked: 2026-10-05
+
+  - id: ebola-kivu-not-declared-2018-10
+    event: ebola-kivu-2018
+    date: 2018-10-17
+    type: not_declared
+    pathogen: Ebola virus
+    quote: >
+      "the Director-General accepted the Committee's assessment and on 17
+      October did not declare the Ebola outbreak in the Democratic Republic
+      of the Congo a Public Health Emergency of International Concern."
+    url: https://www.who.int/news/item/17-10-2018-statement-on-the-meeting-of-the-ihr-emergency-committee-on-the-ebola-outbreak-in-drc
+    checked: 2026-10-05
+
+  - id: ebola-equateur-not-declared-2018-05
+    event: ebola-equateur-2018
+    date: 2018-05-18
+    type: not_declared
+    pathogen: Ebola virus
+    quote: >
+      "the Director-General accepted the Committee's assessment and on 18 May
+      2018 did not declare the Ebola outbreak in the Democratic Republic of
+      the Congo a Public Health Emergency of International Concern (PHEIC)."
+    url: https://www.who.int/news/item/18-05-2018-statement-on-the-1st-meeting-of-the-ihr-emergency-committee-regarding-the-ebola-outbreak-in-2018
+    checked: 2026-10-05
+    note: Équateur province; a separate outbreak from Kivu, which began that August.
+
+  - id: zika-ended
+    event: zika-2016
+    date: 2016-11-18
+    type: ended
+    pathogen: Zika virus
+    quote: >
+      "Based on this advice, the Director-General declared the end of the
+      Public Health Emergency of International Concern (PHEIC)."
+    url: https://www.who.int/news/item/18-11-2016-fifth-meeting-of-the-emergency-committee-under-the-international-health-regulations-(2005)-regarding-microcephaly-other-neurological-disorders-and-zika-virus
+    checked: 2026-10-05
+
+  - id: yellow-fever-not-declared-2016-08
+    event: yellow-fever-2016
+    date: 2016-08-31
+    type: not_declared
+    pathogen: yellow fever virus
+    quote: >
+      "the Director-General accepted the Committee's assessment that the
+      event does not constitute a Public Health Emergency of International
+      Concern at this time"
+    url: https://www.who.int/news/item/31-08-2016-second-meeting-of-the-emergency-committee-under-the-international-health-regulations-(2005)-concerning-yellow-fever
+    checked: 2026-10-05
+
+  - id: yellow-fever-not-declared-2016-05
+    event: yellow-fever-2016
+    date: 2016-05-19
+    type: not_declared
+    pathogen: yellow fever virus
+    quote: >
+      "the Director-General accepted the Committee's assessment that the
+      current yellow fever situation is serious and of great concern and
+      requires intensified control measures, but does not constitute a PHEIC
+      at this time."
+    url: https://www.who.int/news/item/19-05-2016-meeting-of-the-emergency-committee-under-the-international-health-regulations-(2005)-concerning-yellow-fever
+    checked: 2026-10-05
+    note: Urban outbreaks in Angola and the Democratic Republic of the Congo.
+
+  - id: ebola-west-africa-ended
+    event: ebola-west-africa-2014
+    date: 2016-03-29
+    type: ended
+    pathogen: Ebola virus
+    quote: >
+      "Based on the advice of the Emergency Committee, and her own assessment
+      of the situation, the Director-General terminated the Public Health
+      Emergency of International Concern (PHEIC) regarding the Ebola virus
+      disease outbreak in West Africa, in accordance with the International
+      Health Regulations (2005)."
+    url: https://www.who.int/news/item/29-03-2016-statement-on-the-9th-meeting-of-the-ihr-emergency-committee-regarding-the-ebola-outbreak-in-west-africa
+    checked: 2026-10-05
+
+  - id: zika-declared
+    event: zika-2016
+    date: 2016-02-01
+    type: declared
+    pathogen: Zika virus
+    quote: >
+      "Based on this advice the Director-General declared a Public Health
+      Emergency of International Concern (PHEIC) on 1 February 2016."
+    url: https://www.who.int/news/item/01-02-2016-who-statement-on-the-first-meeting-of-the-international-health-regulations-(2005)-(ihr-2005)-emergency-committee-on-zika-virus-and-observed-increase-in-neurological-disorders-and-neonatal-malformations
+    checked: 2026-10-05
+    note: >
+      Strictly, the emergency was "the recent cluster of microcephaly cases
+      and other neurological disorders reported in Brazil", with Zika the
+      suspected cause; WHO's committee page files it as Zika.
+
+  - id: mers-not-declared-2015-09
+    event: mers-cov
+    date: 2015-09-03
+    type: not_declared
+    pathogen: MERS-CoV
+    quote: >
+      "Members of the EC agreed that the situation still does not constitute
+      a Public Health Emergency of International Concern (PHEIC). ... Based
+      on the Committee's advice and information currently available, the
+      Director-General accepted the Committee's assessment."
+    url: https://www.who.int/news/item/03-09-2015-who-statement-on-the-tenth-meeting-of-the-ihr-emergency-committee-regarding-mers
+    checked: 2026-10-05
+    note: The tenth and last MERS committee meeting.
+
+  - id: mers-not-declared-2015-06
+    event: mers-cov
+    date: 2015-06-17
+    type: not_declared
+    pathogen: MERS-CoV
+    quote: >
+      "The Committee concluded that the conditions for a Public Health
+      Emergency of International Concern have not been met. ... Based on the
+      Committee's advice and information currently available, the
+      Director-General accepted the Committee's assessment."
+    url: https://www.who.int/news/item/17-06-2015-who-statement-on-the-ninth-meeting-of-the-ihr-emergency-committee-regarding-mers-cov
+    checked: 2026-10-05
+    note: During the Republic of Korea hospital outbreak.
+
+  - id: mers-not-declared-2015-02
+    event: mers-cov
+    date: 2015-02-05
+    type: not_declared
+    pathogen: MERS-CoV
+    quote: >
+      "The Committee unanimously concluded that the conditions for a Public
+      Health Emergency of International Concern (PHEIC) have not been met.
+      ... Based on the Committee's advice and information currently
+      available, the Director-General accepted the Committee's assessment."
+    url: https://www.who.int/news/item/05-02-2015-who-statement-on-the-eighth-meeting-of-the-ihr-emergency-committee-regarding-mers-cov
+    checked: 2026-10-05
+
+  - id: mers-not-declared-2014-10
+    event: mers-cov
+    date: 2014-10-01
+    type: not_declared
+    pathogen: MERS-CoV
+    quote: >
+      "The Committee unanimously concluded that the conditions for a Public
+      Health Emergency of International Concern (PHEIC) have not yet been
+      met. ... Based on the Committee's advice, and information currently
+      available, the Director-General accepted the Committee's assessment."
+    url: https://www.who.int/news/item/01-10-2014-who-statement-on-the-seventh-meeting-of-the-ihr-emergency-committee-regarding-mers-cov
+    checked: 2026-10-05
+
+  - id: ebola-west-africa-declared
+    event: ebola-west-africa-2014
+    date: 2014-08-08
+    type: declared
+    pathogen: Ebola virus
+    quote: >
+      "Based on this advice, the reports made by affected States Parties and
+      the currently available information, the Director-General accepted the
+      Committee's assessment and on 8 August 2014 declared the Ebola outbreak
+      in West Africa a Public Health Emergency of International Concern
+      (PHEIC)."
+    url: https://www.who.int/news/item/08-08-2014-statement-on-the-1st-meeting-of-the-ihr-emergency-committee-on-the-2014-ebola-outbreak-in-west-africa
+    checked: 2026-10-05
+
+  - id: mers-not-declared-2014-06
+    event: mers-cov
+    date: 2014-06-17
+    type: not_declared
+    pathogen: MERS-CoV
+    quote: >
+      "As a result, the Committee unanimously concluded that the conditions
+      for a Public Health Emergency of International Concern (PHEIC) have not
+      yet been met. ... Based on the Committee's advice, and information
+      currently available, the Director-General accepted the Committee's
+      assessment."
+    url: https://www.who.int/news/item/17-06-2014-who-statement-on-the-sixth-meeting-of-the-ihr-emergency-committee-concerning-mers-cov
+    checked: 2026-10-05
+
+  - id: mers-not-declared-2014-05
+    event: mers-cov
+    date: 2014-05-14
+    type: not_declared
+    pathogen: MERS-CoV
+    quote: >
+      "As a result of their deliberations, the Committee concluded that the
+      conditions for a Public Health Emergency of International Concern
+      (PHEIC) have not yet been met. ... Based on the Committee's advice, and
+      information currently available, the Director-General accepted the
+      Committee's assessment."
+    url: https://www.who.int/news/item/14-05-2014-who-statement-on-the-fifth-meeting-of-the-ihr-emergency-committee-concerning-mers-cov
+    checked: 2026-10-05
+
+  - id: polio-declared
+    event: polio-2014
+    date: 2014-05-05
+    type: declared
+    pathogen: poliovirus
+    quote: >
+      "Based on this advice, the reports made by affected States Parties and
+      the currently available information, the Director-General accepted the
+      Committee's assessment and on 5 May 2014 declared the international
+      spread of wild poliovirus in 2014 a Public Health Emergency of
+      International Concern (PHEIC)."
+    url: https://www.who.int/news/item/05-05-2014-who-statement-on-the-meeting-of-the-international-health-regulations-emergency-committee-concerning-the-international-spread-of-wild-poliovirus
+    checked: 2026-10-05
+    note: >
+      Never ended. Since 2014 its scope has widened from wild poliovirus to
+      vaccine-derived strains (cVDPV), as the 2026 continuation's own words
+      show (see in_force).

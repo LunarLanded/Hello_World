@@ -1,0 +1,11 @@
+{
+  "source_id": "aiid",
+  "url": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/backup-20261116100722.tar.bz2",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-11-19T08:34:56+00:00",
+  "sha256": "5a144db0e571b946f6db4a8a764e0216692376be0f1a4a2cacd4f9b6c38d2026",
+  "bytes": 1042596,
+  "stored": "gzip; sha256 and bytes are of the uncompressed body",
+  "handler_version": "1"
+}

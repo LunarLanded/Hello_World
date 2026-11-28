@@ -1,0 +1,10 @@
+{
+  "source_id": "who_gho",
+  "url": "https://www.who.int/api/emergencies/diseaseoutbreaknews?sf_provider=dynamicProvider372&sf_culture=en&%24filter=PublicationDateAndTime%20ge%202015-01-01T00:00:00Z&%24count=true&%24orderby=PublicationDateAndTime%20asc,Id%20asc&%24select=Id,Title,PublicationDateAndTime,DonId,UrlName&%24expand=EmergencyEvent(%24select=EventId)&%24top=100",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-11-19T08:34:15+00:00",
+  "sha256": "bab337903db5d2b252074f2824fb8ce8f5dbd6a124711290619d1ff434ddb4a9",
+  "bytes": 158950,
+  "handler_version": "1"
+}

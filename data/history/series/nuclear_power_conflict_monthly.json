@@ -1,0 +1,1018 @@
+{
+  "source_id": "ucdp_ged",
+  "metric": "nuclear_power_conflict_monthly",
+  "unit": "events / deaths",
+  "dial": "nuclear",
+  "url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
+  "sha256": "8c941d84954e555ee2e54f40fa04d9203bf1e2f962203d0a9930966c4947c667",
+  "fetched_at": "2026-11-19T09:06:10+00:00",
+  "points": 141,
+  "provisional_points": 9,
+  "provisional_note": "months after the full GED release come from UCDP's candidate files, which UCDP revises when the next full release lands; null months are ones no file on the downloads page covers. EVENT COUNTS DO NOT CARRY ACROSS THAT SEAM: candidate files code fewer, larger events (2026: 16 deaths per event against 9 in 2025, events roughly halved, deaths roughly level). Compare deaths across it, never events",
+  "files": [
+    {
+      "url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
+      "sha256": "8c941d84954e555ee2e54f40fa04d9203bf1e2f962203d0a9930966c4947c667",
+      "covers": "1989-01..2025-12"
+    },
+    {
+      "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_01_26_09.csv",
+      "sha256": "134da9b3df08b65266802c4b662e572f396c70c92ab62297319be657540bcede",
+      "covers": "2026-01..2026-09"
+    },
+    {
+      "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_9.csv",
+      "sha256": "20256b0d674f4c58d747c7c75ddc012eabfedf44ada22f436ef2d9a6405567d5",
+      "covers": "2026-09..2026-09"
+    }
+  ],
+  "series": {
+    "2015-01": {
+      "events": 65.8,
+      "deaths": 359.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 6460.3
+    },
+    "2015-02": {
+      "events": 34.8,
+      "deaths": 152.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 6363.8
+    },
+    "2015-03": {
+      "events": 40.8,
+      "deaths": 365.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 6604.7
+    },
+    "2015-04": {
+      "events": 55.8,
+      "deaths": 279.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 6682.6
+    },
+    "2015-05": {
+      "events": 45.6,
+      "deaths": 244.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 6751.5
+    },
+    "2015-06": {
+      "events": 48.2,
+      "deaths": 362.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 6466.4
+    },
+    "2015-07": {
+      "events": 44.7,
+      "deaths": 149.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 4515.3
+    },
+    "2015-08": {
+      "events": 67.5,
+      "deaths": 345.8,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 4047.7
+    },
+    "2015-09": {
+      "events": 40.8,
+      "deaths": 216.8,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 3819.1
+    },
+    "2015-10": {
+      "events": 50.0,
+      "deaths": 154.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 3612.7
+    },
+    "2015-11": {
+      "events": 36.0,
+      "deaths": 154.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 3281.3
+    },
+    "2015-12": {
+      "events": 30.0,
+      "deaths": 101.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 2882.9
+    },
+    "2016-01": {
+      "events": 50.4,
+      "deaths": 178.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 2702.1
+    },
+    "2016-02": {
+      "events": 42.4,
+      "deaths": 172.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 2722.3
+    },
+    "2016-03": {
+      "events": 53.4,
+      "deaths": 199.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 2556.5
+    },
+    "2016-04": {
+      "events": 35.4,
+      "deaths": 141.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 2418.6
+    },
+    "2016-05": {
+      "events": 45.2,
+      "deaths": 112.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 2286.5
+    },
+    "2016-06": {
+      "events": 37.2,
+      "deaths": 98.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 2021.9
+    },
+    "2016-07": {
+      "events": 33.0,
+      "deaths": 70.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1942.6
+    },
+    "2016-08": {
+      "events": 37.0,
+      "deaths": 105.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1701.8
+    },
+    "2016-09": {
+      "events": 42.0,
+      "deaths": 129.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1614.0
+    },
+    "2016-10": {
+      "events": 63.0,
+      "deaths": 225.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1685.0
+    },
+    "2016-11": {
+      "events": 56.0,
+      "deaths": 144.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1675.0
+    },
+    "2016-12": {
+      "events": 27.0,
+      "deaths": 48.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1622.0
+    },
+    "2017-01": {
+      "events": 35.4,
+      "deaths": 76.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1520.3
+    },
+    "2017-02": {
+      "events": 50.1,
+      "deaths": 279.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1627.1
+    },
+    "2017-03": {
+      "events": 32.3,
+      "deaths": 152.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1580.1
+    },
+    "2017-04": {
+      "events": 32.3,
+      "deaths": 141.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1580.2
+    },
+    "2017-05": {
+      "events": 36.3,
+      "deaths": 127.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1595.5
+    },
+    "2017-06": {
+      "events": 54.8,
+      "deaths": 150.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1648.4
+    },
+    "2017-07": {
+      "events": 39.4,
+      "deaths": 105.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1683.4
+    },
+    "2017-08": {
+      "events": 41.1,
+      "deaths": 128.4,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1706.8
+    },
+    "2017-09": {
+      "events": 48.6,
+      "deaths": 87.8,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1665.6
+    },
+    "2017-10": {
+      "events": 36.6,
+      "deaths": 103.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1544.5
+    },
+    "2017-11": {
+      "events": 38.7,
+      "deaths": 90.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1491.0
+    },
+    "2017-12": {
+      "events": 44.4,
+      "deaths": 133.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1576.9
+    },
+    "2018-01": {
+      "events": 50.7,
+      "deaths": 92.7,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1593.0
+    },
+    "2018-02": {
+      "events": 50.3,
+      "deaths": 118.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1432.3
+    },
+    "2018-03": {
+      "events": 47.0,
+      "deaths": 127.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1407.0
+    },
+    "2018-04": {
+      "events": 36.0,
+      "deaths": 160.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1425.7
+    },
+    "2018-05": {
+      "events": 54.1,
+      "deaths": 151.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1449.5
+    },
+    "2018-06": {
+      "events": 30.1,
+      "deaths": 79.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1377.7
+    },
+    "2018-07": {
+      "events": 53.1,
+      "deaths": 129.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1401.8
+    },
+    "2018-08": {
+      "events": 42.1,
+      "deaths": 92.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1365.5
+    },
+    "2018-09": {
+      "events": 38.1,
+      "deaths": 109.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1386.8
+    },
+    "2018-10": {
+      "events": 37.1,
+      "deaths": 91.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1374.0
+    },
+    "2018-11": {
+      "events": 63.6,
+      "deaths": 133.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1417.1
+    },
+    "2018-12": {
+      "events": 29.6,
+      "deaths": 52.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1335.8
+    },
+    "2019-01": {
+      "events": 38.5,
+      "deaths": 108.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1351.1
+    },
+    "2019-02": {
+      "events": 30.0,
+      "deaths": 130.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1362.8
+    },
+    "2019-03": {
+      "events": 36.9,
+      "deaths": 89.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1325.0
+    },
+    "2019-04": {
+      "events": 38.4,
+      "deaths": 102.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1267.1
+    },
+    "2019-05": {
+      "events": 58.1,
+      "deaths": 149.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1265.6
+    },
+    "2019-06": {
+      "events": 42.0,
+      "deaths": 105.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1291.5
+    },
+    "2019-07": {
+      "events": 42.5,
+      "deaths": 119.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1281.9
+    },
+    "2019-08": {
+      "events": 29.5,
+      "deaths": 71.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1261.3
+    },
+    "2019-09": {
+      "events": 23.0,
+      "deaths": 94.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1246.2
+    },
+    "2019-10": {
+      "events": 27.0,
+      "deaths": 49.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1204.1
+    },
+    "2019-11": {
+      "events": 38.0,
+      "deaths": 106.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1176.5
+    },
+    "2019-12": {
+      "events": 29.0,
+      "deaths": 67.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1190.9
+    },
+    "2020-01": {
+      "events": 27.3,
+      "deaths": 243.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1326.5
+    },
+    "2020-02": {
+      "events": 34.3,
+      "deaths": 104.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1301.0
+    },
+    "2020-03": {
+      "events": 18.3,
+      "deaths": 62.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1274.4
+    },
+    "2020-04": {
+      "events": 55.2,
+      "deaths": 148.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1320.6
+    },
+    "2020-05": {
+      "events": 42.0,
+      "deaths": 121.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1292.0
+    },
+    "2020-06": {
+      "events": 48.0,
+      "deaths": 166.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1353.0
+    },
+    "2020-07": {
+      "events": 48.0,
+      "deaths": 150.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1383.5
+    },
+    "2020-08": {
+      "events": 45.7,
+      "deaths": 95.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1407.2
+    },
+    "2020-09": {
+      "events": 46.2,
+      "deaths": 111.7,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1424.9
+    },
+    "2020-10": {
+      "events": 40.8,
+      "deaths": 98.7,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1474.6
+    },
+    "2020-11": {
+      "events": 49.2,
+      "deaths": 160.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1529.1
+    },
+    "2020-12": {
+      "events": 34.0,
+      "deaths": 71.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1533.1
+    },
+    "2021-01": {
+      "events": 33.0,
+      "deaths": 105.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1394.5
+    },
+    "2021-02": {
+      "events": 35.0,
+      "deaths": 100.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1390.0
+    },
+    "2021-03": {
+      "events": 31.7,
+      "deaths": 71.7,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1399.1
+    },
+    "2021-04": {
+      "events": 31.3,
+      "deaths": 74.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1325.1
+    },
+    "2021-05": {
+      "events": 121.0,
+      "deaths": 340.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1544.1
+    },
+    "2021-06": {
+      "events": 39.0,
+      "deaths": 89.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1467.1
+    },
+    "2021-07": {
+      "events": 36.0,
+      "deaths": 90.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1407.1
+    },
+    "2021-08": {
+      "events": 51.5,
+      "deaths": 104.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1416.4
+    },
+    "2021-09": {
+      "events": 31.5,
+      "deaths": 76.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1381.2
+    },
+    "2021-10": {
+      "events": 49.0,
+      "deaths": 111.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1393.5
+    },
+    "2021-11": {
+      "events": 33.0,
+      "deaths": 87.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1320.0
+    },
+    "2021-12": {
+      "events": 45.0,
+      "deaths": 90.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1339.0
+    },
+    "2022-01": {
+      "events": 47.0,
+      "deaths": 89.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 1323.0
+    },
+    "2022-02": {
+      "events": 285.8,
+      "deaths": 3590.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 4813.6
+    },
+    "2022-03": {
+      "events": 1113.8,
+      "deaths": 27356.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 32098.1
+    },
+    "2022-04": {
+      "events": 634.4,
+      "deaths": 15568.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 47592.3
+    },
+    "2022-05": {
+      "events": 733.0,
+      "deaths": 8348.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 55600.5
+    },
+    "2022-06": {
+      "events": 840.1,
+      "deaths": 4778.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 60289.5
+    },
+    "2022-07": {
+      "events": 731.4,
+      "deaths": 4556.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 64755.5
+    },
+    "2022-08": {
+      "events": 878.1,
+      "deaths": 5044.7,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 69695.7
+    },
+    "2022-09": {
+      "events": 872.2,
+      "deaths": 6018.8,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 75638.0
+    },
+    "2022-10": {
+      "events": 715.7,
+      "deaths": 6829.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 82356.9
+    },
+    "2022-11": {
+      "events": 593.0,
+      "deaths": 8910.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 91180.1
+    },
+    "2022-12": {
+      "events": 593.4,
+      "deaths": 10703.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 101794.0
+    },
+    "2023-01": {
+      "events": 898.0,
+      "deaths": 9491.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 111196.6
+    },
+    "2023-02": {
+      "events": 665.6,
+      "deaths": 7978.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 115584.3
+    },
+    "2023-03": {
+      "events": 742.4,
+      "deaths": 7996.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 96224.3
+    },
+    "2023-04": {
+      "events": 605.2,
+      "deaths": 4992.4,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 85648.2
+    },
+    "2023-05": {
+      "events": 930.5,
+      "deaths": 5285.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 82585.5
+    },
+    "2023-06": {
+      "events": 778.1,
+      "deaths": 5333.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 83140.6
+    },
+    "2023-07": {
+      "events": 842.1,
+      "deaths": 5060.7,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 83645.3
+    },
+    "2023-08": {
+      "events": 1161.1,
+      "deaths": 4940.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 83541.5
+    },
+    "2023-09": {
+      "events": 1014.8,
+      "deaths": 4236.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 81759.3
+    },
+    "2023-10": {
+      "events": 1684.0,
+      "deaths": 19332.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 94261.4
+    },
+    "2023-11": {
+      "events": 1825.6,
+      "deaths": 14842.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 100194.1
+    },
+    "2023-12": {
+      "events": 1675.7,
+      "deaths": 15679.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 105170.1
+    },
+    "2024-01": {
+      "events": 1487.1,
+      "deaths": 12496.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 108174.5
+    },
+    "2024-02": {
+      "events": 1508.3,
+      "deaths": 11297.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 111493.4
+    },
+    "2024-03": {
+      "events": 1560.6,
+      "deaths": 9880.8,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 113378.0
+    },
+    "2024-04": {
+      "events": 1364.0,
+      "deaths": 8029.0,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 116414.6
+    },
+    "2024-05": {
+      "events": 1925.0,
+      "deaths": 10271.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 121401.0
+    },
+    "2024-06": {
+      "events": 1904.1,
+      "deaths": 9166.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 125234.1
+    },
+    "2024-07": {
+      "events": 1094.4,
+      "deaths": 10509.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 130682.5
+    },
+    "2024-08": {
+      "events": 1139.1,
+      "deaths": 11361.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 137103.1
+    },
+    "2024-09": {
+      "events": 1385.3,
+      "deaths": 11906.5,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 144773.0
+    },
+    "2024-10": {
+      "events": 1542.4,
+      "deaths": 13140.8,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 138581.8
+    },
+    "2024-11": {
+      "events": 1316.1,
+      "deaths": 12423.8,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 136162.7
+    },
+    "2024-12": {
+      "events": 908.5,
+      "deaths": 11027.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 131510.0
+    },
+    "2025-01": {
+      "events": 843.1,
+      "deaths": 9432.8,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 128446.8
+    },
+    "2025-02": {
+      "events": 789.3,
+      "deaths": 7044.4,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 124194.0
+    },
+    "2025-03": {
+      "events": 1081.0,
+      "deaths": 8623.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 122936.8
+    },
+    "2025-04": {
+      "events": 1170.2,
+      "deaths": 8111.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 123019.4
+    },
+    "2025-05": {
+      "events": 1149.4,
+      "deaths": 7897.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 120645.1
+    },
+    "2025-06": {
+      "events": 1031.3,
+      "deaths": 9191.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 120670.1
+    },
+    "2025-07": {
+      "events": 1304.3,
+      "deaths": 10395.1,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 120556.1
+    },
+    "2025-08": {
+      "events": 1297.6,
+      "deaths": 10520.3,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 119714.9
+    },
+    "2025-09": {
+      "events": 1381.2,
+      "deaths": 11740.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 119549.0
+    },
+    "2025-10": {
+      "events": 1081.1,
+      "deaths": 11381.2,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 117789.4
+    },
+    "2025-11": {
+      "events": 857.6,
+      "deaths": 11328.9,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 116694.5
+    },
+    "2025-12": {
+      "events": 872.9,
+      "deaths": 10518.6,
+      "provisional": false,
+      "source": "GEDEvent_v26_1.csv",
+      "deaths_12mo": 116185.9
+    },
+    "2026-01": {
+      "events": 427.9,
+      "deaths": 9997.2,
+      "provisional": true,
+      "source": "GEDEvent_v26_01_26_09.csv",
+      "deaths_12mo": 116750.3
+    },
+    "2026-02": {
+      "events": 399.4,
+      "deaths": 9305.0,
+      "provisional": true,
+      "source": "GEDEvent_v26_01_26_09.csv",
+      "deaths_12mo": 119010.9
+    },
+    "2026-03": {
+      "events": 1004.1,
+      "deaths": 13543.6,
+      "provisional": true,
+      "source": "GEDEvent_v26_01_26_09.csv",
+      "deaths_12mo": 123930.9
+    },
+    "2026-04": {
+      "events": 658.3,
+      "deaths": 9986.4,
+      "provisional": true,
+      "source": "GEDEvent_v26_01_26_09.csv",
+      "deaths_12mo": 125805.7
+    },
+    "2026-05": {
+      "events": 598.2,
+      "deaths": 8912.0,
+      "provisional": true,
+      "source": "GEDEvent_v26_01_26_09.csv",
+      "deaths_12mo": 126820.1
+    },
+    "2026-06": {
+      "events": 707.2,
+      "deaths": 7016.7,
+      "provisional": true,
+      "source": "GEDEvent_v26_01_26_09.csv",
+      "deaths_12mo": 124645.6
+    },
+    "2026-07": {
+      "events": 752.8,
+      "deaths": 6450.9,
+      "provisional": true,
+      "source": "GEDEvent_v26_01_26_09.csv",
+      "deaths_12mo": 120701.4
+    },
+    "2026-08": {
+      "events": 514.0,
+      "deaths": 6338.2,
+      "provisional": true,
+      "source": "GEDEvent_v26_01_26_09.csv",
+      "deaths_12mo": 116519.3
+    },
+    "2026-09": {
+      "events": 526.6,
+      "deaths": 7154.6,
+      "provisional": true,
+      "source": "GEDEvent_v26_0_9.csv",
+      "deaths_12mo": 111933.3
+    }
+  }
+}

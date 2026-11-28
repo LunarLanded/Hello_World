@@ -1,0 +1,10 @@
+{
+  "source_id": "who_flunet",
+  "url": "https://xmart-api-public.who.int/FLUMART/VIW_FNT",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-09-23T22:44:38+00:00",
+  "sha256": "a538654f1c4647af47c6a5d63405e7438df9b8ead8eb9c3111f4482e70f45f01",
+  "bytes": 2647904,
+  "handler_version": "1"
+}

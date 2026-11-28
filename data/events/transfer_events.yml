@@ -1,0 +1,326 @@
+# ---------------------------------------------------------------------------
+# Transfer of power — hand-kept
+#
+# The rubric's democratic_integrity sub-index transfer_of_power
+# (method/v0.1/rubric.yml): "whether losing parties concede and transfer;
+# whether results are contested through law or outside it". sources.yml rates
+# dem_transfer_of_power tier C, rare events, manual. That stays true of the
+# SCORE. This file is the dated record a judgement should be made from.
+#
+# SCOPE, two tiers, US general elections since 2016:
+#   * PRESIDENT — every election, every type below, from election day to
+#     inauguration.
+#   * GOVERNOR and US SENATE — every general and special election, midterms
+#     and odd years included, but entered only by EXCEPTION: a race goes in
+#     when the loser had not conceded seven days after election day. Then it
+#     is recorded as late_concession (with the date) or no_concession. A
+#     concession inside the week is the normal case and is not entered; 35 or
+#     more such races a year would bury the exceptions. Seven days is fixed
+#     here so that waiting out a close count is not by itself a mark, and the
+#     concession date shows how long the wait was.
+#   * Other offices (attorney general, secretary of state, judges, the
+#     House) are out of scope. Candidates for widening are under
+#     `not_included`.
+#
+# WHAT COUNTS:
+#   * concession — president only: the losing major-party candidate's own
+#     statement accepting the result. The American Presidency Project's list
+#     of concessions is the reference; its judgement of what counts is
+#     adopted, not re-made.
+#   * late_concession — governor or Senate: conceded, but more than seven
+#     days after election day. Recorded, no direction; the checker prints the
+#     delay.
+#   * no_concession — the loser had not conceded when the winner took office.
+#     Dated on that day (inauguration day for a president, `took_office` for
+#     anyone else), so the date is fixed by rule and not by choosing which
+#     speech to cite. The quote can come later: a court still hearing the
+#     loser's contest after the winner took office shows there was no
+#     concession.
+#   * electoral_count — Congress's joint session to count electoral votes.
+#     Recorded with its objections and votes, no direction: an objection
+#     under the Electoral Count Act is lawful. The vote counts are what the
+#     60-79 band's "result-rejection is mainstream" can be checked against.
+#   * count_obstructed — the count interrupted by force.
+#   * alternate_electors — electoral certificates made outside the statutory
+#     process for a candidate who lost the state.
+#   * transfer — president only: the winner sworn in on the constitutional
+#     date.
+#   * transition_acknowledged — a loser's statement that a transfer will
+#     happen, made without conceding. Recorded, no direction.
+#
+# DIRECTION is fixed by type (tools/check_events.py holds the table):
+# concession and transfer UPHOLD; no_concession, count_obstructed and
+# alternate_electors ERODE; late_concession, electoral_count and
+# transition_acknowledged have none.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — a primary
+# record (the Congressional Record, the National Archives, a court, a
+# government), the candidate's own published statement, or the American
+# Presidency Project's transcript, quoted, with the date it was read.
+# Nothing from news, even when the news quotes the candidate.
+#
+# tools/check_events.py validates this file in CI and prints it by election.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2016-11-08"
+  complete_as_of: "2026-10-05"
+  statement: >
+    President: every type above for 2016, 2020 and 2024, checked against the
+    Congressional Record for each January 6 and the American Presidency
+    Project's concession list. Governor and Senate: the exceptions were found
+    by searching, not from a list of every race, so that tier is believed
+    complete, not proven; six of the seven found could not be read on a
+    primary page and are under `pending`. Lawsuits are not entered on their
+    own: contesting a result in court is the lawful route. The 2026 midterms
+    on November 3 are in scope; their exceptions can first be judged on
+    November 10.
+
+# Known exceptions that could not be read on a primary page from here. NOT
+# counted. Each needs a court record, a government page or the candidate's
+# own published statement before it moves to events.
+pending:
+  - what: Governor, North Carolina, 2016 — Pat McCrory conceded to Roy Cooper on 2016-12-05, 27 days after election day (late_concession)
+    why_pending: The concession was a video statement; no government or campaign page holding it was found. Reported by news at the time.
+  - what: US Senate, Alabama special, 2017-12-12 — Roy Moore sued to stop certification on 2017-12-27; the court denied it and Doug Jones took office 2018-01-03 (no_concession)
+    why_pending: The Alabama Secretary of State's newsroom does not reach back to 2017, and the circuit court ruling was not found on a court page.
+  - what: Governor, Georgia, 2018 — Stacey Abrams said on 2018-11-16 that hers was "not a speech of concession"; Brian Kemp took office 2019-01-14 (no_concession)
+    why_pending: The C-SPAN recording answers 403 from here; no government or campaign page with the text was found.
+  - what: Governor, Kentucky, 2019 — Matt Bevin conceded to Andy Beshear on 2019-11-14, nine days after election day, after a recanvass (late_concession)
+    why_pending: No government page found; Bevin was the sitting governor and his office's 2019 releases are no longer online.
+  - what: US Senate, Pennsylvania, 2024 — Bob Casey conceded to Dave McCormick on 2024-11-21, sixteen days after election day, during a statutory recount (late_concession)
+    why_pending: Casey's Senate site was retired when his term ended; his statement is quoted only by news.
+  - what: US Senate, Arizona, 2024 — Kari Lake had not conceded when Ruben Gallego took office 2025-01-03, and declined under oath on 2025-09-09 to say she lost (no_concession)
+    why_pending: The deposition is in a federal court docket (Widakuswara v. Lake, D.D.C.) that answers 403 from here.
+  - what: General Services Administration ascertainment of the 2020 winner, 2020-11-23, sixteen days after the race was called
+    why_pending: >
+      Not a type yet. A delayed ascertainment holds up a transition without
+      contesting the result; whether it belongs here, and the 2016 and 2024
+      dates to compare it with, have not been looked up.
+
+not_included:
+  - what: Arizona attorney general and secretary of state, 2022 — Abe Hamadeh and Mark Finchem contested their losses
+    why: Out of scope by office. Candidates if the file widens to state election officials.
+  - what: North Carolina Supreme Court, 2024 — Jefferson Griffin contested Allison Riggs's win for six months before conceding on 2025-05-07
+    why: A judicial seat, out of scope by office. The longest contest of any statewide race in the file's period, so the scope rule is worth revisiting.
+  - what: North Carolina 9th congressional district, 2018
+    why: >
+      A House seat, out of scope here. The state withheld certification over
+      an absentee-ballot scheme and ordered a new election; it is in
+      election_admin_events.yml.
+
+events:
+
+  - id: transfer-2025
+    date: 2025-01-20
+    type: transfer
+    election: 2024
+    office: president
+    quote: >
+      "Vice President Vance, Speaker Johnson, Senator Thune, Chief Justice
+      Roberts, Justices of the United States Supreme Court, President
+      Clinton, President Bush, President Obama, President Biden, Vice
+      President Harris, and my fellow citizens:"
+    note: The opening of the inaugural address, which names the outgoing President and the losing candidate as present.
+    url: https://www.presidency.ucsb.edu/documents/inaugural-address-54
+    checked: 2026-10-05
+
+  - id: count-2025
+    date: 2025-01-06
+    type: electoral_count
+    election: 2024
+    office: president
+    objections_raised: 0
+    objections_debated: 0
+    objection_votes: []
+    quote: >
+      "This announcement of the state of the vote by the President of the
+      Senate shall be deemed a sufficient declaration of the persons elected
+      President and Vice President of the United States, each for the term
+      beginning on the 20th day of January"
+    note: The first count under the Electoral Count Reform Act of 2022. No objection was raised.
+    url: https://www.govinfo.gov/content/pkg/CREC-2025-01-06/html/CREC-2025-01-06-pt1-PgH45-10.htm
+    checked: 2026-10-05
+
+  - id: concession-2024
+    date: 2024-11-06
+    type: concession
+    election: 2024
+    office: president
+    quote: >
+      "But we must accept the results of this election. Earlier today, I
+      spoke with president-elect Trump and congratulated him on his victory."
+    url: https://www.presidency.ucsb.edu/documents/address-conceding-the-2024-presidential-election
+    checked: 2026-10-05
+
+  - id: no-concession-az-governor-2022
+    date: 2023-01-02
+    type: no_concession
+    election: 2022
+    office: governor
+    jurisdiction: Arizona
+    election_date: 2022-11-08
+    took_office: 2023-01-02
+    quote: >
+      "Kari Lake appeals the Maricopa County Superior Court's ruling
+      rejecting her request to set aside Katie Hobbs's 17,117 vote win in
+      Arizona's 2022 gubernatorial election."
+    note: >
+      The Court of Appeals opinion of 2023-02-16, six weeks after Hobbs took
+      office, with Lake still asking a court to overturn the result. The
+      Arizona Supreme Court turned down the last of her appeals in November
+      2024 (news reports; not entered).
+    url: https://www.azcourts.gov/Portals/0/OpinionFiles/Div1/2023/1%20CA-CV%2022-0779%20and%201%20CA-SA%2022-0237.pdf
+    checked: 2026-10-05
+
+  - id: no-concession-2020
+    date: 2021-01-20
+    type: no_concession
+    election: 2020
+    office: president
+    quote: >
+      "Some may regard Donald Trump's remarks on January 7, 2021 to be a
+      'concession' because he acknowledged that a transition to a 'new
+      administration' would take place. The APP does not consider this to be
+      a traditional 'concession' as there is no acknowledgement of the
+      legitimacy of the election, a pledge to work for the greater good of
+      the country, and does not directly address President-elect Biden
+      congratulations on his election victory."
+    note: The American Presidency Project's concession list, which records the 2020 concession as "NONE".
+    url: https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/presidential-campaigns-debates-and-endorsements-2
+    checked: 2026-10-05
+
+  - id: transfer-2021
+    date: 2021-01-20
+    type: transfer
+    election: 2020
+    office: president
+    quote: >
+      "So now, on this hallowed ground where just a few days ago violence
+      sought to shake the Capitol's very foundation, we come together as one
+      Nation under God, indivisible, to carry out the peaceful transfer of
+      power as we have for more than two centuries."
+    note: The outgoing President did not attend (news reports; not from this page).
+    url: https://www.presidency.ucsb.edu/documents/inaugural-address-53
+    checked: 2026-10-05
+
+  - id: acknowledged-2021-01-07
+    date: 2021-01-07
+    type: transition_acknowledged
+    election: 2020
+    office: president
+    quote: >
+      "Now Congress has certified the results. A new administration will be
+      inaugurated on January 20th. My focus now turns to ensuring a smooth,
+      orderly, and seamless transition of power."
+    url: https://www.presidency.ucsb.edu/documents/videotaped-remarks-the-attack-the-united-states-capitol-the-certification-the-electoral
+    checked: 2026-10-05
+
+  - id: count-obstructed-2021
+    date: 2021-01-06
+    type: count_obstructed
+    election: 2020
+    office: president
+    quote: >
+      "Due to violent unrest in and around the Capitol, the electoral results
+      were not certified until 3:44 a.m., the morning of January 7, 2021."
+    url: https://www.archives.gov/electoral-college/2020
+    checked: 2026-10-05
+
+  - id: count-2021
+    date: 2021-01-06
+    type: electoral_count
+    election: 2020
+    office: president
+    objections_raised: 6
+    objections_debated: 2
+    objection_votes:
+      - state: Arizona
+        house: [121, 303]
+        senate: [6, 93]
+      - state: Pennsylvania
+        house: [138, 282]
+        senate: [7, 92]
+    quote: >
+      "During the electoral vote count, objections were filed with respect to
+      the Arizona and Pennsylvania electoral votes, but neither House
+      sustained the objection, so all votes were counted."
+    note: >
+      Votes are [yeas, nays] to sustain the objection, from the Congressional
+      Record: House roll calls 10 and 11 (CREC-2021-01-06-pt1-PgH76-4),
+      Senate roll calls 1 and 2 (PgS18-2, PgS38). objections_raised counts
+      every objection a Member rose to make: the two debated, and four ruled
+      "cannot be entertained" for want of a Senator's signature (Georgia,
+      where Senators withdrew after the breach, Michigan, Nevada, Wisconsin).
+      The Record prints two of those rulings again as corrections; they are
+      not counted twice.
+    url: https://www.archives.gov/electoral-college/2020
+    checked: 2026-10-05
+
+  - id: alternate-electors-2020
+    date: 2020-12-14
+    type: alternate_electors
+    election: 2020
+    office: president
+    states: [Arizona, Georgia, Michigan, Nevada, New Mexico, Pennsylvania, Wisconsin]
+    quote: >
+      "The false slates were created by fake Republican electors on December
+      14th, at the same time the actual, certified electors in those States
+      were meeting to cast their States' Electoral College votes for
+      President Biden."
+    note: >
+      The House Select Committee's final report (H. Rept. 117-663),
+      executive summary, which says "seven States Biden actually won". The
+      quoted passage does not name them; `states` is the list the same
+      summary gives for the January 6 plan to "refuse to count certified
+      electoral votes from Arizona, Georgia, Michigan, Nevada, New Mexico,
+      Pennsylvania and Wisconsin". Whether this was a crime is not this
+      log's question, and the state prosecutions that followed are not
+      entered.
+    url: https://www.govinfo.gov/content/pkg/GPO-J6-REPORT/pdf/GPO-J6-REPORT.pdf
+    checked: 2026-10-05
+
+  - id: transfer-2017
+    date: 2017-01-20
+    type: transfer
+    election: 2016
+    office: president
+    quote: >
+      "Every 4 years, we gather on these steps to carry out the orderly and
+      peaceful transfer of power, and we are grateful to President Obama and
+      First Lady Michelle Obama for their gracious aid throughout this
+      transition."
+    url: https://www.presidency.ucsb.edu/documents/inaugural-address-14
+    checked: 2026-10-05
+
+  - id: count-2017
+    date: 2017-01-06
+    type: electoral_count
+    election: 2016
+    office: president
+    objections_raised: 11
+    objections_debated: 0
+    objection_votes: []
+    quote: >
+      "the objection is in writing and is signed by a Member of the House of
+      Representatives but not yet by a Member of the United States Senate.
+      Mr. VICE PRESIDENT. In that case, the objection cannot be entertained."
+    note: >
+      Eleven objections by House members to ten states (Alabama, Florida,
+      Georgia, Michigan, Mississippi, North Carolina twice, South Carolina,
+      West Virginia, Wisconsin, Wyoming), each ruled "cannot be entertained"
+      or "cannot be received" for want of a Senator's signature.
+    url: https://www.govinfo.gov/content/pkg/CREC-2017-01-06/html/CREC-2017-01-06-pt1-PgH185-8.htm
+    checked: 2026-10-05
+
+  - id: concession-2016
+    date: 2016-11-09
+    type: concession
+    election: 2016
+    office: president
+    quote: >
+      "Last night, I congratulated Donald Trump and offered to work with him
+      on behalf of our country. I hope that he will be a successful president
+      for all Americans."
+    url: https://www.presidency.ucsb.edu/documents/remarks-new-york-city-conceding-the-2016-presidential-election
+    checked: 2026-10-05

@@ -1,0 +1,764 @@
+{
+  "source_id": "epoch_models",
+  "metric": "frontier_compute",
+  "unit": "FLOP / count",
+  "dial": "ai_shock",
+  "url": "https://epoch.ai/data/notable_ai_models.csv",
+  "sha256": "0c411dbaafd96eb1166545cfe13f760131e4860f18a1d41d222ba77697341107",
+  "fetched_at": "2026-11-19T08:35:20+00:00",
+  "points": 125,
+  "provisional_points": 9,
+  "provisional_note": "last 9 months are provisional \u2014 the source catalogues models retrospectively and recent months are under-filled; do not score them",
+  "series": {
+    "2015-02": {
+      "frontier_flop": 2.97600000001e+20,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.2778,
+      "provisional": false
+    },
+    "2015-03": {
+      "frontier_flop": 2.97600000001e+20,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.2778,
+      "provisional": false
+    },
+    "2015-04": {
+      "frontier_flop": 2.97600000001e+20,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.2778,
+      "provisional": false
+    },
+    "2015-05": {
+      "frontier_flop": 2.97600000001e+20,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.2778,
+      "provisional": false
+    },
+    "2015-08": {
+      "frontier_flop": 2.97600000001e+20,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.2778,
+      "provisional": false
+    },
+    "2015-10": {
+      "frontier_flop": 3.8e+20,
+      "frontier_proximity_orgs": 5,
+      "activity_hhi": 0.2245,
+      "provisional": false
+    },
+    "2015-12": {
+      "frontier_flop": 3.8e+20,
+      "frontier_proximity_orgs": 7,
+      "activity_hhi": 0.16,
+      "provisional": false
+    },
+    "2016-01": {
+      "frontier_flop": 1.9e+21,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.2778,
+      "provisional": false
+    },
+    "2016-03": {
+      "frontier_flop": 1.9e+21,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.2778,
+      "provisional": false
+    },
+    "2016-06": {
+      "frontier_flop": 1.9e+21,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.2778,
+      "provisional": false
+    },
+    "2016-09": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 3,
+      "activity_hhi": 0.36,
+      "provisional": false
+    },
+    "2016-10": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 3,
+      "activity_hhi": 0.3889,
+      "provisional": false
+    },
+    "2016-11": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.3061,
+      "provisional": false
+    },
+    "2016-12": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 4,
+      "activity_hhi": 0.3061,
+      "provisional": false
+    },
+    "2017-01": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 5,
+      "activity_hhi": 0.2245,
+      "provisional": false
+    },
+    "2017-06": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 5,
+      "activity_hhi": 0.2245,
+      "provisional": false
+    },
+    "2017-07": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 6,
+      "activity_hhi": 0.1875,
+      "provisional": false
+    },
+    "2017-08": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 8,
+      "activity_hhi": 0.14,
+      "provisional": false
+    },
+    "2017-09": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 8,
+      "activity_hhi": 0.14,
+      "provisional": false
+    },
+    "2017-10": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 8,
+      "activity_hhi": 0.1806,
+      "provisional": false
+    },
+    "2017-11": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 8,
+      "activity_hhi": 0.157,
+      "provisional": false
+    },
+    "2017-12": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 8,
+      "activity_hhi": 0.1806,
+      "provisional": false
+    },
+    "2018-02": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 7,
+      "activity_hhi": 0.2066,
+      "provisional": false
+    },
+    "2018-03": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 7,
+      "activity_hhi": 0.2066,
+      "provisional": false
+    },
+    "2018-04": {
+      "frontier_flop": 6.620000000001e+21,
+      "frontier_proximity_orgs": 7,
+      "activity_hhi": 0.2066,
+      "provisional": false
+    },
+    "2018-05": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 8,
+      "activity_hhi": 0.1806,
+      "provisional": false
+    },
+    "2018-06": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 8,
+      "activity_hhi": 0.1806,
+      "provisional": false
+    },
+    "2018-07": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 8,
+      "activity_hhi": 0.1806,
+      "provisional": false
+    },
+    "2018-08": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 9,
+      "activity_hhi": 0.1598,
+      "provisional": false
+    },
+    "2018-09": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 9,
+      "activity_hhi": 0.1598,
+      "provisional": false
+    },
+    "2018-10": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 9,
+      "activity_hhi": 0.1598,
+      "provisional": false
+    },
+    "2018-11": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 9,
+      "activity_hhi": 0.1598,
+      "provisional": false
+    },
+    "2018-12": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 9,
+      "activity_hhi": 0.1667,
+      "provisional": false
+    },
+    "2019-01": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 10,
+      "activity_hhi": 0.1479,
+      "provisional": false
+    },
+    "2019-02": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 9,
+      "activity_hhi": 0.1598,
+      "provisional": false
+    },
+    "2019-03": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 10,
+      "activity_hhi": 0.1429,
+      "provisional": false
+    },
+    "2019-04": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 11,
+      "activity_hhi": 0.1328,
+      "provisional": false
+    },
+    "2019-05": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 11,
+      "activity_hhi": 0.1328,
+      "provisional": false
+    },
+    "2019-06": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 12,
+      "activity_hhi": 0.1173,
+      "provisional": false
+    },
+    "2019-07": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 13,
+      "activity_hhi": 0.108,
+      "provisional": false
+    },
+    "2019-08": {
+      "frontier_flop": 8.74395e+21,
+      "frontier_proximity_orgs": 12,
+      "activity_hhi": 0.1173,
+      "provisional": false
+    },
+    "2019-09": {
+      "frontier_flop": 2.2e+22,
+      "frontier_proximity_orgs": 9,
+      "activity_hhi": 0.1327,
+      "provisional": false
+    },
+    "2019-10": {
+      "frontier_flop": 1.0773400001e+23,
+      "frontier_proximity_orgs": 7,
+      "activity_hhi": 0.18,
+      "provisional": false
+    },
+    "2019-11": {
+      "frontier_flop": 1.0773400001e+23,
+      "frontier_proximity_orgs": 9,
+      "activity_hhi": 0.1389,
+      "provisional": false
+    },
+    "2019-12": {
+      "frontier_flop": 1.0773400001e+23,
+      "frontier_proximity_orgs": 9,
+      "activity_hhi": 0.1429,
+      "provisional": false
+    },
+    "2020-01": {
+      "frontier_flop": 1.12e+23,
+      "frontier_proximity_orgs": 10,
+      "activity_hhi": 0.1328,
+      "provisional": false
+    },
+    "2020-02": {
+      "frontier_flop": 1.12e+23,
+      "frontier_proximity_orgs": 12,
+      "activity_hhi": 0.1111,
+      "provisional": false
+    },
+    "2020-03": {
+      "frontier_flop": 1.12e+23,
+      "frontier_proximity_orgs": 13,
+      "activity_hhi": 0.1025,
+      "provisional": false
+    },
+    "2020-04": {
+      "frontier_flop": 1.12e+23,
+      "frontier_proximity_orgs": 13,
+      "activity_hhi": 0.1025,
+      "provisional": false
+    },
+    "2020-05": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 11,
+      "activity_hhi": 0.1172,
+      "provisional": false
+    },
+    "2020-06": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 10,
+      "activity_hhi": 0.1406,
+      "provisional": false
+    },
+    "2020-08": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 10,
+      "activity_hhi": 0.1406,
+      "provisional": false
+    },
+    "2020-09": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 10,
+      "activity_hhi": 0.1406,
+      "provisional": false
+    },
+    "2020-10": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 15,
+      "activity_hhi": 0.093,
+      "provisional": false
+    },
+    "2020-11": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 15,
+      "activity_hhi": 0.093,
+      "provisional": false
+    },
+    "2020-12": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 16,
+      "activity_hhi": 0.0868,
+      "provisional": false
+    },
+    "2021-01": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 16,
+      "activity_hhi": 0.1072,
+      "provisional": false
+    },
+    "2021-02": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 17,
+      "activity_hhi": 0.1006,
+      "provisional": false
+    },
+    "2021-03": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 20,
+      "activity_hhi": 0.0844,
+      "provisional": false
+    },
+    "2021-04": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 20,
+      "activity_hhi": 0.0822,
+      "provisional": false
+    },
+    "2021-05": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 23,
+      "activity_hhi": 0.0743,
+      "provisional": false
+    },
+    "2021-06": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 24,
+      "activity_hhi": 0.0664,
+      "provisional": false
+    },
+    "2021-07": {
+      "frontier_flop": 3.14e+23,
+      "frontier_proximity_orgs": 25,
+      "activity_hhi": 0.0654,
+      "provisional": false
+    },
+    "2021-08": {
+      "frontier_flop": 3.7e+23,
+      "frontier_proximity_orgs": 25,
+      "activity_hhi": 0.0651,
+      "provisional": false
+    },
+    "2021-09": {
+      "frontier_flop": 2.047e+24,
+      "frontier_proximity_orgs": 20,
+      "activity_hhi": 0.0654,
+      "provisional": false
+    },
+    "2021-10": {
+      "frontier_flop": 2.047e+24,
+      "frontier_proximity_orgs": 21,
+      "activity_hhi": 0.0622,
+      "provisional": false
+    },
+    "2021-11": {
+      "frontier_flop": 2.047e+24,
+      "frontier_proximity_orgs": 21,
+      "activity_hhi": 0.0644,
+      "provisional": false
+    },
+    "2021-12": {
+      "frontier_flop": 2.047e+24,
+      "frontier_proximity_orgs": 21,
+      "activity_hhi": 0.067,
+      "provisional": false
+    },
+    "2022-01": {
+      "frontier_flop": 2.047e+24,
+      "frontier_proximity_orgs": 21,
+      "activity_hhi": 0.067,
+      "provisional": false
+    },
+    "2022-02": {
+      "frontier_flop": 2.047e+24,
+      "frontier_proximity_orgs": 22,
+      "activity_hhi": 0.0694,
+      "provisional": false
+    },
+    "2022-03": {
+      "frontier_flop": 2.578e+24,
+      "frontier_proximity_orgs": 20,
+      "activity_hhi": 0.0792,
+      "provisional": false
+    },
+    "2022-04": {
+      "frontier_flop": 2.578e+24,
+      "frontier_proximity_orgs": 21,
+      "activity_hhi": 0.0809,
+      "provisional": false
+    },
+    "2022-05": {
+      "frontier_flop": 2.578e+24,
+      "frontier_proximity_orgs": 23,
+      "activity_hhi": 0.0744,
+      "provisional": false
+    },
+    "2022-06": {
+      "frontier_flop": 2.7415e+24,
+      "frontier_proximity_orgs": 22,
+      "activity_hhi": 0.0788,
+      "provisional": false
+    },
+    "2022-07": {
+      "frontier_flop": 2.7415e+24,
+      "frontier_proximity_orgs": 24,
+      "activity_hhi": 0.0696,
+      "provisional": false
+    },
+    "2022-08": {
+      "frontier_flop": 2.7415e+24,
+      "frontier_proximity_orgs": 27,
+      "activity_hhi": 0.062,
+      "provisional": false
+    },
+    "2022-09": {
+      "frontier_flop": 2.7415e+24,
+      "frontier_proximity_orgs": 27,
+      "activity_hhi": 0.0647,
+      "provisional": false
+    },
+    "2022-10": {
+      "frontier_flop": 2.7415e+24,
+      "frontier_proximity_orgs": 27,
+      "activity_hhi": 0.072,
+      "provisional": false
+    },
+    "2022-11": {
+      "frontier_flop": 2.7415e+24,
+      "frontier_proximity_orgs": 27,
+      "activity_hhi": 0.072,
+      "provisional": false
+    },
+    "2022-12": {
+      "frontier_flop": 2.7415e+24,
+      "frontier_proximity_orgs": 28,
+      "activity_hhi": 0.0694,
+      "provisional": false
+    },
+    "2023-01": {
+      "frontier_flop": 2.7415e+24,
+      "frontier_proximity_orgs": 28,
+      "activity_hhi": 0.0694,
+      "provisional": false
+    },
+    "2023-02": {
+      "frontier_flop": 2.7415e+24,
+      "frontier_proximity_orgs": 28,
+      "activity_hhi": 0.0677,
+      "provisional": false
+    },
+    "2023-03": {
+      "frontier_flop": 2.1e+25,
+      "frontier_proximity_orgs": 16,
+      "activity_hhi": 0.0956,
+      "provisional": false
+    },
+    "2023-04": {
+      "frontier_flop": 2.1e+25,
+      "frontier_proximity_orgs": 16,
+      "activity_hhi": 0.0956,
+      "provisional": false
+    },
+    "2023-05": {
+      "frontier_flop": 2.1e+25,
+      "frontier_proximity_orgs": 16,
+      "activity_hhi": 0.1016,
+      "provisional": false
+    },
+    "2023-06": {
+      "frontier_flop": 2.1e+25,
+      "frontier_proximity_orgs": 16,
+      "activity_hhi": 0.1038,
+      "provisional": false
+    },
+    "2023-07": {
+      "frontier_flop": 2.1e+25,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0898,
+      "provisional": false
+    },
+    "2023-08": {
+      "frontier_flop": 2.1e+25,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0898,
+      "provisional": false
+    },
+    "2023-09": {
+      "frontier_flop": 2.1e+25,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0873,
+      "provisional": false
+    },
+    "2023-10": {
+      "frontier_flop": 2.1e+25,
+      "frontier_proximity_orgs": 20,
+      "activity_hhi": 0.0831,
+      "provisional": false
+    },
+    "2023-11": {
+      "frontier_flop": 2.1e+25,
+      "frontier_proximity_orgs": 22,
+      "activity_hhi": 0.0763,
+      "provisional": false
+    },
+    "2023-12": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 17,
+      "activity_hhi": 0.0799,
+      "provisional": false
+    },
+    "2024-02": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 17,
+      "activity_hhi": 0.0799,
+      "provisional": false
+    },
+    "2024-03": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0702,
+      "provisional": false
+    },
+    "2024-04": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0702,
+      "provisional": false
+    },
+    "2024-05": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 20,
+      "activity_hhi": 0.0644,
+      "provisional": false
+    },
+    "2024-06": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 23,
+      "activity_hhi": 0.0563,
+      "provisional": false
+    },
+    "2024-07": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 24,
+      "activity_hhi": 0.0547,
+      "provisional": false
+    },
+    "2024-08": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 25,
+      "activity_hhi": 0.0519,
+      "provisional": false
+    },
+    "2024-09": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 26,
+      "activity_hhi": 0.06,
+      "provisional": false
+    },
+    "2024-10": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 28,
+      "activity_hhi": 0.0576,
+      "provisional": false
+    },
+    "2024-11": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 29,
+      "activity_hhi": 0.0571,
+      "provisional": false
+    },
+    "2024-12": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 30,
+      "activity_hhi": 0.0566,
+      "provisional": false
+    },
+    "2025-01": {
+      "frontier_flop": 5.0000000001e+25,
+      "frontier_proximity_orgs": 30,
+      "activity_hhi": 0.0569,
+      "provisional": false
+    },
+    "2025-02": {
+      "frontier_flop": 3.8e+26,
+      "frontier_proximity_orgs": 17,
+      "activity_hhi": 0.0727,
+      "provisional": false
+    },
+    "2025-03": {
+      "frontier_flop": 3.8e+26,
+      "frontier_proximity_orgs": 18,
+      "activity_hhi": 0.0689,
+      "provisional": false
+    },
+    "2025-04": {
+      "frontier_flop": 3.8e+26,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0739,
+      "provisional": false
+    },
+    "2025-05": {
+      "frontier_flop": 3.8e+26,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0739,
+      "provisional": false
+    },
+    "2025-06": {
+      "frontier_flop": 3.8e+26,
+      "frontier_proximity_orgs": 18,
+      "activity_hhi": 0.0778,
+      "provisional": false
+    },
+    "2025-07": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 16,
+      "activity_hhi": 0.0833,
+      "provisional": false
+    },
+    "2025-08": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 16,
+      "activity_hhi": 0.0816,
+      "provisional": false
+    },
+    "2025-09": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 16,
+      "activity_hhi": 0.0864,
+      "provisional": false
+    },
+    "2025-10": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 17,
+      "activity_hhi": 0.0816,
+      "provisional": false
+    },
+    "2025-11": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 17,
+      "activity_hhi": 0.0816,
+      "provisional": false
+    },
+    "2025-12": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 17,
+      "activity_hhi": 0.0837,
+      "provisional": false
+    },
+    "2026-02": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 18,
+      "activity_hhi": 0.0791,
+      "provisional": false
+    },
+    "2026-03": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0749,
+      "provisional": true
+    },
+    "2026-04": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0749,
+      "provisional": true
+    },
+    "2026-05": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 18,
+      "activity_hhi": 0.074,
+      "provisional": true
+    },
+    "2026-06": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 19,
+      "activity_hhi": 0.0689,
+      "provisional": true
+    },
+    "2026-07": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 20,
+      "activity_hhi": 0.0667,
+      "provisional": true
+    },
+    "2026-08": {
+      "frontier_flop": 5.0000000000001e+26,
+      "frontier_proximity_orgs": 20,
+      "activity_hhi": 0.0654,
+      "provisional": true
+    },
+    "2026-09": {
+      "frontier_flop": 9.4e+26,
+      "frontier_proximity_orgs": 12,
+      "activity_hhi": 0.1016,
+      "provisional": true
+    },
+    "2026-10": {
+      "frontier_flop": 9.4e+26,
+      "frontier_proximity_orgs": 14,
+      "activity_hhi": 0.0864,
+      "provisional": true
+    },
+    "2026-11": {
+      "frontier_flop": 9.4e+26,
+      "frontier_proximity_orgs": 13,
+      "activity_hhi": 0.0934,
+      "provisional": true
+    }
+  }
+}

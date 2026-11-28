@@ -1,0 +1,408 @@
+{
+  "source_id": "fas_warheads",
+  "metric": "warhead_inventory",
+  "unit": "FAS estimated warheads at the start of each year: military_stockpile = sum of states; total_inventory adds retired warheads awaiting dismantlement",
+  "dial": "nuclear",
+  "url": "https://ourworldindata.org/grapher/nuclear-warhead-stockpiles",
+  "sha256": "0cd02ebc7f6920dfc2174ac86d3a6f233aee4075c609d9512c62611b0b0406cc",
+  "fetched_at": "2026-11-19T08:40:28+00:00",
+  "points": 12,
+  "provisional_points": 1,
+  "provisional_note": "the newest year is provisional: FAS revises earlier estimates as information emerges, and OWID replaces the whole history each update. Every year is as of the fetch named in fetched_at; never mix fetches",
+  "newest_breakdown": {
+    "year": 2026,
+    "states": {
+      "China": {
+        "deployed_strategic": 34,
+        "deployed_nonstrategic": 0,
+        "reserve_nondeployed": 586,
+        "retired": 0
+      },
+      "France": {
+        "deployed_strategic": 280,
+        "deployed_nonstrategic": 0,
+        "reserve_nondeployed": 10,
+        "retired": 80
+      },
+      "India": {
+        "deployed_strategic": 0,
+        "deployed_nonstrategic": 0,
+        "reserve_nondeployed": 178,
+        "retired": 0,
+        "component_gap": 12
+      },
+      "Israel": {
+        "deployed_strategic": 0,
+        "deployed_nonstrategic": 0,
+        "reserve_nondeployed": 90,
+        "retired": 0
+      },
+      "North Korea": {
+        "deployed_strategic": 0,
+        "deployed_nonstrategic": 0,
+        "reserve_nondeployed": 60,
+        "retired": 0
+      },
+      "Pakistan": {
+        "deployed_strategic": 0,
+        "deployed_nonstrategic": 0,
+        "reserve_nondeployed": 170,
+        "retired": 0
+      },
+      "Russia": {
+        "deployed_strategic": 1796,
+        "deployed_nonstrategic": 0,
+        "reserve_nondeployed": 2604,
+        "retired": 1020
+      },
+      "United Kingdom": {
+        "deployed_strategic": 120,
+        "deployed_nonstrategic": 0,
+        "reserve_nondeployed": 105,
+        "retired": 0
+      },
+      "United States": {
+        "deployed_strategic": 1670,
+        "deployed_nonstrategic": 100,
+        "reserve_nondeployed": 1930,
+        "retired": 1342
+      }
+    },
+    "fas_check": {
+      "fas_year": 2026,
+      "url": "https://fas.org/initiative/status-world-nuclear-forces/",
+      "agrees": true
+    },
+    "owid": {
+      "lastUpdated": "2026-05-13",
+      "nextUpdate": "2027-05-13",
+      "citationLong": "Federation of American Scientists (2026) \u2013 with minor processing by Our World in Data. \u201cNumber of nuclear warheads\u201d [dataset]. Federation of American Scientists, \u201cEstimated Global Nuclear Warhead Inventories\u201d [original data]."
+    },
+    "requests": [
+      {
+        "url": "https://ourworldindata.org/grapher/nuclear-warhead-stockpiles.csv?v=1&csvType=full&useColumnShortNames=true",
+        "sha256": "2f38e76406e3de5e726cf7d5026af345776afeb6f46cf5ceef22fbc01ddc36ea",
+        "bytes": 20086
+      },
+      {
+        "url": "https://ourworldindata.org/grapher/nuclear-warhead-inventories.csv?v=1&csvType=full&useColumnShortNames=true",
+        "sha256": "2145047496ed80ffa022f378a359f22e7b857e652d21305b204fdc7aa46361d0",
+        "bytes": 358
+      },
+      {
+        "url": "https://ourworldindata.org/grapher/nuclear-warhead-stockpiles.metadata.json?v=1&csvType=full&useColumnShortNames=true",
+        "sha256": "73290c9d3b8c453614b75075e233564721f53c7047519593b6e07f2c373dd0d7",
+        "bytes": 2009
+      },
+      {
+        "url": "https://fas.org/initiative/status-world-nuclear-forces/",
+        "sha256": "50e6f6b1b234f0347149228dccd0e4f4426bbfd07c0507110fe0daf966096d96",
+        "bytes": 119474
+      }
+    ]
+  },
+  "series": {
+    "2015": {
+      "military_stockpile": 10176,
+      "total_inventory": 15795,
+      "world_minus_states": 5619,
+      "states": {
+        "China": 260,
+        "France": 300,
+        "India": 110,
+        "Israel": 80,
+        "North Korea": 5,
+        "Pakistan": 125,
+        "Russia": 4500,
+        "United Kingdom": 225,
+        "United States": 4571
+      },
+      "states_increasing": [
+        "China",
+        "India",
+        "North Korea",
+        "Pakistan"
+      ],
+      "states_decreasing": [
+        "Russia",
+        "United States"
+      ]
+    },
+    "2016": {
+      "military_stockpile": 9628,
+      "total_inventory": 15228,
+      "world_minus_states": 5600,
+      "states": {
+        "China": 260,
+        "France": 300,
+        "India": 120,
+        "Israel": 80,
+        "North Korea": 5,
+        "Pakistan": 130,
+        "Russia": 4490,
+        "United Kingdom": 225,
+        "United States": 4018
+      },
+      "states_increasing": [
+        "India",
+        "Pakistan"
+      ],
+      "states_decreasing": [
+        "Russia",
+        "United States"
+      ]
+    },
+    "2017": {
+      "military_stockpile": 9272,
+      "total_inventory": 14540,
+      "world_minus_states": 5268,
+      "states": {
+        "China": 270,
+        "France": 300,
+        "India": 130,
+        "Israel": 80,
+        "North Korea": 5,
+        "Pakistan": 140,
+        "Russia": 4300,
+        "United Kingdom": 225,
+        "United States": 3822
+      },
+      "states_increasing": [
+        "China",
+        "India",
+        "Pakistan"
+      ],
+      "states_decreasing": [
+        "Russia",
+        "United States"
+      ]
+    },
+    "2018": {
+      "military_stockpile": 9320,
+      "total_inventory": 14470,
+      "world_minus_states": 5150,
+      "states": {
+        "China": 280,
+        "France": 300,
+        "India": 140,
+        "Israel": 80,
+        "North Korea": 10,
+        "Pakistan": 150,
+        "Russia": 4350,
+        "United Kingdom": 225,
+        "United States": 3785
+      },
+      "states_increasing": [
+        "China",
+        "India",
+        "North Korea",
+        "Pakistan",
+        "Russia"
+      ],
+      "states_decreasing": [
+        "United States"
+      ]
+    },
+    "2019": {
+      "military_stockpile": 9335,
+      "total_inventory": 13865,
+      "world_minus_states": 4530,
+      "states": {
+        "China": 290,
+        "France": 300,
+        "India": 140,
+        "Israel": 80,
+        "North Korea": 15,
+        "Pakistan": 150,
+        "Russia": 4330,
+        "United Kingdom": 225,
+        "United States": 3805
+      },
+      "states_increasing": [
+        "China",
+        "North Korea",
+        "United States"
+      ],
+      "states_decreasing": [
+        "Russia"
+      ]
+    },
+    "2020": {
+      "military_stockpile": 9340,
+      "total_inventory": 13145,
+      "world_minus_states": 3805,
+      "states": {
+        "China": 350,
+        "France": 290,
+        "India": 150,
+        "Israel": 90,
+        "North Korea": 15,
+        "Pakistan": 160,
+        "Russia": 4310,
+        "United Kingdom": 225,
+        "United States": 3750
+      },
+      "states_increasing": [
+        "China",
+        "India",
+        "Israel",
+        "Pakistan"
+      ],
+      "states_decreasing": [
+        "France",
+        "Russia",
+        "United States"
+      ]
+    },
+    "2021": {
+      "military_stockpile": 9528,
+      "total_inventory": 13100,
+      "world_minus_states": 3572,
+      "states": {
+        "China": 370,
+        "France": 290,
+        "India": 160,
+        "Israel": 90,
+        "North Korea": 20,
+        "Pakistan": 165,
+        "Russia": 4495,
+        "United Kingdom": 225,
+        "United States": 3713
+      },
+      "states_increasing": [
+        "China",
+        "India",
+        "North Korea",
+        "Pakistan",
+        "Russia"
+      ],
+      "states_decreasing": [
+        "United States"
+      ]
+    },
+    "2022": {
+      "military_stockpile": 9590,
+      "total_inventory": 12705,
+      "world_minus_states": 3115,
+      "states": {
+        "China": 390,
+        "France": 290,
+        "India": 160,
+        "Israel": 90,
+        "North Korea": 25,
+        "Pakistan": 165,
+        "Russia": 4477,
+        "United Kingdom": 225,
+        "United States": 3768
+      },
+      "states_increasing": [
+        "China",
+        "North Korea",
+        "United States"
+      ],
+      "states_decreasing": [
+        "Russia"
+      ]
+    },
+    "2023": {
+      "military_stockpile": 9616,
+      "total_inventory": 12512,
+      "world_minus_states": 2896,
+      "states": {
+        "China": 410,
+        "France": 290,
+        "India": 164,
+        "Israel": 90,
+        "North Korea": 30,
+        "Pakistan": 170,
+        "Russia": 4489,
+        "United Kingdom": 225,
+        "United States": 3748
+      },
+      "states_increasing": [
+        "China",
+        "India",
+        "North Korea",
+        "Pakistan",
+        "Russia"
+      ],
+      "states_decreasing": [
+        "United States"
+      ]
+    },
+    "2024": {
+      "military_stockpile": 9585,
+      "total_inventory": 12121,
+      "world_minus_states": 2536,
+      "states": {
+        "China": 500,
+        "France": 290,
+        "India": 172,
+        "Israel": 90,
+        "North Korea": 50,
+        "Pakistan": 170,
+        "Russia": 4380,
+        "United Kingdom": 225,
+        "United States": 3708
+      },
+      "states_increasing": [
+        "China",
+        "India",
+        "North Korea"
+      ],
+      "states_decreasing": [
+        "Russia",
+        "United States"
+      ]
+    },
+    "2025": {
+      "military_stockpile": 9614,
+      "total_inventory": 12241,
+      "world_minus_states": 2627,
+      "states": {
+        "China": 600,
+        "France": 290,
+        "India": 180,
+        "Israel": 90,
+        "North Korea": 50,
+        "Pakistan": 170,
+        "Russia": 4309,
+        "United Kingdom": 225,
+        "United States": 3700
+      },
+      "states_increasing": [
+        "China",
+        "India"
+      ],
+      "states_decreasing": [
+        "Russia",
+        "United States"
+      ]
+    },
+    "2026": {
+      "military_stockpile": 9745,
+      "total_inventory": 12187,
+      "world_minus_states": 2442,
+      "states": {
+        "China": 620,
+        "France": 290,
+        "India": 190,
+        "Israel": 90,
+        "North Korea": 60,
+        "Pakistan": 170,
+        "Russia": 4400,
+        "United Kingdom": 225,
+        "United States": 3700
+      },
+      "states_increasing": [
+        "China",
+        "India",
+        "North Korea",
+        "Russia"
+      ],
+      "states_decreasing": [],
+      "retired": 2442,
+      "provisional": true
+    }
+  }
+}

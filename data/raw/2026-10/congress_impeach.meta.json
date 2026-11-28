@@ -1,0 +1,10 @@
+{
+  "source_id": "congress_impeach",
+  "url": "https://api.congress.gov/v3/bill/{congress}/hres",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-10-05T09:03:54+00:00",
+  "sha256": "4584324df8e9db14a1e923650e40c150f2ef0db08ce93ceb3224ec89fef1a2e9",
+  "bytes": 98990,
+  "handler_version": "1"
+}

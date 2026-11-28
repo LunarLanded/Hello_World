@@ -1,0 +1,10 @@
+{
+  "source_id": "census_btos",
+  "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx",
+  "status": 200,
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "fetched_at": "2026-09-12T15:56:59+00:00",
+  "sha256": "16487a7d419f556d33da63da289a79868755405fbcd1f30cb9917b4cf897cf35",
+  "bytes": 87218,
+  "handler_version": "1"
+}

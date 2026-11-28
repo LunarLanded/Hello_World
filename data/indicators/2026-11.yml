@@ -1,0 +1,580 @@
+# ---------------------------------------------------------------------------
+# SECOND READING. Scored 2026-11-20 against method/v0.1/rubric.yml.
+#
+# DRAFT — NOT REVIEWED. Drafted by Claude from the 2026-09 reading, the
+# 2026-11 data refresh and news from 2026-09-20 to 2026-11-20. The author has
+# not reviewed any judgement in this file. The 2026-09 reading's biological
+# and democratic integrity judgements were confirmed by the author; this file
+# carries them forward unchanged, and keeping them unchanged is itself a
+# judgement the author has not yet confirmed.
+#
+# What changed since 2026-09. Two dials position themselves inside their band
+# from measured data, and both moved with the refreshed data: climate 67.9 to
+# 69.3 (GISTEMP through 2026-10) and ai_shock 47.7 to 51.0 (a new frontier
+# training run in Epoch's catalogue). The four judgement dials were each
+# checked against the conditions the 2026-09 reading wrote down, before the
+# fact, as the ones that would move them. None was met, so none moved; each
+# dial's rationale opens with a NOVEMBER CHECK saying what was looked at.
+# The rest of each rationale is the 2026-09 text, kept as the reasoning the
+# score still rests on.
+# ---------------------------------------------------------------------------
+month: "2026-11"
+method_version: "0.1"
+draft: true
+
+dials:
+  nuclear:
+    score: 74
+    band: [60, 79]
+    confidence: medium
+    rationale: >
+      NOVEMBER CHECK, unchanged at 74. No band condition changed. The war
+      continues: a localised truce around Oleshky in October, US-mediated
+      talks in Abu Dhabi on 10-11 November with no concessions on either side,
+      and on 19 November Putin refusing to negotiate even a limited ceasefire
+      after a strike on the Kerch Bridge. No nuclear test by any state; Russia's
+      envoy in Vienna said in November that Russia has no plans to test but will
+      respond if the US does. New START has no successor. The IAEA still cannot
+      verify Iran's nuclear material; its only on-site verification since
+      February is at Bushehr, its Board referred Iran to the Security Council in
+      September, and its Director General told the Council so in late October.
+      Neither of the 80-100 conditions (use under consideration, two nuclear
+      powers in direct combat) is present.
+
+      Band 60-79 requires a nuclear-armed state at war with explicit nuclear
+      signalling, inspection regimes suspended, and arms control effectively
+      dead. All three hold, and two of them are now worse than at the 2022-02
+      anchor that defines this band. Arms control is not suspended but lapsed:
+      New START expired on 2026-02-05 with no successor and none under
+      negotiation, the first time since 1972 that no treaty limits US and
+      Russian strategic forces. Both states have moved toward resuming
+      explosive testing: the US President announced in October 2025 that the
+      US would test, and Russia's President answered by ordering proposals on
+      "possible first steps focusing on preparations for nuclear weapons
+      tests". Neither has tested. Russia's war in Ukraine continues after the
+      September talks produced no ceasefire.
+
+      Scored at 74 rather than at the anchor's 68 because the architecture has
+      degraded further in three distinct ways since February 2022 — treaty
+      lapse, moves toward testing, and the IAEA's loss of access in Iran — offset
+      partially by one improvement the 2022 anchor lacked: a functioning
+      great-power crisis-management channel, with US envoys meeting Putin and
+      Zelensky in the first week of this month.
+
+      NOT band 80-100. That band requires nuclear use under active
+      consideration, two nuclear powers in direct sustained combat, or a
+      detonation. No detonation has occurred at either Nevada or Novaya Zemlya;
+      announcing and planning are not testing. Iran is a threshold state, not a
+      nuclear-armed one, so the February strikes do not meet the direct-combat
+      condition.
+      These are the checks that keep the dial from drifting upward on
+      atmosphere, and they were run against the record rather than assumed.
+    evidence:
+      - "New START expired 2026-02-05 with no replacement under negotiation; first lapse of bilateral strategic limits since 1972 — https://www.nti.org/analysis/articles/the-end-of-new-start-from-limits-to-looming-risks/"
+      - "US President announced resumption of nuclear testing (Oct 2025, in a social-media post; no official US text found — pending in data/events/nuclear_events.yml). No detonation at either site as of 2026-09 — https://www.nbcnews.com/world/russia/nuclear-tests-putin-orders-russian-officials-prepare-respond-trump-rcna242087"
+      - "Putin, 2025-11-05: instructs ministries to 'submit coordinated proposals on the possible first steps focusing on preparations for nuclear weapons tests', while saying Russia does 'not plan to abandon' its test-ban obligations — http://en.kremlin.ru/events/president/news/78403 (corrected 2026-10-04; an earlier draft said both states had ordered preparations)"
+      - "Ukraine war ongoing; September 2026 Witkoff/Kushner talks in Moscow and Kyiv produced no breakthrough, Zelensky: 'We expect the war will continue' — https://www.aljazeera.com/news/2026/9/5/russias-putin-meets-us-envoys-to-discuss-trump-proposal-to-end-ukraine-war"
+      - "IAEA has had no access to any declared Iranian nuclear facility since June 2026; Board resolution September 2026 — https://www.globalsecurity.org/wmd/library/news/iran/2026/09/iran-260910-ukfcdo01.htm"
+      - "NOVEMBER: Abu Dhabi talks 10-11 November made no concessions; Putin on 19 November refused a limited ceasefire after the Kerch Bridge strike — https://www.semafor.com/article/11/11/2026/russia-ukraine-ceasefire-negotiations-stall ; https://www.cbsnews.com/news/putin-russia-ukraine-bridge-strike/"
+      - "NOVEMBER: Russia 'has no plans to resume nuclear tests' but will respond if the US does (envoy Ulyanov) — https://tass.com/russias-foreign-policy/2218339"
+      - "NOVEMBER: IAEA unable to verify Iran's nuclear material; only on-site verification since February at Bushehr; E3 and US call for access to bombed sites — https://www.al-monitor.com/originals/2026/11/west-presses-iran-iaea-let-inspections-resume-bombed-nuclear-sites ; https://news.un.org/en/story/2026/10/1168664"
+      - "Israel/US strikes on Iran from 2026-02-28 targeting nuclear infrastructure; conditional ceasefire 8 April, 14-point MOU 17 June, violations traded since — https://en.wikipedia.org/wiki/2026_Iran_war"
+
+  climate:
+    score: 69.3
+    band: [60, 79]
+    confidence: medium
+    rationale: >
+      The 60-79 band sets four conditions and its anchor reads "2025-2026 —
+      VERIFY AT CALIBRATION". Verified this month, all four hold:
+
+      (1) Projections at or above 2.5C with a widening implementation gap —
+      current unconditional pledges give ~2.8C. (2) At least one tipping element
+      showing early-warning signals in the peer-reviewed literature — AMOC, in
+      observation-based papers since 2021 (Boers 2021, Ditlevsen 2023, Ben-Yami
+      2023, van Westen 2024; data/events/tipping_literature.yml), and western
+      Greenland (Boers 2021). Contested: papers finding no AMOC decline or a
+      pause (Terhaar 2025, Lee 2024) and one direct dispute of Boers (Chen
+      2023). The 2026 AMOC papers report weakening, not a warning; the abrupt
+      Gulf Stream shift is a proposed indicator seen only in a simulation. (3) Major emitters withdrawing from or
+      defunding commitments — the US completed its Paris withdrawal on
+      2026-01-27 and became the first state ever to initiate withdrawal from the
+      UNFCCC itself: announced 2026-01-07, notified to the depositary
+      2026-02-27, taking effect 2027-02-27. (4) Observational capacity degrading — NOAA
+      decommissioned 16 datasets, Suomi NPP product delivery ends 2026-11-01,
+      and Terra, Aqua and Aura are dying with no replacement for some
+      instruments.
+
+      Condition (4) is the one the band's own note says scores here alongside
+      the physical thresholds: climate midnight is the thermostat not
+      responding, which is why losing the instruments counts. It is currently
+      the most clearly satisfied of the four.
+
+      POSITION WITHIN BAND BY DATA. 12-month trailing GISTEMP anomaly of 1.245C
+      (through 2026-10), placed linearly between lo=1.0C and hi=1.5C, gives
+      69.3, up from 67.9 in the 2026-09 reading (1.208C through 2026-08). The
+      anomaly has risen three months running: 1.182C, 1.203C, 1.215C, 1.245C
+      from July to October. Those endpoints are declared, not fitted: 1.0C is
+      roughly where this band's conditions first plausibly held and 1.5C is the
+      Paris threshold. As a cross-check the published climate_score() mapping
+      in tools/score_series.py returns 69.4 by a different route, agreeing to
+      0.1 points, but its policy term is frozen at 2022-02 and describes the
+      European energy crisis, not 2026, so it is a check here and not the score.
+
+      NOVEMBER CHECK of the four band conditions: all still hold. Suomi NPP
+      product delivery was due to end 2026-11-01. COP31 in Antalya was due to
+      close 2026-11-20 with its draft cover decision of 19 November dropping
+      any direct reference to fossil fuels; the final text was not available
+      when this was scored, and either outcome leaves condition (1) holding.
+    evidence:
+      - "GISTEMP 12-month trailing anomaly 1.245C through 2026-10 (1.208C through 2026-08 in the 2026-09 reading) — data/history/series/temperature_anomaly_12mo.json, archived data/raw/2026-11/gistemp.csv"
+      - "NOVEMBER: COP31 revised draft of 19 November keeps an electrification goal but drops fossil fuel references; not adopted when scored — https://www.climatechangenews.com/2026/11/19/cop31-antalya-turkiye-australia-ministers-agremeent-fossil-fuels-electrification/"
+      - "US formally withdrew from the Paris Agreement 2026-01-27 and initiated UNFCCC withdrawal 2026-01-07, the first state to do so — https://practicalaction.org/learning/cop/cop31/"
+      - "UNFCCC depositary record: US notified withdrawal 2026-02-27, taking effect 2027-02-27 — https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7&chapter=27&clang=_en"
+      - "Current unconditional pledges imply ~2.8C by 2100; Global Stocktake shows large ambition gaps — https://www.iea.org/reports/state-of-energy-policy-2026/climate-pledges"
+      - "AMOC early-warning signals in observation-based papers: Boers 2021 https://doi.org/10.1038/s41558-021-01097-4, Ditlevsen 2023 https://doi.org/10.1038/s41467-023-39810-w, Ben-Yami 2023 https://doi.org/10.1038/s41467-023-44046-9, van Westen 2024 https://doi.org/10.1126/sciadv.adk1189; disputes and no-signal papers in data/events/tipping_literature.yml (corrected 2026-10-05; previously cited a news explainer for 2026 papers that report weakening)"
+      - "NOAA decommissioning 16 climate/marine/earthquake datasets; Suomi NPP delivery ends 2026-11-01; Terra/Aqua/Aura instruments unreplaced — https://www.scientificamerican.com/article/three-nasa-climate-satellites-are-dying-theres-no-plan-to-replace-them/"
+
+  biological:
+    score: 59
+    band: [40, 59]
+    confidence: medium
+    rationale: >
+      NOVEMBER CHECK, unchanged at 59. The 2026-09 reading wrote down what
+      would move this dial to 60-79: WHO determining a pandemic emergency or
+      raising its global risk above low; sustained chains of transmission
+      beyond the DRC and its neighbours; or FluNet countries testing falling
+      clearly below its 2024-2025 range. None has happened, though the first
+      two came closer.
+
+      The epidemic is larger. By 2026-11-03 the DRC had 10,668 confirmed
+      cases and 5,198 deaths in 67 health zones across eight provinces, up
+      from 7,890 and 3,799 on 2026-09-23, with 1,463 new confirmed cases in
+      the 21 days to 3 November. WHO's Director-General told the third
+      Emergency Committee on 17 November that cases had more than doubled in
+      three months and that two-thirds of deaths still occur outside
+      treatment centres. The committee kept the PHEIC on 18 November.
+
+      It has travelled further, but not in sustained chains. Kenya, which
+      does not border the DRC, had an imported case and eight secondary cases,
+      four of them family and four health and care workers, all already in
+      quarantine as known contacts when they fell ill; no new case since
+      2026-10-19. Nigeria's one imported case was evacuated to Switzerland.
+      France and Uganda are reported controlled since August. WHO's latest
+      published assessment still rates global risk "low", with the DRC "very
+      high" and its land neighbours "high", and says the assessment is being
+      revised. A revision above low would meet the first written trigger, and
+      the December reading should start there.
+
+      FluNet countries testing, July and August 2026: 150 and 149, against
+      152 and 147 a year earlier. Inside the range; September to November
+      are still provisional. Countermeasures moved the right way: the Tumaini
+      vaccine trial began on 2026-10-23, and two Bundibugyo-specific
+      candidates were recommended to join it on 4 November. No approved
+      vaccine or treatment yet exists.
+
+      Band 40-59 is surveillance patchy, reporting obligations inconsistently
+      met, funding declining, biosecurity governance stalled. That is this
+      month. The deciding check was the one that would have pushed it higher:
+      band 60-79 opens with "active PHEIC or an uncontained outbreak of a
+      pathogen with pandemic potential", and the first draft said there was
+      neither. That was wrong (corrected 2026-10-05, from
+      data/events/pheic_events.yml). Two PHEICs are in force: polio,
+      continuously since 2014-05-05 and reconfirmed by WHO on 2026-08-21; and
+      Ebola disease caused by Bundibugyo virus in the Democratic Republic of
+      the Congo and Uganda, determined 2026-05-17 and reconfirmed 2026-08-24,
+      which WHO says does not meet the criteria of a pandemic emergency. The
+      mpox PHEIC the draft cited was indeed ended 2025-09-05, and Africa CDC
+      lifted its continental emergency in January 2026. H5N1 remains at 993
+      cumulative human cases since 2003 with no sustained human-to-human
+      transmission and WHO assessing general population risk as low.
+
+      RE-JUDGED 2026-10-05: 59, the top of 40-59, up from the first draft's
+      55. Drafted by Claude; the author reviewed it the same day against the
+      alternative of 60 and kept 59. It was the first band judgement in this
+      reading the author confirmed; democratic integrity, kept at 64 the same
+      day, is the second, and the other four are still drafts. The
+      Ebola epidemic is what moves it; the band is what stops it at 59.
+
+      Why higher than 55. By 2026-09-23 the DRC had reported 7,890 confirmed
+      Bundibugyo cases and 3,799 deaths in 63 health zones across seven
+      provinces, four months after detection. The Kivu Ebola epidemic, inside
+      this band's 2018-2019 anchor, reached 3,317 confirmed cases in 29 health
+      zones over 23 months. WHO estimates the true size at three to four times
+      the reported one, with deaths doubling about every 21 days on its August
+      figures, and its committee warns that cases and deaths could exceed West
+      Africa's 2013-2016 epidemic; WHO's September bulletin reports a
+      resurgence early in the month and a decline in the last few days. Kivu
+      had a licensed vaccine; this has none proven. Ervebo doses were released
+      on 2026-08-20 for a trial and for frontline workers, and WHO says it is
+      not known whether Ervebo protects against Bundibugyo virus. On the
+      outbreak alone, this month is worse than the band's anchor and worse
+      than 2022-02, scored 55.
+
+      Why not 60-79. That band has three sentences and this month meets one.
+      Its opening clause holds: a PHEIC is active and the outbreak is
+      uncontained. But the anchors read it as needing a pathogen that travels:
+      Kivu's uncontained Ebola PHEIC sits in this band's anchor, and the only
+      occupied 60-79 anchor is COVID. WHO assesses global risk as low, models
+      spread outside Africa as very low, and on 2026-08-24 found the epidemic
+      is not a pandemic emergency. Ebola spreads by direct contact, and the
+      one case exported to France caused no further cases. "Surveillance
+      capacity contracting" is not visible in the one series that measures
+      it: WHO FluNet counted 145-159 countries testing each month from January
+      to June 2026, 2-8 fewer than the same months of 2025 and about the level
+      of 2024, and the US still reports to it after leaving WHO.
+      "Countermeasure access politicised" does not describe this month
+      either: the gap is that no proven countermeasure exists, and the
+      stockpile released what there is within about a week of the request.
+      The third sentence, model uplift on pathogen tasks without screening
+      controls, was not assessed for this reading.
+
+      What would move it to 60-79, written down before it happens: WHO
+      determining a pandemic emergency or raising its global risk above low;
+      sustained chains of transmission beyond the DRC and its neighbours; or
+      FluNet countries testing falling clearly below its 2024-2025 range once
+      those months stop being provisional.
+
+      The first draft also placed the score high in the band because funding
+      and surveillance are worse than in 2018. Funding stands: the US left
+      the WHO on 2026-01-22, taking 15-18% of its revenue; WHO is absorbing a
+      ~22% budget reduction and has halved its management team. Surveillance
+      does not, on the FluNet counts above. The first draft said the Global
+      Influenza Surveillance and Response System had been destabilised, from
+      a professional society's statement; WHO's own data does not show it
+      (corrected 2026-10-05).
+
+      "Biosecurity governance stalled", sourced 2026-10-05 from
+      data/events/biosecurity_events.yml (added after the score was
+      confirmed; it does not change it). The BWC still has no verification:
+      its Working Group may examine "measures on compliance and
+      verification" but not negotiate them, was asked to finish "preferably
+      before the end of 2025", and closed its December 2025 and February
+      2026 sessions with the final report still a chair's draft. US
+      oversight of gain-of-function research has been reversed rather than
+      stalled: federal funding suspended since May 2025, and a policy
+      prohibiting it issued on 2026-07-28 but not yet implemented. US
+      synthesis screening has been under revision since May 2025 with no
+      replacement found. All of it fits 40-59; none of it is the "verified
+      biosecurity regime" of 0-19 or the governance "advancing" of 20-39.
+
+      A note for the method review rather than the score: "no active PHEIC"
+      reads as reassurance, but the capacity to declare one is itself part of
+      what is eroding. A band keyed to declarations from an institution losing a
+      fifth of its budget may be measuring the declarer rather than the world.
+    evidence:
+      - "NOVEMBER: Bundibugyo Ebola, as of 2026-11-03: 10,668 confirmed cases, 5,198 deaths, 67 health zones in 8 provinces; Kenya 9 confirmed in one cluster; Nigeria 1 imported, evacuated; global risk 'low', DRC 'very high', neighbours 'high', assessment under revision; Tumaini trial launched 2026-10-23 — https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON625"
+      - "NOVEMBER: third IHR Emergency Committee, 17 November: cases more than doubled in three months, two-thirds of deaths outside treatment centres — https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-third-ihr-emergency-committee-meeting-on-bundibugyo-virus-disease-epidemic-in-the-democratic-republic-of-the-congo---17-november-2026 ; PHEIC maintained 18 November — https://aa.com.tr/en/life/who-says-ebola-outbreak-in-dr-congo-remains-public-health-emergency-of-international-concern/4129534"
+      - "NOVEMBER: Kenya, no transmission outside the one cluster and no new confirmed case since 2026-10-19 — https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON622"
+      - "NOVEMBER: WHO FluNet countries testing, July-August 2026: 150, 149 (2025: 152, 147) — data/history/series/flunet_surveillance.json, archived data/raw/2026-11/who_flunet.json"
+      - "Polio PHEIC in force since 2014-05-05, reconfirmed 2026-08-21 at the 45th Emergency Committee — https://www.who.int/news/item/25-08-2026-statement-of-the-forty-fifth-meeting-of-the-polio-ihr-emergency-committee"
+      - "Ebola (Bundibugyo virus) in the DRC and Uganda determined a PHEIC 2026-05-17, not a pandemic emergency — https://www.who.int/news/item/17-05-2026-epidemic-of-ebola-disease-in-the-democratic-republic-of-the-congo-and-uganda-determined-a-public-health-emergency-of-international-concern"
+      - "Ebola (Bundibugyo virus) PHEIC reconfirmed 2026-08-24, not a pandemic emergency; case-based Rt 1.24, doubling about 52 days; on deaths Rt 1.55, doubling about 21 days; true size 3-4 times reported; about 1,000 treatment beds against 3,000 needed; no Bundibugyo-specific countermeasure licensed; spread outside Africa modelled as very low risk — https://www.who.int/news/item/28-08-2026-second-meeting-of-the-ihr-emergency-committee-on-the-epidemic-of-ebola-bundibugyo-virus-disease-in-the-democratic-republic-of-the-congo---meeting-report"
+      - "WHO ended the mpox PHEIC 2025-09-05; Africa CDC lifted continental emergency January 2026 — https://www.science.org/content/article/africa-s-mpox-epidemic-no-longer-international-emergency-who-says"
+      - "H5N1: 993 human cases and 477 deaths 2003 to 2026-01-26 across 25 countries; no sustained human-to-human transmission; WHO risk to general population low — https://www.who.int/publications/m/item/cumulative-number-of-confirmed-human-cases-for-avian-influenza-a(h5n1)-reported-to-who--2003-2026--6-september-2026"
+      - "US withdrawal from WHO effective 2026-01-22; ~22% budget reduction, management team halved — https://www.thinkglobalhealth.org/article/what-u-s-withdrawal-from-the-world-health-organization-means-for-africa"
+      - "Bundibugyo Ebola, DRC, as of 2026-09-23: 7,890 confirmed cases, 3,799 deaths, 63 health zones in seven provinces; no approved vaccines or specific treatments; WHO global risk low — https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON618"
+      - "Kivu Ebola epidemic, 2018-2020, at its end: 3,317 confirmed and 153 probable cases in 29 health zones — https://www.who.int/news/item/26-06-2020-final-statement-on-the-8th-meeting-of-the-international-health-regulations"
+      - "70,000 Ervebo doses released to the DRC, 20,000 of them for a Phase 3 trial; not known whether Ervebo protects against Bundibugyo virus — https://www.who.int/news/item/20-08-2026-who-and-africa-cdc-welcome-the-allocation-of-ebola-vaccines-to-the-democratic-republic-of-the-congo"
+      - "WHO FluNet countries testing, January-June: 2024 146-158, 2025 153-161, 2026 145-159; the US still reporting in August 2026 — data/history/series/flunet_surveillance.json, archived data/raw/2026-09/who_flunet.json"
+      - "Global Influenza Surveillance and Response System said to be destabilised by the withdrawal; not borne out by FluNet's country counts above (corrected 2026-10-05) — https://www.idsociety.org/news--publications-new/articles/2026/statement-on-u.s.-withdrawal-from-who"
+      - "BWC Working Group final report not adopted at its 7th (2025-12-12) or 8th (2026-02-13) session; mandate to examine compliance and verification, not negotiate — BWC/WG/7/1, BWC/WG/8/1, BWC/CONF.IX/9 at https://documents.un.org; data/events/biosecurity_events.yml"
+      - "US Policy for Stopping High-Risk Life Sciences Research, 2026-07-28: prohibits federal support for dangerous gain-of-function research; 2025 suspension continues until agencies implement it — https://grants.nih.gov/grants/guide/notice-files/NOT-OD-26-101.html"
+      - "WHO Pandemic Agreement adopted May 2025 but not yet in force; PABS annex negotiations extended March and July 2026; needs 60 ratifications — https://www.who.int/news/item/20-07-2026-who-member-states-continue-negotiations-on-the-pathogen-access-and-benefit-sharing-annex"
+
+  ai_shock:
+    score: 51.0
+    band: [40, 59]
+    confidence: low
+    rationale: >
+      Band 40-59's anchor reads "2024-2025 — VERIFY AT CALIBRATION" and its
+      conditions still describe September 2026: agentic deployment expanding
+      into consequential domains with inconsistent oversight, entry-level hiring
+      in exposed occupations declining, more than five independent frontier
+      trainers.
+
+      The more useful verification is of the band above, whose anchor reads
+      "UNOCCUPIED as of method v0.1 — VERIFY AT CALIBRATION". It is still
+      unoccupied, and for reasons that are checkable rather than atmospheric.
+      Band 60-79 requires frontier capability concentrated in four or fewer
+      actors: the Herfindahl index over frontier-class training activity is
+      0.0645, which is roughly 15 effective actors, an order of magnitude away
+      from that condition. It also requires no binding governance and none in
+      negotiation: the EU AI Act is in force and imposes evaluation and
+      incident-reporting obligations on general-purpose models with systemic
+      risk. Two independent conditions of that band fail, so the dial stays in
+      40-59. The labour picture is weak at entry level, but it is not
+      deteriorating across the board: US postings in the sectors most exposed
+      to AI fell behind the least exposed from 2022, starting before ChatGPT,
+      and have gained a little ground in 2026.
+
+      POSITION WITHIN BAND BY DATA via the published ai_score() mapping in
+      tools/score_series.py: frontier training compute of 9.4e26 FLOP with the
+      concentration term gives 51.0, inside the chosen band, up from 47.7.
+      The move is one new entry in Epoch's catalogue: OpenAI's GPT-6 Astra,
+      published 2026-09-03 at an estimated 9.4e26 FLOP, nearly double the
+      previous frontier of 5e26. The 2026-10 point is used, the last full
+      month. Concentration rose with it: the activity Herfindahl index is
+      0.0864, about 12 effective actors, against 0.0645 (about 15). That is
+      still three times the four-or-fewer actors band 60-79 requires, and the
+      EU AI Act's duties on general-purpose models with systemic risk still
+      apply, so both of that band's checked conditions still fail.
+
+      CONFIDENCE LOW, and the reason is a known artefact rather than doubt about
+      the world. Epoch catalogues models retrospectively, so recent months are
+      under-filled and every point since 2026-03 is flagged `provisional`. The
+      compute figure is a floor. A single estimated training run moved this
+      dial 3.3 points, which is what a frontier-denominated measure does; the
+      score should be read with that in mind.
+
+      Labour, for context: US postings in the sectors most exposed to AI
+      stood at 79.8 of the least exposed in October 2026, 80.0 in September;
+      flat.
+    evidence:
+      - "Frontier training compute 9.4e26 FLOP (GPT-6 Astra, OpenAI, 2026-09-03), activity Herfindahl 0.0864 (~12 effective actors), 2026-10 point flagged provisional — data/history/series/frontier_compute.json, archived data/raw/2026-11/epoch_models.csv"
+      - "NOVEMBER: postings gap (exposed / least exposed x 100) 80.0 in September, 79.8 in October 2026 — data/history/series/ai_exposed_postings.json, archived data/raw/2026-11/indeed_postings.csv.gz"
+      - "EU AI Act in force; general-purpose models with systemic risk carry binding evaluation, mitigation and incident-reporting duties — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+      - "Entry-level contraction in exposed occupations: UK tech graduate roles down 46% in 2024 with further decline projected; recent-graduate unemployment above the overall workforce rate for the first time in decades — https://www.rezi.ai/posts/entry-level-jobs-and-ai-2026-report"
+      - "US job postings, all levels, sectors most exposed to AI against least exposed (100 = level since February 2020): 80 in September 2026 (25 days), up from a low of 71 in October 2023; the fall from 111 began in spring 2022, before ChatGPT. No entry-level split exists (corrected 2026-10-04; an earlier draft called the labour picture 'deteriorating quickly') — data/history/series/ai_exposed_postings.json, archived data/raw/2026-10/indeed_postings.csv.gz"
+      - "BLS labour series for the displacement sub-index: 638 observations across five CES and JOLTS series, first authenticated run 2026-09-13 — data/raw/2026-09/bls_labour.json"
+
+  democratic_integrity:
+    score: 64
+    band: [60, 79]
+    confidence: medium
+    rationale: >
+      NOVEMBER CHECK, unchanged at 64, and this is the month the 2026-09
+      reading said would test it. It wrote down, before the election, what
+      would move it: toward 70, a certification refused or delayed past its
+      deadline, troops or federal agents at polling or counting sites, a
+      losing party contesting results outside the courts, a final Supreme
+      Court order refused, a contempt sanction ignored; back into 40-59, the
+      midterms held and certified on schedule with losers conceding, and the
+      rate of court-order violations falling. Eighteen days after the
+      election, neither set is complete.
+
+      What points down. The election transmitted preference: Democrats won
+      the House (called 2026-11-04, at least 224 seats) and the Senate,
+      flipping nine seats to a 56-44 majority, so 80-100 is ruled out on the
+      evidence rather than by waiting. No refusal to certify has been
+      reported. The Justice Department's suit to block certification of the
+      Alaska Senate race, which the President said he ordered, was dismissed
+      for lack of standing, and the department has since moved to drop it.
+      Republicans have distanced themselves from the President's fraud claim.
+
+      What points up, or holds. The President said on election night he was
+      "absolutely willing to accept those results" and on 9 November asked
+      whether anybody "really believe[s] that this 'Election' was honest",
+      offering no evidence; his own party had lost, so this is the
+      result-rejection clause as speech, not act. A federal department sued to
+      stop a state certifying a Senate result, which is new, even though it
+      failed in court. No concession by Sullivan in the Alaska race was found by
+      2026-11-20; his campaign had said he would not concede before
+      certification. If that holds a week past election day it meets the
+      transfer log's exception rule, and it should be entered there once a
+      primary source confirms it. The court-order record that put this dial in 60-79 has no
+      new count since the 2026-09 reading.
+
+      Most certification deadlines fall in late November and December. On
+      the written rule, the down-move needs certification on schedule and
+      concessions, which this reading cannot yet see, and the 2026-09 reading
+      said the December reading would have that test. Kept at 64 until it
+      does.
+
+      Band 40-59 is norms broken with impunity, institutions functioning but
+      visibly contested. Band 60-79 is result-rejection mainstream, court orders
+      resisted, oversight non-compliance routine, officials removed for refusing
+      unlawful instruction. The first draft took the discriminator to be
+      whether courts are being obeyed, and said they were: "under protest,
+      after losing, but obeyed". That was wrong (corrected 2026-10-05). It held
+      for the Supreme Court and for the cases the draft cited: the Supreme
+      Court rejected the administration's emergency appeal over the Chicago
+      National Guard deployment; troops were withdrawn from Chicago, Portland
+      and Los Angeles in January; the executive order on mail-in voting was
+      blocked by a nationwide injunction on 2026-08-11; the SAVE Act stalled in
+      the Senate. It did not hold for the lower courts, which is where most
+      orders against the executive are issued. The draft called the Portland
+      TRO violation "one instance rather than the routine pattern that band
+      describes" (corrected 2026-10-05). It was one of many: an AP count found
+      district judges ruling that the administration had violated their orders
+      in at least 31 lawsuits in its first 15 months, about one in eight of the
+      suits where a court blocked it, against "at most a few" violations
+      scholars could recall across each full term of the presidents before,
+      Trump's first included.
+
+      RE-JUDGED 2026-10-05: 64, in 60-79, up from the first draft's 58 and
+      four points below that band's anchor, January 2021, scored 68. Drafted
+      by Claude; the author reviewed it the same day against the alternatives
+      of 60-62 (the band needing its results clause met in full) and 66-68
+      (the court record weighed more heavily) and kept 64. With biological,
+      one of two band judgements in this reading the author has confirmed;
+      the other four are still drafts.
+
+      Why 60-79. Its four clauses, one at a time.
+
+      Court orders resisted: holds, on court records rather than commentary.
+      Besides the 31 lawsuits, Minnesota's chief district judge counted 96
+      orders ICE violated in 74 cases in January 2026 alone, and wrote that
+      ICE had likely violated more court orders that month than some federal
+      agencies have in their entire existence. A district judge appointed by
+      Trump held DHS in civil contempt in August for repeatedly removing young
+      asylum seekers, and again on 2026-09-25 for deporting a man a second
+      time in breach of three orders. Violations were found by judges
+      appointed by both parties. The administration complied in the end in
+      about a third of the 31 lawsuits, and in 15 of them a higher court later
+      allowed the policy or narrowed the remedy, so this is resistance, not
+      open defiance of a final order: no Supreme Court ruling has been
+      refused, and the D.C. Circuit ended the one criminal-contempt inquiry in
+      April.
+
+      Officials removed for refusing unlawful instruction: holds. Three senior
+      prosecutors in the Southern District of New York resigned in February
+      2025 rather than drop the Adams case as ordered. The US Attorney for the
+      Eastern District of Virginia was forced out on 2025-09-19 after resisting
+      charges against Comey and James; the indictments his replacement brought
+      were dismissed on 2025-11-24 because she had been unlawfully appointed.
+      A Minnesota prosecutor was fired in September 2026 after pressing
+      civil-rights charges against an ICE officer, and is now himself under
+      investigation. Whether every one of these instructions was unlawful is
+      a judgement; the Virginia case is the one a court has ruled on.
+
+      Oversight non-compliance routine: mostly holds. At least 17 inspectors
+      general were fired in January 2025 without the 30 days' notice to
+      Congress the law requires, and the White House budget office has given
+      the inspectors general's own council no funding for 2026. GAO found the
+      Impoundment Control Act violated six times between May and September
+      2025 (data/events/gao_ica_decisions.yml). That log has no decision since
+      2025-09-29, which is a quiet log, not evidence that the withholding
+      stopped. The rubric's other hard input, subpoena non-compliance, has no
+      count anywhere in this repo.
+
+      Result-rejection mainstream: partial, and this is why the score sits
+      below the anchor. In January 2021 a result had been rejected: a losing
+      president refused to concede and most of his party's House members
+      voted against certifying it. No result has been rejected this year,
+      because the next one is in November. What exists is preparation for
+      rejecting one. On 2026-02-02 the President said Republicans "ought to
+      nationalize the voting", "take over the voting" in "at least many, 15
+      places"; on 2026-02-05, asked whether he would accept the midterm
+      results, he said "I will, if the elections are honest", and otherwise
+      "something else has to happen", to mostly silence from his party in
+      Congress. On 2026-01-28 the FBI seized Fulton County's 2020 ballots and
+      records, with the Director of National Intelligence present, and a
+      judge refused in May to order them returned. The Justice Department has
+      sued 30 states and DC for their voter rolls and lost every case decided
+      so far.
+
+      V-Dem's experts point the same way for 2025: the US Liberal Democracy
+      Index fell from 0.751 to 0.571, the largest one-year fall of any country
+      and of the US since 1789, with legislative constraint falling most
+      (data/history/series/democracy_indices.json). The first draft was ten
+      points better than the 2021-01 anchor while V-Dem put 2025 well below
+      2020. V-Dem is context, not a measurement of this dial (it fails the
+      anchor test, docs/series.md), so it supports the direction of this
+      change and does not set the number.
+
+      Why not higher. Three of four clauses hold and the fourth is talk and
+      preparation, not an act. The court resistance is concentrated in
+      immigration and in the lower courts, and the Supreme Court is obeyed.
+      Losing parties still concede everywhere they have had the chance, and
+      the courts are winning the election-administration cases. January 2021,
+      with an enacted rejection, stays the worse month on the clause this dial
+      is built around. 80-100, elections no longer transmitting preference,
+      cannot be judged before an election is held.
+
+      Why not 60 or 61. The court-order record is not one clause scraping
+      into the band; it is the strongest documented evidence in this reading,
+      and on it the present is worse than January 2021, when courts were
+      obeyed and the officials who refused (in Georgia, at the Justice
+      Department, the Vice President) kept their jobs. The director of the
+      federal election-security agency was fired in November 2020, for
+      calling the election secure rather than for refusing an order.
+
+      What would move it, written down before it happens. Toward 70 or above:
+      a certification refused or delayed past its statutory deadline in
+      November; federal agents or troops deployed at polling or counting
+      sites; a losing party contesting results outside the courts; a final
+      Supreme Court order refused; a contempt sanction ignored. Back into
+      40-59: the midterms held and certified on schedule with losers
+      conceding, and the rate at which judges find their orders violated
+      falling toward what it was before 2025. A December reading will have
+      the first of those tests; this one cannot.
+    evidence:
+      - "NOVEMBER: Democrats won the House, called 2026-11-04, at least 224 seats — https://www.aljazeera.com/news/2026/11/4/democratic-party-gains-us-house-majority-in-2026-midterm-elections ; Senate 56-44 after Peltola won Alaska — https://www.npr.org/2026/11/17/g-s1-151567/alaska-senate-results-peltola-sullivan"
+      - "NOVEMBER: DOJ suit to block certification of the Alaska Senate result dismissed for standing; the administration then moved to drop it — https://www.cnbc.com/2026/11/01/alaska-senate-doj-lawsuit-dismissed-sullivan-peltola.html ; https://www.cbsnews.com/news/trump-administration-dismiss-alaska-senate-lawsuit/"
+      - "NOVEMBER: President on election night 'absolutely willing to accept those results'; on 2026-11-09 'Does anybody really believe that this \"Election\" was honest', no evidence offered — https://www.aljazeera.com/news/2026/11/9/trump-reverses-stance-alleges-fraud-in-recent-us-midterm-elections"
+      - "NOVEMBER: no county refusal to certify found by 2026-11-20; Mississippi and Alaska disputes pending — https://www.hngn.com/articles/273785/20261111/trump-questions-midterm-results-states-move-certify.htm"
+      - "Supreme Court rejected the administration's emergency appeal of the ruling blocking the Chicago National Guard deployment; troops withdrawn from Chicago, Portland and Los Angeles in January 2026 — https://en.wikipedia.org/wiki/2025%E2%80%932026_deployment_of_federal_forces_in_the_United_States"
+      - "Court 'deeply troubled by Defendants' continued deployment of Oregon National Guardsmen at the Portland ICE facility in violation of the First TRO', jurisdiction retained for contempt — https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-permanent-injunction-blocking-unlawful-deployment"
+      - "Nationwide injunction against the mail-in voting executive order issued 2026-08-11; federal SAVE Act stalled in the Senate — https://protectdemocracy.org/work/frequently-asked-questions-about-the-2026-midterm-elections/"
+      - "Mid-decade gerrymandering, pressure on state and local election administrators, and threats against election workers ahead of the November midterms — https://www.brennancenter.org/midterms-2026"
+      - "District judges ruled the administration violated their orders in at least 31 lawsuits in its first 15 months, about 1 in 8 where a court blocked it; complied eventually in about a third; in 15 a higher court allowed the policy or limited the remedy; 'more than 250 instances of noncompliance' in immigration petitions; scholars 'could recall at most a few' violations per full term of earlier administrations — https://fortune.com/2026/05/02/trump-lower-court-rulings-violations-record-executive-power-rule-of-law/"
+      - "Minnesota Chief Judge Schiltz: ICE violated 96 court orders in 74 cases in January 2026, 'likely more court orders in January 2026 than some federal agencies have violated in their entire existence' — https://www.cbsnews.com/minnesota/news/ice-violations-judge-statement-twin-cities-texas-immigration/"
+      - "Judge Stephanie Gallagher held DHS in contempt on 2026-09-25 for deporting an asylum seeker a second time in violation of three orders, after an August civil-contempt finding for repeatedly removing young asylum seekers — https://abcnews.com/US/judge-finds-trump-administration-contempt-deporting-asylum-seeker/story?id=136765172"
+      - "D.C. Circuit ended Judge Boasberg's criminal-contempt inquiry into the March 2025 deportation flights, April 2026 — https://www.cnn.com/2026/04/14/politics/court-criminal-contempt-trump-officials-deportation"
+      - "EDVA US Attorney Erik Siebert forced out 2025-09-19 after resisting the Comey and James cases; the indictments were dismissed 2025-11-24 because his replacement was unlawfully appointed — https://www.cnbc.com/2025/11/24/trump-comey-james-indictments-halligan.html"
+      - "Minnesota federal prosecutor fired in September 2026 after pushing civil-rights charges against an ICE officer, now under investigation — https://talkingpointsmemo.com/morning-memo/trump-doj-fires-prosecutor-in-ice-shooting-case"
+      - "At least 17 inspectors general fired in January 2025 without the statutory 30-day notice to Congress — https://en.wikipedia.org/wiki/2025_dismissals_of_U.S._inspectors_general ; the inspectors general's council given no 2026 funding by OMB, House bill would abolish it — https://www.govexec.com/oversight/2026/07/inspector-general-group-would-be-axed-under-new-house-gop-bill/414923/"
+      - "GAO found Impoundment Control Act violations in 6 decisions from 2025-05-22 to 2025-09-29 (plus 2 mixed), none decided since — data/events/gao_ica_decisions.yml"
+      - "President on 2026-02-02: Republicans 'ought to nationalize the voting', 'take over the voting' in 'at least many, 15 places' — https://abcnews.com/Politics/trump-urges-republicans-nationalize-voting/story?id=129793658"
+      - "President on 2026-02-05, on accepting midterm results: 'I will, if the elections are honest', otherwise 'something else has to happen' — https://www.yahoo.com/news/articles/trump-says-only-accept-midterm-041015090.html"
+      - "FBI seized Fulton County's 2020 ballots and records on 2026-01-28 with the DNI present; return refused 2026-05-06 — https://en.wikipedia.org/wiki/FBI_raid_of_Fulton_County,_Georgia_election_office"
+      - "Justice Department suits for state voter rolls (30 states and DC by 2026-04-01), lost in every case decided — https://statedemocracy.law.wisc.edu/our-work/can-the-federal-government-force-states-to-hand-over-citizens-voter-information"
+      - "V-Dem v16, US Liberal Democracy Index 0.751 (2024) to 0.571 (2025), regime 'electoral democracy'; legislative constraint 0.863 to 0.610, judicial constraint 0.902 to 0.844. Context, fails the anchor test — data/history/series/democracy_indices.json"
+      - "Press freedom incidents, US: 23 in June, 23 in July, 7 in August 2026, against a 2017 monthly mean of 13.1 and a 2020-05 peak of 295 — data/history/series/press_freedom_incidents_monthly.json. Recorded as sub-index context; per docs/series.md this series does not drive the dial."
+
+  coordination:
+    score: 63
+    band: [60, 79]
+    confidence: medium
+    rationale: >
+      NOVEMBER CHECK, unchanged at 63. The five holding conditions still hold
+      and the sixth is still false. COP31's draft cover decision dropped
+      fossil fuel references and developed and developing states remain apart
+      on finance, with the text unadopted when this was scored. The Security
+      Council has not acted on either great-power conflict. On the sixth
+      condition, binding emerging-risk governance is still in negotiation:
+      WHO member states said on 13 November they would finalise the Pandemic
+      Agreement's PABS annex by May 2027, and the treaty cannot open for
+      signature until it is adopted. That keeps the split this score carries.
+
+      This band's anchor also reads "2025-2026 — VERIFY AT CALIBRATION", and
+      verifying it produced the clearest calibration finding in this reading:
+      five of the band's six conditions hold decisively and the sixth is false.
+
+      Holding: dispute settlement non-functional, with the WTO Appellate Body
+      still dormant and only 31 members inside the MPIA workaround; Security
+      Council paralysed on both active great-power conflicts; withdrawal from
+      agreements routine, with the US completing two in a single week — WHO
+      on 22 January, Paris on 27 January — and on 27 February giving notice to
+      leave the UNFCCC itself, effective 27 February 2027; tariff and
+      retaliation cycles displacing rules-based trade; alliance credibility
+      openly questioned by its own members, with European officials questioning
+      US reliability after the 2026 troop-reduction announcements.
+
+      FALSE: "no binding governance for emerging risks and none in negotiation".
+      The WHO Pandemic Agreement, the first binding global accord on pandemic
+      prevention, was adopted in May 2025, and its PABS annex is actively under
+      negotiation with extensions agreed in March and July 2026. The EU AI Act
+      is in force. Binding governance for emerging risks exists and more is
+      being negotiated.
+
+      Scored at 63, the bottom of the band, to carry that split honestly. The
+      five structural conditions are not marginal — two completed withdrawals
+      in one week, with formal notice given on a third, is categorically past
+      the 40-59 anchor, which records a Paris withdrawal merely announced — but a band with a falsified
+      condition should not be scored as though it were wholly satisfied.
+
+      FOR THE METHOD REVIEW, NOT THIS READING: the sixth condition looks like it
+      was written when the instrument's authors expected emerging-risk
+      governance to fail in the same direction as everything else. It did not.
+      That is a fact about the world the band cannot currently express, and the
+      fix belongs in a v0.2 with a rescore, not in an edit here.
+    evidence:
+      - "WTO Appellate Body still without a functioning quorum; 31 members rely on the MPIA interim arbitration arrangement — https://businessmirror.com.ph/2026/09/16/wto-appellate-body-in-limbo-as-trade-wars-continue/"
+      - "US withdrawals completed within one week: WHO effective 2026-01-22, Paris effective 2026-01-27. UNFCCC withdrawal announced 2026-01-07, notified 2026-02-27, effective 2027-02-27 — https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7&chapter=27&clang=_en (corrected 2026-10-04; an earlier draft counted it as completed on 2026-01-07)"
+      - "US troop reductions in Europe announced in 2026 leading European officials to question US reliability; NATO Ankara summit July 2026 — https://www.congress.gov/crs-product/R49018"
+      - "US-China tariff and retaliation cycle continuing through 2026; unilateral trade measures displacing dispute settlement — https://www.tarifftax.org/us-china-trade-war-2026"
+      - "NOVEMBER: PABS annex talks continuing, member states aim to finalise it by May 2027; agreement cannot open for signature before — https://www.npr.org/2026/09/25/g-s1-144948/pandemic-prevention-treaty-agreement-world-health-organization ; https://www.who.int/about/governance/world-health-assembly/intergovernmental-working-group-on-the-who-pandemic-agreement"
+      - "NOVEMBER: COP31 draft cover decision of 19 November drops fossil fuel references; finance unresolved — https://www.riotimesonline.com/cop31-ministers-take-up-divided-draft-cover-decision/"
+      - "COUNTER-EVIDENCE to the band's sixth condition: WHO Pandemic Agreement adopted May 2025, PABS annex negotiations extended 2026-03-28 and continuing 2026-07-20 — https://www.who.int/news/item/28-03-2026-who-member-states-agree-to-extend-negotiations-on-key-annex-to-the-pandemic-agreement"

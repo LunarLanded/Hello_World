@@ -1,0 +1,474 @@
+# ---------------------------------------------------------------------------
+# Nuclear restraint events — hand-kept
+#
+# The nuclear dial has three event-cadence indicators with no feed
+# (method/v0.1/sources.yml): arms_control_standing (tier C, "treaties in force
+# / lapsed / abandoned; inspection regimes active"), doctrinal_signalling
+# (tier D, "declared first-use posture, alert levels, border-adjacent
+# exercises") and decision_timeline_compression (tier D, "automation or AI
+# assistance in early-warning or launch authority"). This file is the dated
+# record of formal acts a judgement on those should be made from. It is not a
+# score.
+#
+# TREATY STATUS IS NOT REPEATED HERE. Treaty-level and P5 party-level events
+# for the arms-control instruments (New START, INF, CTBT, TPNW, Open Skies,
+# CFE, ATT, JCPOA) already live in data/events/treaty_events.yml. Entering
+# them twice would count them twice. tools/check_events.py adds them to this
+# file's tally instead: a treaty event that unbinds counts as erodes, one that
+# binds counts as restrains.
+#
+# WHAT COUNTS — formal acts by a nuclear-armed state (China, France, India,
+# Israel, North Korea, Pakistan, Russia, the UK, the US), each one of these
+# types and nothing else:
+#   nuclear_test               a nuclear explosive test (not a missile test)
+#   test_preparation_ordered   a head of state orders preparation for or
+#                              resumption of nuclear explosive testing
+#   test_moratorium_declared   a state announces it will stop testing
+#   use_conditions_widened     a published doctrine adds conditions for
+#   use_conditions_narrowed    nuclear use, or removes them — ONLY where the
+#                              issuing government itself says so (see
+#                              `basis_quote`); a reader's comparison of two
+#                              texts is a judgement and does not qualify
+#   arsenal_increase           a published decision to raise the stockpile or
+#   arsenal_reduction          its ceiling, or to cut it
+#   weapons_stationed_abroad   nuclear weapons placed in a state that did not
+#   weapons_withdrawn          host them before, or removed from one
+#   alert_raised / alert_lowered   an ordered change in the readiness of
+#                              nuclear forces
+#   verification_refused       a state stops on-site inspection or data
+#   verification_restored      exchange it owes under a treaty, or resumes it
+#   verification_reciprocated  the other party's answer in kind; recorded, NOT
+#                              counted, and must name what it answers in
+#                              `response_to` (the treaty log's lesson: Russia
+#                              leaving CFE became four events once three
+#                              allies answered it — one decision, counted once)
+#   channel_suspended          a standing military or strategic-stability
+#   channel_opened             dialogue between nuclear-armed states cut off,
+#                              or opened or resumed
+#   restraint_declared         a joint leaders' statement by two or more
+#                              nuclear-armed states that nuclear war must
+#                              never be fought, or that humans must keep the
+#                              decision to use nuclear weapons
+#   limits_pledged             a state commits to keep to expired limits
+#
+# DIRECTION is fixed by type, not judged per entry (tools/check_events.py
+# holds the table): the first of each pair above ERODES restraint, the second
+# RESTRAINS it; nuclear_test, test_preparation_ordered and
+# weapons_stationed_abroad erode; test_moratorium_declared,
+# restraint_declared and limits_pledged restrain.
+#
+# Rhetoric is excluded however senior. "Explicit nuclear signalling" is in the
+# 60-79 band's own words, and a reader has to judge it; a log that pre-judged
+# it would be no help. So is anything routine: exercises held every year under
+# the same name, missile and delivery-system tests.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — read it on
+# the primary source (the government concerned, or the UN where the UN is the
+# body acting), quote that page's own words, record the date it was read.
+# Nothing from memory, news or a secondary list. Where only the month can be
+# read on a primary source, `date` is the first of that month and
+# `date_precision: month` says so.
+#
+# tools/check_events.py validates this file in CI and prints yearly counts.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-04"
+  statement: >
+    Russia, China, the UK, France and the US were searched on their own
+    governments' sites (kremlin.ru, fmprc.gov.cn, gov.uk, elysee.fr, the White
+    House archives and state.gov). North Korea's tests are read in the UN
+    Security Council's own resolutions, because KCNA does not answer from
+    here. The Russian Foreign Ministry, the Defense Department, the IAEA, the
+    CTBTO and Iran's, Pakistan's and North Korea's government sites all refuse
+    or challenge automated requests, so what lives only there is in `pending`.
+    No qualifying event was found for India, Israel or Pakistan; for Pakistan
+    that is because its sites could not be read, not because none exists.
+    Believed complete for the five permanent members, not proven.
+
+# In scope, but not read on a primary source from here. NOT counted. Each
+# needs a primary page before it moves to events.
+pending:
+  - what: US order to resume nuclear testing, October 2025
+    why_pending: >
+      Announced in a social-media post by the President. No White House,
+      Defense or Energy Department page carrying it could be read from here;
+      the only official text found is the Russian Security Council transcript
+      of 2025-11-05 reporting it second-hand, which is Russia's account of a
+      US act. A State Department statement to the Conference on Disarmament
+      (2026-02-06, state.gov/releases/2026/02/statement-to-the-conference-on-disarmament/)
+      mentions the order but dates it only "Last Fall". Would be
+      test_preparation_ordered.
+  - what: US-Russia Strategic Stability Dialogue suspended after the invasion of Ukraine, 2022
+    why_pending: >
+      The 2021 opening is in events (us-russia-ssd-2021). The State
+      Department page announcing the suspension was not found; state.gov's
+      search is not usable from here. Would be channel_suspended.
+  - what: Russia's non-strategic nuclear weapons exercises with Belarus, ordered May 2024
+    why_pending: >
+      The order was announced by the Russian Defence Ministry, whose site does
+      not answer from here. The Kremlin's 2024-05-24 news conference confirms
+      the instruction was given but not its date. Also undecided: whether a
+      first-of-its-kind exercise is in scope, since exercises are excluded
+      only when routine.
+  - what: North Korea — end of its test moratorium (December 2019 party plenary); law on nuclear forces policy (2022-09-08); constitutional amendment on nuclear forces (2023-09)
+    why_pending: >
+      KCNA and the DPRK's government sites do not answer from here, and no UN
+      document found records these acts in its own words.
+  - what: Iran — IAEA access narrowed (Additional Protocol implementation stopped 2021-02-23; law suspending cooperation with the IAEA 2025-07-02; access to declared facilities lost, June 2026)
+    why_pending: >
+      The IAEA's and Iran's sites refuse automated requests. Also undecided:
+      Iran is not nuclear-armed, so this needs a stated rule for safeguards
+      in states under a Security Council nuclear resolution before it can be
+      in scope at all.
+  - what: US Nuclear Posture Reviews (2018, 2022) and the low-yield W76-2 warhead deployed (announced 2020-02-04)
+    why_pending: >
+      The Defense Department's sites answer 403. Whether the 2018 review
+      widened the conditions for use also needs the department's own words to
+      say so; the rule above does not allow a reader's comparison.
+  - what: Whether Russia kept to New START's limits after the treaty expired on 2026-02-05
+    why_pending: >
+      The 2025-09-22 offer is in events (russia-new-start-limits-pledge-2025).
+      No Russian or US government page found says whether it was taken up or
+      lapsed; a questioner at the 2026-10-01 Valdai meeting said it "did not
+      take place", and Putin's answer neither confirmed nor denied it.
+  - what: Strikes on Iranian nuclear facilities (June 2025, and again from 2026-02-28)
+    why_pending: >
+      Cited in the 2026-09 reading from secondary sources. Needs a primary
+      source, and a stated rule for an attack on a threshold state's
+      facilities, since Iran is not nuclear-armed.
+
+not_included:
+  - what: Treaty status changes (New START suspended and expired, INF and Open Skies withdrawals, CTBT ratification revoked, CFE)
+    why: In data/events/treaty_events.yml, and counted into this file's tally from there.
+  - what: Nuclear guarantees between allies — Russia-Belarus security guarantees treaty (2024-12-06), France's offer of "forward deterrence" to European partners (2026-03-02), France-UK and France-Belgium nuclear steering groups
+    why: >
+      Alliance commitments, kept in data/events/alliance_events.yml where they
+      are formal treaties. France's offer is not yet a deployment: the Élysée
+      says it "pourra prévoir" (may provide for) temporary deployment of
+      strategic forces with allies.
+  - what: Missile and delivery-system tests — North Korean ICBM launches, Russia's Burevestnik and Poseidon tests (October 2025), the Oreshnik strike (2024-11-21)
+    why: Not nuclear explosive tests, and frequent enough that a count would be a missile-test series, not a restraint log.
+  - what: Russia's 2020 Basic Principles of State Policy on Nuclear Deterrence (2020-06-02)
+    why: >
+      The first published text, so there was no earlier text of the same
+      document to have widened, and the Kremlin's notice does not describe it
+      as a change. Its successor (2024) is in events, because Russia itself
+      said that one expands the conditions.
+  - what: Statements and threats by officials, however senior
+    why: A reader's judgement; see the header.
+  - what: The NNSA "explosion experiment" at the Nevada National Security Site (2026-09-30)
+    why: >
+      Looks like a test and is not one. The Energy Department's own release
+      (energy.gov/nnsa/articles/nnsa-conducts-nonproliferation-experiment-strengthen-americas-nuclear-explosion,
+      read 2026-10-05): "a subsurface, non-nuclear chemical high-explosive
+      experiment at the Nevada National Security Site (NNSS), increasing the
+      United States' ability to detect low-yield nuclear explosions." Recorded
+      so it is not entered as nuclear_test from a headline.
+  - what: The US statement that China "has conducted nuclear explosive tests" (2026-02-06)
+    why: >
+      An allegation by one state about another, made in a speech to the
+      Conference on Disarmament (state.gov, read 2026-10-05). nuclear_test
+      needs the test itself on a primary record, and rhetoric is excluded.
+  - what: NPT Review Conferences ending without a consensus final document (2015, 2022, 2026)
+    why: >
+      An outcome of a meeting of all parties, not a formal act by a
+      nuclear-armed state, so none of the types above fits. The 2026 one is
+      on state.gov ("failed to reach consensus on a final document at the
+      conclusion of the 2026 Review Conference", 2026-05-24); the 2015 and
+      2022 ones are on UN press pages that challenge automated requests.
+  - what: Russia's announcement of its doctrine revision (2024-09-25) and its end of the moratorium on deploying intermediate- and shorter-range missiles (2025-08)
+    why: >
+      The first is the speech before the act; the act, the 2024-11-19 decree,
+      is in events. The second concerns delivery systems, not nuclear weapons,
+      and was announced by the Foreign Ministry, whose site does not answer
+      from here.
+  - what: Warhead counts
+    why: >
+      Estimates, not acts. FAS's yearly estimates are a series,
+      data/history/series/warhead_inventory.json (handler fas_warheads); a
+      published decision to raise or cut a stockpile is an arsenal_increase
+      or arsenal_reduction here.
+
+events:
+  - id: france-arsenal-increase-2026
+    date: 2026-03-02
+    type: arsenal_increase
+    parties: [France]
+    quote: >
+      "C'est pourquoi j'ai ordonné d'augmenter le nombre de têtes nucléaires
+      de notre arsenal. Pour couper court à toute spéculation, nous ne
+      communiquerons plus sur les chiffres de notre arsenal nucléaire,
+      contrairement à ce qui avait pu être le cas par le passé."
+    gloss: >
+      Our translation: "That is why I have ordered an increase in the number
+      of nuclear warheads in our arsenal. To cut short any speculation, we
+      will no longer publish the figures for our nuclear arsenal, as had been
+      done in the past."
+    url: https://www.elysee.fr/emmanuel-macron/2026/03/02/deplacement-sur-la-base-operationnelle-de-lile-longue
+    checked: 2026-10-04
+    note: Speech at the Île Longue submarine base. No new ceiling is given, and the end of published figures means none will be.
+
+  - id: russia-test-preparation-ordered-2025
+    date: 2025-11-05
+    type: test_preparation_ordered
+    parties: [Russia]
+    quote: >
+      "In this regard, I instruct the Foreign Ministry, the Defence Ministry,
+      the special services, and the corresponding civilian agencies to do
+      everything possible to gather additional information on this matter,
+      have it analysed by the Security Council, and submit coordinated
+      proposals on the possible first steps focusing on preparations for
+      nuclear weapons tests."
+    url: http://en.kremlin.ru/events/president/news/78403
+    checked: 2026-10-04
+    note: >
+      An answer to the US announcement of October 2025 (pending). In the same
+      remarks Putin says Russia does "not plan to abandon" its CTBT
+      obligations. Counted: an order to prepare is the act; no test followed
+      in the period covered.
+
+  - id: russia-new-start-limits-pledge-2025
+    date: 2025-09-22
+    type: limits_pledged
+    parties: [Russia]
+    quote: >
+      "Accordingly, Russia is prepared to continue observing the treaty's
+      central quantitative restrictions for one year after February 5, 2026.
+      ... We believe that this measure is only feasible if the United States
+      acts in a similar spirit and refrains from steps that would undermine or
+      disrupt the existing balance of deterrence."
+    url: http://en.kremlin.ru/events/president/news/78051
+    checked: 2026-10-04
+    note: Conditional on the US. What became of it after expiry is pending.
+
+  - id: russia-doctrine-2024
+    date: 2024-11-19
+    type: use_conditions_widened
+    parties: [Russia]
+    quote: >
+      "The Basic Principles represent a strategic planning document ... and
+      specify the conditions under which the Russian Federation may proceed
+      to use nuclear weapons."
+    url: http://en.kremlin.ru/events/president/news/75598
+    basis_quote: >
+      "Thus, the draft Basic Principles expand the category of states and
+      military alliances in respect of which nuclear deterrence is exercised
+      and expand the list of military threats to be neutralised by nuclear
+      deterrence measures. ... The updated version of the document is supposed
+      to regard an aggression against Russia from any non-nuclear state but
+      involving or supported by any nuclear state as their joint attack
+      against the Russian Federation."
+    basis_url: http://en.kremlin.ru/events/president/news/75182
+    checked: 2026-10-04
+    note: >
+      Dated at the signing (Executive Order No. 991, replacing No. 355 of
+      2020). The basis is Putin's own description of the draft at the
+      Security Council standing conference on nuclear deterrence, 2024-09-25.
+      The full texts on publication.pravo.gov.ru are scanned images and were
+      not compared here.
+
+  - id: us-china-human-control-2024
+    date: 2024-11-16
+    type: restraint_declared
+    parties: [United States, China]
+    quote: >
+      "The two leaders affirmed the need to maintain human control over the
+      decision to use nuclear weapons."
+    url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/11/16/readout-of-president-joe-bidens-meeting-with-president-xi-jinping-of-the-peoples-republic-of-china-3/
+    checked: 2026-10-04
+    note: Lima. The only event in this file that bears on decision_timeline_compression.
+
+  - id: us-china-mil-channels-restored-2023
+    date: 2023-11-15
+    type: channel_opened
+    parties: [United States, China]
+    quote: >
+      "The two leaders welcomed the resumption of high-level
+      military-to-military communication, as well as the U.S.-China Defense
+      Policy Coordination Talks and the U.S.-China Military Maritime
+      Consultative Agreement meetings. Both sides are also resuming telephone
+      conversations between theater commanders."
+    url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/11/15/readout-of-president-joe-bidens-meeting-with-president-xi-jinping-of-the-peoples-republic-of-china/
+    checked: 2026-10-04
+    note: Woodside. Restores the three channels China cancelled in china-cancels-mil-talks-2022.
+
+  - id: russia-weapons-belarus-2023
+    date: 2023-06-16
+    type: weapons_stationed_abroad
+    parties: [Russia]
+    host: Belarus
+    quote: >
+      "As you know, we have been in talks with our partner in the Union State
+      – with President Lukashenko – about deploying some of these tactical
+      nuclear weapons to Belarusian territory. This has happened. The first
+      nuclear warheads have been delivered to Belarus, but only the first
+      batch."
+    url: http://en.kremlin.ru/events/president/news/71445
+    checked: 2026-10-04
+    note: >
+      Dated at the first official statement that warheads had arrived
+      (St Petersburg International Economic Forum), not at the March 2023
+      announcement of intent. The first Russian nuclear weapons stationed
+      outside Russia since the 1990s.
+
+  - id: us-new-start-countermeasures-2023
+    date: 2023-06-01
+    type: verification_reciprocated
+    parties: [United States]
+    response_to: new-start-russia-suspended-2023
+    quote: >
+      "The United States has taken four lawful countermeasures in response to
+      the Russian Federation's ongoing violations of the New START Treaty. The
+      United States continues to abide by the treaty's central limits, and to
+      fulfill all of its New START obligations that have not been included
+      within these countermeasures."
+    url: https://www.state.gov/u-s-countermeasures-in-response-to-russias-violations-of-the-new-start-treaty/
+    checked: 2026-10-04
+    note: >
+      Data updates withheld from 2023-03-30; notifications, inspection visas
+      and telemetry from 2023-06-01. One entry for the four, answering
+      Russia's suspension in data/events/treaty_events.yml. Not counted.
+
+  - id: china-cancels-mil-talks-2022
+    date: 2022-08-05
+    type: channel_suspended
+    parties: [China, United States]
+    quote: >
+      "On 5 August, the Ministry of Foreign Affairs announced the following
+      countermeasures in response: 1.Canceling China-U.S. Theater Commanders
+      Talk. 2.Canceling China-U.S. Defense Policy Coordination Talks (DPCT).
+      3.Canceling China-U.S. Military Maritime Consultative Agreement (MMCA)
+      meetings."
+    url: https://www.fmprc.gov.cn/eng/xw/fyrbt/fyrbt/202405/t20240530_11349751.html
+    checked: 2026-10-04
+    note: >
+      After the US House Speaker's visit to Taiwan. The same notice suspends
+      five non-military cooperation tracks, which are out of scope. The page's
+      address carries a 2024 date because the ministry moved its archive.
+
+  - id: russia-new-start-inspections-refused-2022
+    date: 2022-08-01
+    date_precision: month
+    type: verification_refused
+    parties: [Russia]
+    quote: >
+      "Russia chose not to exercise its right to conduct inspection activities
+      and has also denied the United States its right under the treaty to
+      conduct inspection activities since August 2022, when it refused to
+      accept a U.S. inspection."
+    url: https://www.state.gov/u-s-countermeasures-in-response-to-russias-violations-of-the-new-start-treaty/
+    checked: 2026-10-04
+    note: >
+      Only the month is on a primary page readable from here; Russia's own
+      notice was published by its Foreign Ministry, which does not answer.
+      The State Department's 2023 compliance report confirms Russia invoked
+      the treaty's "temporary exemption" clause for all its facilities.
+
+  - id: russia-deterrence-alert-2022
+    date: 2022-02-27
+    type: alert_raised
+    parties: [Russia]
+    quote: >
+      "Therefore, I order the Defence Minister and Chief of the General Staff
+      to put Russian Army's deterrence forces on high combat alert."
+    url: http://en.kremlin.ru/events/president/news/67876
+    checked: 2026-10-04
+    note: Three days after the invasion of Ukraine. No order lowering it was found.
+
+  - id: p5-statement-2022
+    date: 2022-01-03
+    type: restraint_declared
+    parties: [China, France, Russia, United Kingdom, United States]
+    quote: >
+      "We affirm that a nuclear war cannot be won and must never be fought."
+    url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/01/03/p5-statement-on-preventing-nuclear-war-and-avoiding-arms-races/
+    checked: 2026-10-04
+    note: Joint Statement of the Leaders of the Five Nuclear-Weapon States. Seven weeks before the invasion.
+
+  - id: us-russia-ssd-2021
+    date: 2021-06-16
+    type: channel_opened
+    parties: [United States, Russia]
+    quote: >
+      "Today, we reaffirm the principle that a nuclear war cannot be won and
+      must never be fought. Consistent with these goals, the United States and
+      Russia will embark together on an integrated bilateral Strategic
+      Stability Dialogue in the near future that will be deliberate and
+      robust."
+    url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/06/16/u-s-russia-presidential-joint-statement-on-strategic-stability/
+    checked: 2026-10-04
+    note: >
+      Geneva. Also a restraint_declared statement; entered once, as the
+      channel it opened, so one act is one event. Its suspension in 2022 is
+      pending.
+
+  - id: uk-stockpile-cap-2021
+    date: 2021-03-16
+    type: arsenal_increase
+    parties: [United Kingdom]
+    quote: >
+      "In 2010 the Government stated an intent to reduce our overall nuclear
+      warhead stockpile ceiling from not more than 225 to not more than 180 by
+      the mid-2020s. However, in recognition of the evolving security
+      environment, including the developing range of technological and
+      doctrinal threats, this is no longer possible, and the UK will move to
+      an overall nuclear weapon stockpile of no more than 260 warheads."
+    url: https://www.gov.uk/government/publications/global-britain-in-a-competitive-age-the-integrated-review-of-security-defence-development-and-foreign-policy/global-britain-in-a-competitive-age-the-integrated-review-of-security-defence-development-and-foreign-policy
+    checked: 2026-10-04
+    note: Integrated Review, first published 2021-03-16 (GOV.UK's own metadata).
+
+  - id: dprk-test-moratorium-2018
+    date: 2018-04-21
+    type: test_moratorium_declared
+    parties: [North Korea]
+    quote: >
+      "The 3rd Plenary Session of the 7th Central Committee of the Workers'
+      Party of Korea has decided to stop nuclear and missile tests, make
+      all-out efforts to develop economy and improve people's livelihood.
+      China welcomes this."
+    url: https://www.fmprc.gov.cn/eng/xw/fyrbt/fyrbt/202405/t20240530_11349565.html
+    checked: 2026-10-04
+    note: >
+      Read on China's Foreign Ministry site (spokesperson's remarks dated
+      2018-04-21), because KCNA does not answer from here; dated by that page.
+      Its end (December 2019) is pending.
+
+  - id: dprk-nuclear-test-2017-09
+    date: 2017-09-03
+    type: nuclear_test
+    parties: [North Korea]
+    quote: >
+      "Condemns in the strongest terms the nuclear test conducted by the DPRK
+      on September 2 of 2017 in violation and flagrant disregard of the
+      Security Council's resolutions"
+    url: https://docs.un.org/en/S/RES/2375(2017)
+    checked: 2026-10-04
+    note: >
+      Security Council resolution 2375 (2017). The resolution dates it in New
+      York time; it was 3 September in Korea, which is the date used here.
+
+  - id: dprk-nuclear-test-2016-09
+    date: 2016-09-09
+    type: nuclear_test
+    parties: [North Korea]
+    quote: >
+      "Condemns in the strongest terms the nuclear test conducted by the DPRK
+      on 9 September 2016 in violation and flagrant disregard of the Security
+      Council's resolutions"
+    url: https://docs.un.org/en/S/RES/2321(2016)
+    checked: 2026-10-04
+    note: Security Council resolution 2321 (2016).
+
+  - id: dprk-nuclear-test-2016-01
+    date: 2016-01-06
+    type: nuclear_test
+    parties: [North Korea]
+    quote: >
+      "Condemns in the strongest terms the nuclear test conducted by the DPRK
+      on 6 January 2016 in violation and flagrant disregard of the Council's
+      relevant resolutions"
+    url: https://docs.un.org/en/S/RES/2270(2016)
+    checked: 2026-10-04
+    note: Security Council resolution 2270 (2016).

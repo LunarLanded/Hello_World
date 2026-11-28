@@ -1,0 +1,2046 @@
+# ---------------------------------------------------------------------------
+# Tipping-element literature — hand-kept
+#
+# The rubric's climate indicator tipping_element_warnings ("AMOC proxies;
+# WAIS/Greenland mass balance; Amazon sink status", method/v0.1/rubric.yml)
+# has no feed (method/v0.1/sources.yml: tier C, annual). The climate bands
+# ask two things of the literature: 60-79 "at least one tipping element
+# showing early-warning signals in the peer-reviewed literature", and 80-100
+# "multiple tipping elements at or past threshold with observed regime
+# shift". This file is the dated record that can answer both. It is not a
+# score.
+#
+# WHICH PAPERS — not chosen by hand. data/reference/tipping_literature_
+# search.yml fixes a journal list, a start date and title terms per element;
+# tools/tipping_search.py applies it to Crossref. Every paper it returns is
+# read and appears here exactly once: in `events` or in `excluded`.
+#
+# WHAT IS AN ENTRY — a paper whose abstract reports a finding about the
+# element's state in the observed record (instrumental, satellite,
+# reanalysis, plots, or a model started from and checked against that
+# record and used to read the present). Everything else is excluded, with
+# one of these reasons:
+#   model_only     results from models about the future or a hypothetical
+#                  forcing, including observation-constrained projections
+#   paleo_only     the pre-industrial past
+#   method_only    a method tested on models or synthetic data
+#   impacts_only   about what a change does elsewhere, not the element
+#   process_only   a single glacier or site, or a process, not the element
+#                  or one of its named basins or sectors
+#   other_element  sea ice, Antarctic Bottom Water, East Antarctica, the
+#                  Antarctic Peninsula, Greenland's peripheral ice caps ...
+#   off_topic      the title matched, the paper is about something else
+#   review         a synthesis of other papers' findings
+#   comment        news, editorials, corrections, replies, perspectives
+#
+# TYPE — what the paper reports, in its authors' own words (`quote`):
+#   early_warning   loss of stability or resilience, critical slowing down,
+#                   or an indicator read as approaching a tipping point
+#   weakening       an observed decline (slowdown, mass loss, sink decline)
+#                   without a claim about stability
+#   past_threshold  the authors say a threshold has been crossed or a
+#                   retreat is irreversible, in the observed record
+#   no_signal       no decline, a pause or slowdown in decline, or a
+#                   warning that does not hold up
+# A no_signal paper that answers one earlier paper here names it in
+# `disputes`; one that argues against a family of findings does not.
+#
+# SCOPE — `whole` for the element, `sector` for a named basin, region or
+# component (Pine Island Glacier, western Greenland, the Gulf Stream in the
+# Florida Straits, southeastern Amazonia). The 80-100 band is about
+# elements, so a sector past its threshold is not the element past it.
+#
+# `quote` is the abstract's own words. Two Matters Arising pieces were
+# published without an abstract; for those the title is the quote and
+# `quote_source: title` says so.
+#
+# Rules for the annual review: run tools/tipping_search.py, read every paper
+# it lists, add each as an entry or as excluded, then move
+# coverage.complete_as_of. Changing the search rule is a new version of the
+# reference file and a rerun, never a quiet edit; coverage.rule_version must
+# match it. tools/check_events.py validates this file in CI.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-05"
+  rule_version: 1
+  statement: >
+    Every candidate returned by data/reference/tipping_literature_search.yml
+    version 1 on 2026-10-05: 322 papers across eleven journals, from a sweep
+    of 279,975 Crossref records. Abstracts were read from Crossref, Europe PMC
+    or the publisher's page: 262 from the first two, 31 from the publisher.
+    The 29 without one are news items, corrections and replies, the two
+    Matters Arising entered on their titles, and one GRL paper excluded on
+    its title (noted on it).
+
+events:
+  - id: robel-2026-gris
+    date: 2026-09-08
+    element: greenland_ice_sheet
+    type: no_signal
+    scope: whole
+    doi: 10.1073/pnas.2623190123
+    title: Illusory early-warning signals of Greenland Ice Sheet destabilization
+    journal: Proceedings of the National Academy of Sciences
+    authors: Robel et al.
+    quote: Autocorrelation of surface mass balance exhibits spurious multidecadal
+      trends under a wide range of climatic conditions due to the slow response
+      of ice sheets to climatic fluctuations, making this a poor early-warning signal
+      of destabilization.
+    url: https://doi.org/10.1073/pnas.2623190123
+    checked: 2026-10-05
+    note: Addresses warnings read from surface-mass-balance variability, not the
+      ice-core height reconstructions of boers-2021-gris, so no `disputes`.
+      Says it does not rule out destabilization.
+  - id: xing-2026-amoc
+    date: 2026-04-10
+    element: amoc
+    type: weakening
+    scope: sector
+    doi: 10.1126/sciadv.adz7738
+    title: Meridionally consistent decline in the observed western boundary contribution
+      to the Atlantic Meridional Overturning Circulation
+    journal: Science Advances
+    authors: Xing et al.
+    quote: We identify a meridionally consistent decline in deep western overturning
+      transport across these latitudes over the past two decades.
+    url: https://doi.org/10.1126/sciadv.adz7738
+    checked: 2026-10-05
+    note: The western-boundary contribution only; the paper notes partial compensation
+      at the eastern boundary.
+  - id: vanwesten-2026-amoc
+    date: 2026-02-26
+    element: amoc
+    type: weakening
+    scope: whole
+    doi: 10.1038/s43247-026-03309-1
+    title: Abrupt Gulf Stream path changes are a precursor to a collapse of the
+      Atlantic Meridional Overturning Circulation
+    journal: Communications Earth & Environment
+    authors: van Westen and coauthor
+    quote: These findings provide indirect evidence for present-day AMOC weakening
+      and demonstrate that abrupt Gulf Stream shifts can serve as early warning
+      indicator for AMOC tipping.
+    url: https://doi.org/10.1038/s43247-026-03309-1
+    checked: 2026-10-05
+    note: The abrupt shift is the proposed warning; it has occurred only in the
+      simulation. What is observed is a gradual northward trend, so weakening, not
+      early_warning. The 2026-09 reading cited this paper, through a news explainer,
+      for its AMOC early-warning condition.
+  - id: ren-2025-amoc-b
+    date: 2025-10-17
+    element: amoc
+    type: weakening
+    scope: whole
+    doi: 10.1038/s43247-025-02793-1
+    title: Equatorial Atlantic mid-depth warming indicates Atlantic meridional overturning
+      circulation slowdown
+    journal: Communications Earth & Environment
+    authors: Ren et al.
+    quote: Observations reveal a robust mid-depth warming since 1960 that emerged
+      from natural variability in the early 2000s, suggesting a slowdown that already
+      started in the late 20 th century.
+    url: https://doi.org/10.1038/s43247-025-02793-1
+    checked: 2026-10-05
+  - id: ren-2025-amoc
+    date: 2025-07-02
+    element: amoc
+    type: no_signal
+    scope: whole
+    doi: 10.1029/2025gl116801
+    title: Heat Storage Pattern Linked to the Atlantic Meridional Overturning Circulation
+      Slowdown
+    journal: Geophysical Research Letters
+    authors: Ren et al.
+    quote: The observed heat storage indicates an overall AMOC slowdown by only
+      1.31 ± 0.39 Sv since the 1950s. Considering the pronounced natural variability,
+      this weak anthropogenic AMOC slowdown probably has not emerged yet.
+    url: https://doi.org/10.1029/2025gl116801
+    checked: 2026-10-05
+  - id: li-2025-amoc
+    date: 2025-05-28
+    element: amoc
+    type: weakening
+    scope: whole
+    doi: 10.1038/s43247-025-02403-0
+    title: Weakened Atlantic Meridional Overturning Circulation causes the historical
+      North Atlantic Warming Hole
+    journal: Communications Earth & Environment
+    authors: Li and coauthor
+    quote: This, in turn, indicates that the realistic Atlantic overturning slowed
+      between 1900 and 2005
+    url: https://doi.org/10.1038/s43247-025-02403-0
+    checked: 2026-10-05
+  - id: selley-2025-wais
+    date: 2025-05-08
+    element: west_antarctic_ice_sheet
+    type: weakening
+    scope: sector
+    doi: 10.5194/tc-19-1725-2025
+    title: Speed-up, slowdown, and redirection of ice flow on neighbouring ice streams
+      in the Pope, Smith, and Kohler region of West Antarctica
+    journal: The Cryosphere
+    authors: Selley et al.
+    quote: Seven ice streams have sped up at the grounding line, with the largest
+      increase in ice speed at Smith West Glacier (87 %), whilst Kohler West Glacier
+      has slowed by 10 %.
+    url: https://doi.org/10.5194/tc-19-1725-2025
+    checked: 2026-10-05
+  - id: vandenakker-2025-wais
+    date: 2025-01-23
+    element: west_antarctic_ice_sheet
+    type: early_warning
+    scope: sector
+    doi: 10.5194/tc-19-283-2025
+    title: Present-day mass loss rates are a precursor for West Antarctic Ice Sheet
+      collapse
+    journal: The Cryosphere
+    authors: van den Akker et al.
+    quote: Our results imply that present-day ocean thermal forcing, if held constant
+      over multiple centuries, may be sufficient to deglaciate large parts of the
+      WAIS, raising global mean sea level by at least a meter.
+    url: https://doi.org/10.5194/tc-19-283-2025
+    checked: 2026-10-05
+    note: Model initialised on observed mass change rates; Thwaites and Pine Island
+      collapse in every ensemble member.
+  - id: terhaar-2025-amoc
+    date: 2025-01-15
+    element: amoc
+    type: no_signal
+    scope: whole
+    doi: 10.1038/s41467-024-55297-5
+    title: Atlantic overturning inferred from air-sea heat fluxes indicates no decline
+      since the 1960s
+    journal: Nature Communications
+    authors: Terhaar et al.
+    quote: the decadal averaged AMOC at 26.5°N has not weakened from 1963 to 2017
+      although substantial variability exists at all latitudes.
+    url: https://doi.org/10.1038/s41467-024-55297-5
+    checked: 2026-10-05
+    note: Argues the SST proxies behind the weakening findings cannot reconstruct
+      the AMOC; names no single paper, so no `disputes`.
+  - id: lee-2024-amoc
+    date: 2024-12-06
+    element: amoc
+    type: no_signal
+    scope: whole
+    doi: 10.1038/s41467-024-54903-w
+    title: A pause in the weakening of the Atlantic meridional overturning circulation
+      since the early 2010s
+    journal: Nature Communications
+    authors: Lee et al.
+    quote: The enhanced natural AMOC signal in turn acted to oppose the anthropogenic
+      weakening signal, leading to a near stalling of the AMOC weakening.
+    url: https://doi.org/10.1038/s41467-024-54903-w
+    checked: 2026-10-05
+    note: Also reports an extensive anthropogenic weakening in the 2000s; no_signal
+      is for the stall since the early 2010s.
+  - id: reed-2024-wais
+    date: 2024-10-07
+    element: west_antarctic_ice_sheet
+    type: past_threshold
+    scope: sector
+    doi: 10.5194/tc-18-4567-2024
+    title: Melt sensitivity of irreversible retreat of Pine Island Glacier
+    journal: The Cryosphere
+    authors: Reed et al.
+    quote: We show that a short period of increased basal melt was sufficient to
+      force the glacier from its stable position on the ridge and undergo an irreversible
+      retreat to the next topographic high.
+    url: https://doi.org/10.5194/tc-18-4567-2024
+    checked: 2026-10-05
+    note: The same retreat from Pine Island Glacier's subglacial ridge as reed-2023-wais,
+      which this paper starts in the 1940s, after a period of unusually warm conditions.
+  - id: grodofzig-2024-amazon
+    date: 2024-07-24
+    element: amazon
+    type: no_signal
+    scope: whole
+    doi: 10.5194/esd-15-913-2024
+    title: Observation-inferred resilience loss of the Amazon rainforest possibly
+      due to internal climate variability
+    journal: Earth System Dynamics
+    authors: Grodofzig et al.
+    quote: Hence, the currently observed trends could be caused simply by internal
+      variability and, unless the data records are extended, have limited applicability
+      as an early-warning signal.
+    url: https://doi.org/10.5194/esd-15-913-2024
+    checked: 2026-10-05
+    disputes: boulton-2022-amazon
+  - id: vanpassel-2024-amazon
+    date: 2024-05-20
+    element: amazon
+    type: no_signal
+    scope: whole
+    doi: 10.1073/pnas.2316924121
+    title: Critical slowing down of the Amazon forest after increased drought occurrence
+    journal: Proceedings of the National Academy of Sciences
+    authors: Van Passel et al.
+    quote: We present findings indicating that most of the Amazon region does not
+      show an increasing trend in TAC.
+    url: https://doi.org/10.1073/pnas.2316924121
+    checked: 2026-10-05
+    note: Finds slowing down where droughts were intense; no_signal is for the basin
+      as a whole.
+  - id: vanwesten-2024-amoc
+    date: 2024-02-09
+    element: amoc
+    type: early_warning
+    scope: whole
+    doi: 10.1126/sciadv.adk1189
+    title: Physics-based early warning signal shows that AMOC is on tipping course
+    journal: Science Advances
+    authors: van Westen et al.
+    quote: Reanalysis products indicate that the present-day AMOC is on route to
+      tipping.
+    url: https://doi.org/10.1126/sciadv.adk1189
+    checked: 2026-10-05
+    note: The indicator is derived from one model's simulated collapse and then
+      read in reanalysis; the reading of the present is the observation-based part.
+  - id: benyami-2023-amoc
+    date: 2023-12-15
+    element: amoc
+    type: early_warning
+    scope: whole
+    doi: 10.1038/s41467-023-44046-9
+    title: Uncertainties in critical slowing down indicators of observation-based
+      fingerprints of the Atlantic Overturning Circulation
+    journal: Nature Communications
+    authors: Ben-Yami et al.
+    quote: However, CSD indicators in the North Atlantic are still present and significant
+      when accounting for dataset uncertainties and non-stationary observational
+      coverage.
+    url: https://doi.org/10.1038/s41467-023-44046-9
+    checked: 2026-10-05
+    note: Also finds that gap filling can cause false indication of CSD in some
+      cases; the signal survives that correction.
+  - id: reed-2023-wais
+    date: 2023-12-04
+    element: west_antarctic_ice_sheet
+    type: past_threshold
+    scope: sector
+    doi: 10.1038/s41558-023-01887-y
+    title: Recent irreversible retreat phase of Pine Island Glacier
+    journal: Nature Climate Change
+    authors: Reed et al.
+    quote: The results suggest that by the early 1970s, the retreat of PIG had reached
+      a point beyond which its original position at the ridge could not be recovered,
+      even during subsequent periods of cooler ocean conditions.
+    url: https://doi.org/10.1038/s41558-023-01887-y
+    checked: 2026-10-05
+    note: One basin, and a phase that the same abstract says ended by the early
+      1990s. Not the ice sheet past its threshold.
+  - id: chen-2023-amoc
+    date: 2023-11-30
+    element: amoc
+    type: no_signal
+    scope: whole
+    doi: 10.1038/s41558-023-01877-0
+    title: Evidence lacking for a pending collapse of the Atlantic Meridional Overturning
+      Circulation
+    journal: Nature Climate Change
+    authors: Chen and coauthor
+    quote: Evidence lacking for a pending collapse of the Atlantic Meridional Overturning
+      Circulation
+    quote_source: title
+    url: https://doi.org/10.1038/s41558-023-01877-0
+    checked: 2026-10-05
+    disputes: boers-2021-amoc
+    note: Matters Arising on Boers 2021. Published without an abstract; the title
+      is the authors' own statement of the finding, and the body sits behind a paywall.
+      Boers's reply (10.1038/s41558-023-01878-z) is excluded as a comment.
+  - id: tao-2023-amazon
+    date: 2023-11-09
+    element: amazon
+    type: no_signal
+    scope: whole
+    doi: 10.1038/s41558-023-01853-8
+    title: Little evidence that Amazonian rainforests are approaching a tipping
+      point
+    journal: Nature Climate Change
+    authors: Tao et al.
+    quote: Little evidence that Amazonian rainforests are approaching a tipping
+      point
+    quote_source: title
+    url: https://doi.org/10.1038/s41558-023-01853-8
+    checked: 2026-10-05
+    disputes: boulton-2022-amazon
+    note: Matters Arising on Boulton et al. 2022. Published without an abstract;
+      the title is the authors' own statement of the finding. The reply (10.1038/s41558-023-01854-7)
+      is excluded as a comment.
+  - id: millan-2023-gris
+    date: 2023-11-07
+    element: greenland_ice_sheet
+    type: weakening
+    scope: sector
+    doi: 10.1038/s41467-023-42198-2
+    title: Rapid disintegration and weakening of ice shelves in North Greenland
+    journal: Nature Communications
+    authors: Millan et al.
+    quote: Here, we show that since 1978, ice shelves in North Greenland have lost
+      more than 35% of their total volume, three of them collapsing completely.
+    url: https://doi.org/10.1038/s41467-023-42198-2
+    checked: 2026-10-05
+  - id: piecuch-2023-amoc
+    date: 2023-09-25
+    element: amoc
+    type: weakening
+    scope: sector
+    doi: 10.1029/2023gl105170
+    title: Robust Weakening of the Gulf Stream During the Past Four Decades Observed
+      in the Florida Straits
+    journal: Geophysical Research Letters
+    authors: Piecuch and coauthor
+    quote: We find with virtual certainty (probability P > 99%) that Gulf Stream
+      volume transport through the Florida Straits declined by 1.2 ± 1.0 Sv in the
+      past 40 years (95% credible interval).
+    url: https://doi.org/10.1029/2023gl105170
+    checked: 2026-10-05
+    note: The Gulf Stream through the Florida Straits, the AMOC's upper limb; a
+      component, not the whole.
+  - id: reese-2023-wais
+    date: 2023-09-07
+    element: west_antarctic_ice_sheet
+    type: early_warning
+    scope: sector
+    doi: 10.5194/tc-17-3761-2023
+    title: 'The stability of present-day Antarctic grounding lines – Part 2: Onset
+      of irreversible retreat of Amundsen Sea glaciers under current climate on
+      centennial timescales cannot be excluded'
+    journal: The Cryosphere
+    authors: Reese et al.
+    quote: In the Amundsen Sea Embayment we find irreversible retreat of the Thwaites
+      Glacier for all our parameter combinations and irreversible retreat of the
+      Pine Island Glacier for some admissible parameter combinations.
+    url: https://doi.org/10.5194/tc-17-3761-2023
+    checked: 2026-10-05
+    note: 'Under present-day climate held constant. The same abstract: "the region
+      has not tipped yet".'
+  - id: hill-2023-wais
+    date: 2023-09-07
+    element: west_antarctic_ice_sheet
+    type: no_signal
+    scope: whole
+    doi: 10.5194/tc-17-3739-2023
+    title: 'The stability of present-day Antarctic grounding lines – Part 1: No
+      indication of marine ice sheet instability in the current geometry'
+    journal: The Cryosphere
+    authors: Hill et al.
+    quote: This indicates that present-day retreat of Antarctic grounding lines
+      is not yet irreversible or self-sustained.
+    url: https://doi.org/10.5194/tc-17-3739-2023
+    checked: 2026-10-05
+    note: 'Models started from the observed present-day state: a reading of the
+      present, so not model_only.'
+  - id: paolo-2023-wais
+    date: 2023-08-23
+    element: west_antarctic_ice_sheet
+    type: no_signal
+    scope: sector
+    doi: 10.5194/tc-17-3409-2023
+    title: Widespread slowdown in thinning rates of West Antarctic ice shelves
+    journal: The Cryosphere
+    authors: Paolo et al.
+    quote: Our data revealed an overall pattern of thinning all around Antarctica,
+      with a thinning slowdown starting around 2008 widespread across the Amundsen,
+      Bellingshausen, and Wilkes sectors.
+    url: https://doi.org/10.5194/tc-17-3409-2023
+    checked: 2026-10-05
+    note: Thinning continues; no_signal is for the slowdown in its rate.
+  - id: gatti-2023-amazon
+    date: 2023-08-23
+    element: amazon
+    type: weakening
+    scope: whole
+    doi: 10.1038/s41586-023-06390-0
+    title: Increased Amazon carbon emissions mainly from decline in law enforcement
+    journal: Nature
+    authors: Gatti et al.
+    quote: We estimate that Amazonia carbon emissions increased from a mean of 0.24
+      ± 0.08 PgC year -1 in 2010-2018 to 0.44 ± 0.10 PgC year -1 in 2019 and 0.52
+      ± 0.10 PgC year -1 in 2020 (± uncertainty).
+    url: https://doi.org/10.1038/s41586-023-06390-0
+    checked: 2026-10-05
+  - id: ditlevsen-2023-amoc
+    date: 2023-07-25
+    element: amoc
+    type: early_warning
+    scope: whole
+    doi: 10.1038/s41467-023-39810-w
+    title: Warning of a forthcoming collapse of the Atlantic meridional overturning
+      circulation
+    journal: Nature Communications
+    authors: Ditlevsen and coauthor
+    quote: Here we provide statistical significance and data-driven estimators for
+      the time of tipping. We estimate a collapse of the AMOC to occur around mid-century
+      under the current scenario of future emissions.
+    url: https://doi.org/10.1038/s41467-023-39810-w
+    checked: 2026-10-05
+  - id: zhu-2023-amoc
+    date: 2023-03-04
+    element: amoc
+    type: weakening
+    scope: whole
+    doi: 10.1038/s41467-023-36288-4
+    title: Likely accelerated weakening of Atlantic overturning circulation emerges
+      in optimal salinity fingerprint
+    journal: Nature Communications
+    authors: Zhu et al.
+    quote: Here, we present observational and modeling evidence for a likely accelerated
+      weakening of the AMOC since the 1980s under the combined forcing of anthropogenic
+      greenhouse gases and aerosols.
+    url: https://doi.org/10.1038/s41467-023-36288-4
+    checked: 2026-10-05
+  - id: boulton-2022-amazon
+    date: 2022-03-07
+    element: amazon
+    type: early_warning
+    scope: whole
+    doi: 10.1038/s41558-022-01287-8
+    title: Pronounced loss of Amazon rainforest resilience since the early 2000s
+    journal: Nature Climate Change
+    authors: Boulton et al.
+    quote: We find that more than three-quarters of the Amazon rainforest has been
+      losing resilience since the early 2000s, consistent with the approach to a
+      critical transition.
+    url: https://doi.org/10.1038/s41558-022-01287-8
+    checked: 2026-10-05
+  - id: wild-2022-wais
+    date: 2022-02-03
+    element: west_antarctic_ice_sheet
+    type: weakening
+    scope: sector
+    doi: 10.5194/tc-16-397-2022
+    title: Weakening of the pinning point buttressing Thwaites Glacier, West Antarctica
+    journal: The Cryosphere
+    authors: Wild et al.
+    quote: If current rates of surface lowering persist, the Thwaites Eastern Ice
+      Shelf will unpin from the seafloor in less than a decade
+    url: https://doi.org/10.5194/tc-16-397-2022
+    checked: 2026-10-05
+  - id: boers-2021-amoc
+    date: 2021-08-05
+    element: amoc
+    type: early_warning
+    scope: whole
+    doi: 10.1038/s41558-021-01097-4
+    title: Observation-based early-warning signals for a collapse of the Atlantic
+      Meridional Overturning Circulation
+    journal: Nature Climate Change
+    authors: Boers
+    quote: Significant early-warning signals are found in eight independent AMOC
+      indices, based on observational sea-surface temperature and salinity data
+      from across the Atlantic Ocean basin.
+    url: https://doi.org/10.1038/s41558-021-01097-4
+    checked: 2026-10-05
+  - id: gatti-2021-amazon
+    date: 2021-07-14
+    element: amazon
+    type: weakening
+    scope: sector
+    doi: 10.1038/s41586-021-03629-6
+    title: Amazonia as a carbon source linked to deforestation and climate change
+    journal: Nature
+    authors: Gatti et al.
+    quote: Southeastern Amazonia, in particular, acts as a net carbon source (total
+      carbon flux minus fire emissions) to the atmosphere.
+    url: https://doi.org/10.1038/s41586-021-03629-6
+    checked: 2026-10-05
+    note: A sink turned source is not called a tipping point by the authors, so
+      not past_threshold.
+  - id: boers-2021-gris
+    date: 2021-05-17
+    element: greenland_ice_sheet
+    type: early_warning
+    scope: sector
+    doi: 10.1073/pnas.2024192118
+    title: Critical slowing down suggests that the western Greenland Ice Sheet is
+      close to a tipping point
+    journal: Proceedings of the National Academy of Sciences
+    authors: Boers and coauthor
+    quote: We reveal early-warning signals for a forthcoming critical transition
+      from ice-core-derived height reconstructions and infer that the western Greenland
+      Ice Sheet has been losing stability in response to rising temperatures.
+    url: https://doi.org/10.1073/pnas.2024192118
+    checked: 2026-10-05
+  - id: zhu-2020-amoc
+    date: 2020-09-14
+    element: amoc
+    type: weakening
+    scope: whole
+    doi: 10.1038/s41558-020-0897-7
+    title: Weakening Atlantic overturning circulation causes South Atlantic salinity
+      pile-up
+    journal: Nature Climate Change
+    authors: Zhu and coauthor
+    quote: This evidence is consistent with the AMOC slowdown under anthropogenic
+      warming and, furthermore, suggests that this weakening has likely occurred
+      all the way into the South Atlantic.
+    url: https://doi.org/10.1038/s41558-020-0897-7
+    checked: 2026-10-05
+  - id: lhermitte-2020-wais
+    date: 2020-09-14
+    element: west_antarctic_ice_sheet
+    type: weakening
+    scope: sector
+    doi: 10.1073/pnas.1912890117
+    title: Damage accelerates ice shelf instability and mass loss in Amundsen Sea
+      Embayment
+    journal: Proceedings of the National Academy of Sciences
+    authors: Lhermitte et al.
+    quote: These damage areas are first signs of their structural weakening as they
+      precondition these ice shelves for disintegration.
+    url: https://doi.org/10.1073/pnas.1912890117
+    checked: 2026-10-05
+    note: Pine Island and Thwaites ice shelves, Amundsen Sea Embayment.
+  - id: hubau-2020-amazon
+    date: 2020-03-04
+    element: amazon
+    type: weakening
+    scope: whole
+    doi: 10.1038/s41586-020-2035-0
+    title: Asynchronous carbon sink saturation in African and Amazonian tropical
+      forests
+    journal: Nature
+    authors: Hubau et al.
+    quote: whereas the Amazonian sink continues to weaken rapidly
+    url: https://doi.org/10.1038/s41586-020-2035-0
+    checked: 2026-10-05
+  - id: yang-2018-amazon
+    date: 2018-08-09
+    element: amazon
+    type: weakening
+    scope: whole
+    doi: 10.1038/s41467-018-05668-6
+    title: Post-drought decline of the Amazon carbon sink
+    journal: Nature Communications
+    authors: Yang et al.
+    quote: here we show a significant loss of carbon over the entire Amazon basin
+    url: https://doi.org/10.1038/s41467-018-05668-6
+    checked: 2026-10-05
+  - id: caesar-2018-amoc
+    date: 2018-04-11
+    element: amoc
+    type: weakening
+    scope: whole
+    doi: 10.1038/s41586-018-0006-5
+    title: Observed fingerprint of a weakening Atlantic Ocean overturning circulation
+    journal: Nature
+    authors: Caesar et al.
+    quote: Here we provide evidence for a weakening of the AMOC by about 3 ± 1 sverdrups
+      (around 15 per cent) since the mid-twentieth century.
+    url: https://doi.org/10.1038/s41586-018-0006-5
+    checked: 2026-10-05
+  - id: ahlstrom-2017-gris
+    date: 2017-12-01
+    element: greenland_ice_sheet
+    type: weakening
+    scope: sector
+    doi: 10.1126/sciadv.1701169
+    title: Abrupt shift in the observed runoff from the southwestern Greenland ice
+      sheet
+    journal: Science Advances
+    authors: Ahlstrøm et al.
+    quote: We find an abrupt 80% increase in observed Greenland ice sheet runoff
+      in 2003 to be related to atmospheric circulation change.
+    url: https://doi.org/10.1126/sciadv.1701169
+    checked: 2026-10-05
+    note: Southwestern sector. Attributed to circulation change, not to a loss of
+      stability.
+  - id: wuyts-2017-amazon
+    date: 2017-05-30
+    element: amazon
+    type: no_signal
+    scope: whole
+    doi: 10.1038/ncomms15519
+    title: Amazonian forest-savanna bistability and human impact
+    journal: Nature Communications
+    authors: Wuyts et al.
+    quote: Bimodality is found to be almost absent in the unaffected regions, whereas
+      it is significantly enhanced close to cultivated zones.
+    url: https://doi.org/10.1038/ncomms15519
+    checked: 2026-10-05
+    note: Still finds bistability "on smaller scales than claimed previously".
+  - id: jackson-2016-amoc
+    date: 2016-05-23
+    element: amoc
+    type: no_signal
+    scope: whole
+    doi: 10.1038/ngeo2715
+    title: Recent slowing of Atlantic overturning circulation as a recovery from
+      earlier strengthening
+    journal: Nature Geoscience
+    authors: Jackson et al.
+    quote: We conclude that decadal variability probably played a key role in the
+      decline of the AMOC observed over the past decade.
+    url: https://doi.org/10.1038/ngeo2715
+    checked: 2026-10-05
+  - id: rahmstorf-2015-amoc
+    date: 2015-03-23
+    element: amoc
+    type: weakening
+    scope: whole
+    doi: 10.1038/nclimate2554
+    title: Exceptional twentieth-century slowdown in Atlantic Ocean overturning
+      circulation
+    journal: Nature Climate Change
+    authors: Rahmstorf et al.
+    quote: Here we present multiple lines of evidence suggesting that this cooling
+      may be due to a reduction in the AMOC over the twentieth century and particularly
+      after 1970. Since 1990 the AMOC seems to have partly recovered.
+    url: https://doi.org/10.1038/nclimate2554
+    checked: 2026-10-05
+  - id: brienen-2015-amazon
+    date: 2015-03-18
+    element: amazon
+    type: weakening
+    scope: whole
+    doi: 10.1038/nature14283
+    title: Long-term decline of the Amazon carbon sink
+    journal: Nature
+    authors: Brienen et al.
+    quote: Rates of net increase in above-ground biomass declined by one-third during
+      the past decade compared to the 1990s.
+    url: https://doi.org/10.1038/nature14283
+    checked: 2026-10-05
+
+excluded:
+  - doi: 10.1002/2015gl063638
+    title: Shear heating and weakening of the margins of West Antarctic ice streams
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1508418112
+    title: Correction for Godar et al., Actor-specific contributions to the deforestation
+      slowdown in the Brazilian Amazon
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1002/2015gl063731
+    title: Topographic vorticity generation, submesoscale instability and vortex
+      street formation in the Gulf Stream
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1002/2015gl064195
+    title: Antarctic ice rise formation, evolution, and stability
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1002/2015gl063861
+    title: Influence of West Antarctic Ice Sheet collapse on Antarctic surface climate
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1002/2015gl064322
+    title: Antarctic bedrock topography uncertainty and ice sheet stability
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/nclimate2781
+    title: 'Erratum: Corrigendum: Evidence for an exceptional twentieth-century
+      slowdown in Atlantic Ocean overturning'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/nclimate2808
+    title: Linear sea-level response to abrupt ocean warming of major West Antarctic
+      ice basin
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/nclimate2857
+    title: West Antarctic ice stability
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/nature15722
+    title: Decadal slowdown of a land-terminating sector of the Greenland Ice Sheet
+      despite warming
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/nature.2015.18688
+    title: Antarctic coast meltdown could trigger ice-sheet collapse
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1512482112
+    title: Collapse of the West Antarctic Ice Sheet after local destabilization
+      of the Amundsen Basin
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/science.aad7382
+    title: Just a nudge could collapse West Antarctic Ice Sheet, raise sea levels
+      3 meters
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1002/2015gl065912
+    title: 'Neither dust nor black carbon causing apparent albedo decline in Greenland''s
+      dry snow zone: Implications for MODIS C5 surface reflectance'
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/nature16147
+    title: Potential sea-level rise from Antarctic ice-sheet instability constrained
+      by observations
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/ncomms9910
+    title: Rapid Holocene thinning of an East Antarctic outlet glacier driven by
+      marine ice sheet instability
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1511344112
+    title: Ecosystem heterogeneity determines the ecological resilience of the Amazon
+      to climate change
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1516525113
+    title: Dispersal limitation induces long-term biomass collapse in overhunted
+      Amazonian forests
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1038/ncomms10325
+    title: Evidence for the stability of the West Antarctic Ice Sheet divide for
+      1.4 million years
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/ngeo2675
+    title: Impacts of warm water on Antarctic ice shelf stability through basal
+      channel formation
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1002/2016gl067818
+    title: Ocean temperature thresholds for Last Interglacial West Antarctic Ice
+      Sheet collapse
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/531562a
+    title: Antarctic model raises prospect of unstoppable ice collapse
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1002/2016gl069789
+    title: Impact of slowdown of Atlantic overturning circulation on heat and freshwater
+      transports
+    reason: impacts_only
+    checked: 2026-10-05
+  - doi: 10.1038/ncomms12293
+    title: Antarctic last interglacial isotope peak in response to sea ice retreat
+      not ice-sheet collapse
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/nclimate3109
+    title: Resilience of Amazon forests emerges from plant trait diversity
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-10-2317-2016
+    title: Impacts of marine instability across the East Antarctic Ice Sheet on
+      Southern Ocean dynamics
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.5194/tc-10-2623-2016
+    title: 'Dynamic influence of pinning points on marine ice-sheet stability: a
+      numerical study in Dronning Maud Land, East Antarctica'
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1002/2016gl070457
+    title: 'Fate of the Atlantic Meridional Overturning Circulation: Strong decline
+      under continued warming and Greenland melting'
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.1601666
+    title: Overlooked possibility of a collapsed Atlantic Meridional Overturning
+      Circulation in warming climate
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1002/2016gl071849
+    title: Collapse of the North American ice saddle 14,500 years ago caused widespread
+      cooling and reduced ocean overturning circulation
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/541167a
+    title: The resilience of Amazonian forests
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.1600446
+    title: State dependence of climatic instability over the past 720,000 years
+      from Antarctic ice cores and climate modeling
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-11-805-2017
+    title: Sensitivity, stability and future evolution of the world's northernmost
+      ice cap, Hans Tausen Iskappe (Greenland)
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/ncomms14730
+    title: A tipping point in refreezing accelerates mass loss of Greenland’s glaciers
+      and ice caps
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1617988114
+    title: Floodplains as an Achilles’ heel of Amazonian forest resilience
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-019-03092-4
+    title: 'Podcast: Politician scientists, human genetic ''knockouts'' and East
+      Antarctica''s instability'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1002/2016gl072387
+    title: 'Arctic sea ice decline and continental cold anomalies: Upstream and
+      downstream effects of Greenland blocking'
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1126/science.356.6341.918-p
+    title: Will ice sheets collapse in West Antarctica?
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1126/science.aam9728
+    title: Is ice sheet collapse in West Antarctica unstoppable?
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/ncomms15681
+    title: Threshold in North Atlantic-Arctic Ocean circulation controlled by the
+      subsidence of the Greenland-Scotland Ridge
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1002/2017gl072955
+    title: Deforestation effects on Amazon forest resilience
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/nclimate3353
+    title: Arctic sea-ice decline weakens the Atlantic Meridional Overturning Circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-017-00306-z
+    title: Hydrologic resilience and Amazon productivity
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1714595114
+    title: 'Reply to Schöngart et al.: Forest resilience variation across Amazonian
+      floodplains'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-019-03259-z
+    title: 'Podcast: Undead cells, the strain of PhDs, and the traces of Antarctic
+      instability.'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/nature24458
+    title: Evidence of marine ice-cliff instability in Pine Island Bay from iceberg-keel
+      plough marks
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-017-01377-8
+    title: The role of Atlantic overturning circulation in the recent decline of
+      Atlantic major hurricane frequency
+    reason: impacts_only
+    checked: 2026-10-05
+  - doi: 10.1038/nature25026
+    title: Initiation and long-term instability of the East Antarctic Ice Sheet
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1002/2017gl074830
+    title: Decline in Antarctic Ozone Depletion and Lower Stratospheric Chlorine
+      Determined From Aura Microwave Limb Sounder Observations
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1002/2017gl075735
+    title: Aerial Observations of Symmetric Instability at the North Wall of the
+      Gulf Stream
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1002/2017gl076470
+    title: Rate of Mass Loss Across the Instability Threshold for Thwaites Glacier
+      Determines Rate of Mass Loss for Entire Basin
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.aat2340
+    title: Amazon Tipping Point
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-017-02771-y
+    title: 21st Century drought-related fires counteract the decline of Amazon deforestation
+      carbon emissions
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/ncomms16179
+    title: 'Correction: Author Correction: Amazonian forest-savanna bistability
+      and human impact'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1002/2018gl077204
+    title: A Century of Stability of Avannarleq and Kujalleq Glaciers, West Greenland,
+      Explained Using High‐Resolution Airborne Gravity and Other Data
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-018-04312-7
+    title: Instability of the Northeast Greenland Ice Stream over the last 45,000
+      years
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2017gl076885
+    title: 'Weakened Lithosphere Beneath Greenland Inferred From Effective Elastic
+      Thickness: A Hot Spot Effect?'
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-018-04573-2
+    title: The Holocene retreat dynamics and stability of Petermann Glacier in northwest
+      Greenland
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1126/science.aau5507
+    title: Rising bedrock below West Antarctica could delay catastrophic ice sheet
+      collapse
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1126/science.aao1447
+    title: Observed rapid bedrock uplift in Amundsen Sea Embayment promotes ice-sheet
+      stability
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-12-2307-2018
+    title: Dynamic response of Antarctic Peninsula Ice Sheet to potential collapse
+      of Larsen C and George VI ice shelves
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-12-2383-2018
+    title: Deglaciation and future stability of the Coats Land ice margin, Antarctica
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.5194/tc-12-2741-2018
+    title: West Antarctic sites for subglacial drilling to test for past ice-sheet
+      collapse
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2018gl078104
+    title: Hysteresis and Resilience of the AMOC in an Eddy‐Permitting GCM
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1721770115
+    title: Limiting the high impacts of Amazon forest dieback with no-regrets science
+      and policy action
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1801317115
+    title: Potential shift from a carbon sink to a source in Amazonian peatlands
+      under a changing climate
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-018-0727-5
+    title: Abrupt ice-age shifts in southern westerly winds and Antarctic climate
+      forced from the north
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1126/science.aaw4182
+    title: Discovery of recent Antarctic ice sheet collapse raises fears of a new
+      global flood
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1029/2018gl081229
+    title: Millennial‐Scale Vulnerability of the Antarctic Ice Sheet to Regional
+      Ice Shelf Collapse
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-019-0901-4
+    title: Revisiting Antarctic ice loss due to marine ice-cliff instability
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1807261116
+    title: Impact of abrupt sea ice loss on Greenland water isotopes during the
+      last glacial period
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1126/science.aav7908
+    title: Slowdown in Antarctic mass loss from solid Earth and sea-level feedbacks
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-13-1621-2019
+    title: Scaling of instability timescales of Antarctic outlet glaciers based
+      on one-dimensional similitude analysis
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2019gl083436
+    title: Thermal Weakening, Convergent Flow, and Vertical Heat Transport in the
+      Northeast Greenland Ice Stream Shear Margins
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1029/2019gl082909
+    title: Thresholds for Atmospheric Convection in Amazonian Rainforests
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1029/2019gl085267
+    title: Decline in Atlantic Primary Production Accelerated by Greenland Ice Sheet
+      Melt
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.aba2949
+    title: 'Amazon tipping point: Last chance for action'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-019-03793-w
+    title: The hunt for ancient ice that witnessed West Antarctica’s collapse
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.1911902116
+    title: A low climate threshold for south Greenland Ice Sheet demise during the
+      Late Pleistocene
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-020-00028-1
+    title: Playing with fire could turn the Amazon into a carbon source
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1029/2019gl085954
+    title: A Major Collapse of Kangerlussuaq Glacier's Ice Tongue Between 1932 and
+      1933 in East Greenland
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-020-00508-4
+    title: When will the Amazon hit a tipping point?
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-020-16093-z
+    title: Benthic fauna declined on a whitening Antarctic continental shelf
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-020-16018-w
+    title: Remote sensing reveals Antarctic green snow algae as important terrestrial
+      carbon sink
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1029/2019gl086446
+    title: Rapid Viscoelastic Deformation Slows Marine Ice Sheet Instability at
+      Pine Island Glacier
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2019gl086724
+    title: Bathymetry Beneath Ice Shelves of Western Dronning Maud Land, East Antarctica,
+      and Implications on Ice Shelf Stability
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-020-0587-0
+    title: Southern Ocean carbon sink enhanced by sea-ice feedbacks at the Antarctic
+      Cold Reversal
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2019gl086075
+    title: CMIP6 Models Predict Significant 21st Century Decline of the Atlantic
+      Meridional Overturning Circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.aaz4876
+    title: Climate impacts of a weakened Atlantic Meridional Overturning Circulation
+      in a warming climate
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-020-17152-1
+    title: 'Author Correction: Benthic fauna declined on a whitening Antarctic continental
+      shelf'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1126/science.abd7704
+    title: NSF campaign will drill for ice capturing West Antarctica’s last collapse
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2007925117
+    title: Genetic diversity of soil invertebrates corroborates timing estimates
+      for past collapses of the West Antarctic Ice Sheet
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-020-2727-5
+    title: The hysteresis of the Antarctic Ice Sheet
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.aaz8360
+    title: Persistent collapse of biomass in Amazonian forest edges following deforestation
+      leads to unaccounted carbon losses
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-020-00951-1
+    title: 'Publisher Correction: Weakening Atlantic overturning circulation causes
+      South Atlantic salinity pile-up'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1029/2020gl089974
+    title: Detectability of an AMOC Decline in Current and Projected Climate Changes
+    reason: method_only
+    checked: 2026-10-05
+  - doi: 10.1029/2020gl090361
+    title: Coupling of the Subpolar Gyre and the Overturning Circulation During
+      Abrupt Glacial Climate Transitions
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-14-4299-2020
+    title: Large and irreversible future decline of the Greenland ice sheet
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2020gl090132
+    title: Rate‐Dependent Hysteresis of the Atlantic Meridional Overturning Circulation
+      System and Its Asymmetric Loop
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/esd-12-69-2021
+    title: Characterisation of Atlantic meridional overturning hysteresis using
+      Langevin dynamics
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2017989118
+    title: Risk of tipping the overturning circulation due to increasing rates of
+      ice melt
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2020gl090471
+    title: A 21st Century Warming Threshold for Sustained Greenland Ice Sheet Mass
+      Loss
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2020gl091380
+    title: 'Forests Mitigate Drought in an Agricultural Region of the Brazilian
+      Amazon: Atmospheric Moisture Tracking to Identify Critical Source Areas'
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-021-22050-1
+    title: Large carbon sink potential of secondary forests in the Brazilian Amazon
+      to mitigate climate change
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-15-1501-2021
+    title: The tipping points and early warning indicators for Pine Island Glacier,
+      West Antarctica
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-021-22241-w
+    title: The anatomy of past abrupt warmings recorded in Greenland ice
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2021gl092537
+    title: Gravity Wave Weakening During the 2019 Antarctic Stratospheric Sudden
+      Warming
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.abf7787
+    title: Rapid postglacial rebound amplifies global sea level rise following West
+      Antarctic Ice Sheet collapse
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2020gl091835
+    title: 'Sea Ice Suppression of CO2 Outgassing in the West Antarctic Peninsula:
+      Implications For The Evolving Southern Ocean Carbon Sink'
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1029/2021gl092582
+    title: How Do Weakening of the Stratospheric Polar Vortex in the Southern Hemisphere
+      Affect Regional Antarctic Sea Ice Extent?
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.abh1007
+    title: Abrupt Heinrich Stadial 1 cooling missing in Greenland oxygen isotopes
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-021-00768-3
+    title: Rapid decline in Antarctic sea ice in recent years hints at future change
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-021-01871-6
+    title: Southeast Amazonia is no longer a carbon sink
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-021-25235-w
+    title: Decline in plankton diversity and carbon flux with reduced sea ice extent
+      along the Western Antarctic Peninsula
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1029/2021gl094863
+    title: Weakened Antarctic Dipole Under Global Warming in CMIP6 Models
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-021-00818-w
+    title: Abrupt Common Era hydroclimate shifts drive west Greenland ice cap change
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-021-01184-6
+    title: 'Publisher Correction: Observation-based early-warning signals for a
+      collapse of the Atlantic Meridional Overturning Circulation'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-021-26370-0
+    title: Increased risk of near term global warming due to a recent AMOC weakening
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2021gl095941
+    title: The Role of a Weakened Atlantic Meridional Overturning Circulation in
+      Modulating Marine Heatwaves in a Warming Climate
+    reason: impacts_only
+    checked: 2026-10-05
+    note: No abstract readable on 2026-10-05 (Crossref, Europe PMC, publisher page);
+      excluded on its title.
+  - doi: 10.1029/2021gl095809
+    title: Hysteresis of the Glacial Atlantic Meridional Overturning Circulation
+      Controlled by Thermal Feedbacks
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-021-03758-y
+    title: Giant cracks push imperilled Antarctic glacier closer to collapse
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-021-03776-w
+    title: 'Daily briefing: Thwaites Glacier closer to collapse'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1029/2021gl096156
+    title: Parker Ice Tongue Collapse, Antarctica, Triggered by Loss of Stabilizing
+      Land‐Fast Sea Ice
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-021-01254-9
+    title: A regime shift in seasonal total Antarctic sea ice extent in the twentieth
+      century
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-022-28259-y
+    title: Delayed Antarctic sea-ice decline in high-resolution climate change simulations
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1029/2021gl097232
+    title: GPS Rates of Vertical Bedrock Motion Suggest Late Holocene Ice‐Sheet
+      Readvance in a Critical Sector of East Antarctica
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.5194/tc-16-1369-2022
+    title: The role of föhn winds in eastern Antarctic Peninsula rapid ice shelf
+      collapse
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-022-00422-9
+    title: Intense atmospheric rivers can weaken ice shelf stability at the Antarctic
+      Peninsula
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-022-01089-0
+    title: Huge ice shelves collapse after sky rivers surge into Antarctica
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.5194/tc-16-1979-2022
+    title: Stabilizing effect of mélange buttressing on the marine ice-cliff instability
+      of the West Antarctic Ice Sheet
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-022-01380-y
+    title: Interbasin and interhemispheric impacts of a collapsed Atlantic Overturning
+      Circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-022-30842-2
+    title: Low level of anthropization linked to harsh vertebrate biodiversity declines
+      in Amazonia
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-022-00476-9
+    title: Air quality improvements are projected to weaken the Atlantic meridional
+      overturning circulation through radiative forcing effects
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-022-31117-6
+    title: Barents-Kara sea-ice decline attributed to surface warming in the Gulf
+      Stream
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-022-04927-3
+    title: Threshold response to melt drives large-scale bed weakening in Greenland
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-022-00992-5
+    title: Sedimentary basins reduce stability of Antarctic ice streams through
+      groundwater feedbacks
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2120777119
+    title: Recurrent droughts increase risk of cascading tipping events by outpacing
+      adaptive capacities in the Amazon rainforest
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2116655119
+    title: A weakened AMOC may prolong greenhouse gas–induced Mediterranean drying
+      even with significant and rapid climate change mitigation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2022gl097967
+    title: Slowdown and Recovery of the Atlantic Meridional Overturning Circulation
+      and a Persistent North Atlantic Warming Hole Induced by Arctic Sea Ice Decline
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2022gl100526
+    title: Antarctic Bottom Water Warming and Circulation Slowdown in the Argentine
+      Basin From Analyses of Deep Argo and Historical Shipboard Temperature Data
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-022-01060-8
+    title: Hidden rivers under Antarctica impact ice flow and stability
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.5194/esd-13-1667-2022
+    title: Evidence of localised Amazon rainforest dieback in CMIP6 models
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2203200119
+    title: Abrupt loss and uncertain recovery from fires of Amazon forests under
+      low climate mitigation scenarios
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-022-01555-7
+    title: Reduced CO2 uptake and growing nutrient sequestration from slowing overturning
+      circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2022gl100305
+    title: AMOC Stabilization Under the Interaction With Tipping Polar Ice Sheets
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-17-309-2023
+    title: The control of short-term ice mélange weakening episodes on calving activity
+      at major Greenland outlet glaciers
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-022-01577-1
+    title: Variable temperature thresholds of melt pond formation on Antarctic ice
+      shelves
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-17-445-2023
+    title: Slowdown of Shirase Glacier, East Antarctica, caused by strengthening
+      alongshore winds
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.5194/tc-17-701-2023
+    title: Antarctic sea ice regime shift associated with decreasing zonal symmetry
+      in the Southern Annular Mode
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-023-05762-w
+    title: Abyssal ocean overturning slowdown and warming driven by Antarctic meltwater
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.5194/tc-17-1623-2023
+    title: Cosmogenic-nuclide data from Antarctic nunataks can constrain past ice
+      sheet instabilities
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl103025
+    title: The Impacts of a Weakened Atlantic Meridional Overturning Circulation
+      on ENSO in a Warmer Climate
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-023-01695-4
+    title: Slowdown of Antarctic Bottom Water export driven by climatic wind and
+      sea-ice changes
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-023-01214-2
+    title: Radiocarbon evidence for the stability of polar ocean overturning during
+      the Holocene
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl103381
+    title: Overturning Pathways Control AMOC Weakening in CMIP6 Models
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl103515
+    title: Deconstructing Future AMOC Decline at 26.5°N
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl103558
+    title: Evidence of Abrupt Transitions Between Sea Ice Dynamical Regimes in the
+      East Greenland Marginal Ice Zone
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-023-01739-9
+    title: Can solar radiation modification prevent a future collapse of the West
+      Antarctic Ice Sheet?
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/d41586-023-02709-z
+    title: 'Daily briefing: Why parts of the Amazon have become a carbon source'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-023-40880-z
+    title: Weakened AMOC related to cooling and atmospheric circulation shifts in
+      the last interglacial Eastern Mediterranean
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-023-40951-1
+    title: Antarctic evidence for an abrupt northward shift of the Southern Hemisphere
+      westerlies at 32 ka BP
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl104382
+    title: Deepening of Southern Ocean Gateway Leads to Abrupt Onset of a Deep‐Reaching
+      Meridional Overturning Circulation
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.adk5670
+    title: Modeling early warning signs of possible Amazon Forest dieback
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.adh9513
+    title: Early sea ice decline off East Antarctica at the last glacial–interglacial
+      climate transition
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-023-06503-9
+    title: Overshooting the critical threshold for the Greenland ice sheet
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl104766
+    title: Large Scale Salinity Anomaly Has Triggered the Recent Decline of Winter
+      Convection in the Greenland Sea
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl105929
+    title: The Weakened Atlantic Meridional Overturning Circulation Diminishes Recent
+      Arctic Sea Ice Loss
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-023-01854-7
+    title: 'Reply to: Little evidence that Amazonian rainforests are approaching
+      a tipping point'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-023-06852-5
+    title: 'Author Correction: Overshooting the critical threshold for the Greenland
+      ice sheet'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl106088
+    title: Asymmetry of AMOC Hysteresis in a State‐Of‐The‐Art Global Climate Model
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-023-01878-z
+    title: 'Reply to: Evidence lacking for a pending collapse of the Atlantic Meridional
+      Overturning Circulation'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-023-01123-7
+    title: A potential collapse of the Atlantic Meridional Overturning Circulation
+      may stabilise eastern Amazonian rainforests
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/science.ade0664
+    title: Genomic evidence for West Antarctic Ice Sheet collapse during the Last
+      Interglacial
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-023-44597-x
+    title: Increased Asian aerosols drive a slowdown of Atlantic Meridional Overturning
+      Circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-023-06970-0
+    title: Critical transitions in the Amazon forest system
+    reason: review
+    checked: 2026-10-05
+  - doi: 10.5194/esd-15-293-2024
+    title: 'Diagnosing the causes of AMOC slowdown in a coupled model: a cautionary
+      tale'
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-024-47655-0
+    title: Weakened western Indian Ocean dominance on Antarctic sea ice variability
+      in a changing climate
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-024-01422-4
+    title: Weakening of the Atlantic Meridional Overturning Circulation abyssal
+      limb in the North Atlantic
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-024-47369-3
+    title: Ocean cavity regime shift reversed West Antarctic grounding line retreat
+      in the late Holocene
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl107804
+    title: Storm‐Driven pCO 2 Feedback Weakens the Response of Air‐Sea CO 2 Fluxes
+      in the Sub‐Antarctic Southern Ocean
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl107624
+    title: Impacts and State‐Dependence of AMOC Weakening in a Warming Climate
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-024-48886-x
+    title: Early aerial expedition photos reveal 85 years of glacier growth and
+      stability in East Antarctica
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-024-48811-2
+    title: A tipping point in stable isotope composition of Antarctic meteoric waters
+      during Cenozoic glaciation
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.5194/esd-15-635-2024
+    title: Rate-induced tipping cascades arising from interactions between the Greenland
+      Ice Sheet and the Atlantic Meridional Overturning Circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2023gl107694
+    title: Diurnal Variability of Mixed Layer Overturning Instabilities From Glider
+      Array Observations in the South China Sea
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-024-07568-w
+    title: Amazon forest biogeography predicts resilience and vulnerability to drought
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.5194/esd-15-859-2024
+    title: 'AMOC stability amid tipping ice sheets: the crucial role of rate and
+      noise'
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-024-07896-x
+    title: 'Author Correction: Amazon forest biogeography predicts resilience and
+      vulnerability to drought'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.ado7794
+    title: The West Antarctic Ice Sheet may not be vulnerable to marine ice cliff
+      instability during the 21st century
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-024-52200-0
+    title: Transient overturning changes cause an upper-ocean nutrient decline in
+      a warming climate
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2402322121
+    title: Impacts of Atlantic meridional overturning circulation weakening on Arctic
+      amplification
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-024-02134-8
+    title: Ocean warming as a trigger for irreversible retreat of the Antarctic
+      ice sheet
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/esd-15-1417-2024
+    title: Generalized stability landscape of the Atlantic meridional overturning
+      circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-024-54045-z
+    title: Regional ice flow piracy following the collapse of Midgaard Glacier in
+      Southeast Greenland
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-024-01568-1
+    title: Weakening of the Atlantic Meridional Overturning Circulation driven by
+      subarctic freshening since the mid-twentieth century
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-024-01907-5
+    title: Atlantic Meridional Overturning Circulation slowdown modulates wind-driven
+      circulations in a warmer climate
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.adr3243
+    title: 'Revisiting climate impacts of an AMOC slowdown: dependence on freshwater
+      locations in the North Atlantic'
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-024-54756-3
+    title: Weakening of the AMOC and strengthening of Labrador Sea deep convection
+      in response to external freshwater forcing
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-024-01582-3
+    title: Multi-decadal collapse of East Antarctica’s Conger–Glenzer Ice Shelf
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2411357121
+    title: The effect of CO 2 ramping rate on the transient weakening of the Atlantic
+      Meridional Overturning Circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-19-63-2025
+    title: A topographically controlled tipping point for complete Greenland ice
+      sheet melt
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2413855122
+    title: Abrupt transformation of West Greenland lakes following compound climate
+      extremes associated with atmospheric rivers
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1029/2024gl112415
+    title: Slowed Response of Atlantic Meridional Overturning Circulation Not a
+      Robust Signal of Collapse
+    reason: method_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-025-57085-1
+    title: Warming-induced retreat of West Antarctic glaciers weakened carbon sequestration
+      ability but increased mercury enrichment
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2419543122
+    title: Weakening AMOC reduces ocean carbon uptake and increases the social cost
+      of carbon
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2024gl111492
+    title: Hysteresis of the Antarctic Ice Sheet With a Coupled Climate‐Ice‐Sheet
+      Model
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2024gl114532
+    title: Collapse of the Atlantic Meridional Overturning Circulation in a Strongly
+      Eddying Ocean‐Only Model
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-025-02249-6
+    title: Future increases in Eurasian mid-latitude winter temperature variability
+      shaped by a weakened Atlantic Meridional Overturning Circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-025-58788-1
+    title: Pacific sub-decadal sea surface temperature variations contributed to
+      recent Antarctic Sea ice decline trend
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-025-02306-0
+    title: Regional conditions determine thresholds of accelerated Antarctic basal
+      melt in climate projection
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/esd-16-565-2025
+    title: High probability of triggering climate tipping points under current policies
+      modestly amplified by Amazon dieback and permafrost thaw
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl114761
+    title: Weakened Atlantic Meridional Overturning Circulation Contributes to Opposite
+      Responses of ENSO and the Atlantic Niño/Niña to Greenhouse Warming
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-025-01709-0
+    title: Observational constraints imply limited future Atlantic meridional overturning
+      circulation weakening
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-025-02366-2
+    title: Antarctic Ice Sheet tipping in the last 800,000 years warns of future
+      ice loss
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.ads1624
+    title: Subpolar North Atlantic cooling reinforced by colder, drier atmosphere
+      with a weakening Atlantic meridional overturning circulation
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl116307
+    title: Fingerprints of AMOC Decline Are Sensitive to External and Mechanistic
+      Forcing
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl114642
+    title: A Large Amazonian Peatland Carbon Sink Was Eliminated by Photoinhibition
+      of Photosynthesis and Amplified Ecosystem Respiration
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1029/2024gl113982
+    title: Ice Front and Mélange Dynamics at Kangerlussuaq Glacier, Eastern Greenland,
+      Since 1981, and Future Stability
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-025-01714-3
+    title: Fast ice — the last line of defence for weakened Antarctic ice shelves
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-025-61177-3
+    title: Enhanced ventilation of Eastern North Atlantic Oxygen Minimum Zone with
+      deglacial slowdown of Meridional Overturning
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2024gl108304
+    title: Deforestation Could Push Amazonia Close to a Tipping Point Under Future
+      Climate Change
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/esd-16-1221-2025
+    title: Physics of AMOC multistable regime shifts due to freshwater biases in
+      an EMIC
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl115256
+    title: 'Causes of the Abrupt and Sustained 2016–2023 Antarctic Sea‐Ice Decline:
+      A Sea Ice–Ocean Model Perspective'
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-025-09349-5
+    title: Emerging evidence of abrupt changes in the Antarctic environment
+    reason: review
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-025-02606-5
+    title: Amazon dieback beyond the 21st century under high-emission scenarios
+      by Earth System models
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-025-63201-y
+    title: 'Author Correction: Warning of a forthcoming collapse of the Atlantic
+      meridional overturning circulation'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.5194/tc-19-4459-2025
+    title: Exploring the Greenland Ice Sheet’s response to future atmospheric warming-threshold
+      scenarios over 200 years
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-19-4533-2025
+    title: Monitoring shear-zone weakening in East Antarctic outlet glaciers through
+      differential InSAR measurements
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl116792
+    title: Seesaw Shift in Sea Surface Height Drives Spring Decline of the Antarctic
+      Slope Current in the Cosmonaut Sea, East Antarctica
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-025-01829-7
+    title: Antarctic ice-shelf collapse in Holocene driven by meltwater release
+      feedbacks
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-19-5509-2025
+    title: Ocean-induced weakening of George VI Ice Shelf, West Antarctica
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl116242
+    title: Optimal Observation Locations for Early Warning of the Onset of an AMOC
+      Collapse
+    reason: method_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.adw3852
+    title: Meltwater from West Antarctic ice sheet tipping affects AMOC resilience
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41561-025-01881-3
+    title: 'Author Correction: Antarctic ice-shelf collapse in Holocene driven by
+      meltwater release feedbacks'
+    reason: comment
+    checked: 2026-10-05
+  - doi: 10.5194/esd-16-2035-2025
+    title: Inconclusive early warning signals for Dansgaard-Oeschger events across
+      Greenland ice cores
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.5194/esd-16-2063-2025
+    title: A saddle-node bifurcation may be causing the AMOC collapse in the Community
+      Earth System Model
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-025-65375-x
+    title: Sequence of abrupt transitions in Antarctic drainage basins before and
+      during the Mid-Pleistocene Transition
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-19-6403-2025
+    title: Investigating the multi-millennial evolution and stability of the Greenland
+      ice sheet using remapped surface mass balance forcing
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl119151
+    title: Seismo‐Acoustic Detection and Localization of Iceberg Collapse in Atka
+      Bay, Antarctica
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2418813122
+    title: Amazon forest faces severe decline under the dual pressures of anthropogenic
+      climate change and land-use change
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-025-66494-1
+    title: Noise-induced tipping of Atlantic Meridional Overturning Circulation
+      under climate mitigation scenarios
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.adv6220
+    title: Surface freshening in the subpolar North Atlantic sustaining the weakened
+      AMOC during the late Younger Dryas
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-026-68361-z
+    title: Historical deforestation drives strong rainfall decline across the southern
+      Amazon basin
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.adx2124
+    title: Volcanism-induced collapse and recovery of the Atlantic meridional overturning
+      circulation under glacial conditions
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl118278
+    title: Irreversible Transitions of the Ocean Circulation in Antarctic Ice‐Shelf
+      Cavities
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/tc-20-1139-2026
+    title: Hysteresis of the Greenland ice sheet from the Last Glacial Maximum to
+      the future
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl120405
+    title: AMOC Weakening Shapes Ocean Heat Storage Patterns Under Strong Idealized
+      Warming
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-025-02554-0
+    title: Mapping tipping risks from Antarctic ice basins under global warming
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-026-69771-9
+    title: Amazon deforestation weakens Atlantic Niño variability
+    reason: off_topic
+    checked: 2026-10-05
+  - doi: 10.5194/tc-20-1405-2026
+    title: The effect of the present-day imbalance on schematic and climate forced
+      simulations of the West Antarctic Ice Sheet collapse
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41558-026-02601-4
+    title: Wind-triggered Antarctic sea-ice decline preconditioned by thinning Winter
+      Water
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-026-03427-w
+    title: Collapse of the Atlantic meridional overturning circulation would lead
+      to substantial oceanic carbon release and additional global warming
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.adx4298
+    title: Observational constraints project a ~50% AMOC weakening by the end of
+      this century
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl121309
+    title: Air Quality Penalty in Southeast Asia Driven by AMOC Slowdown
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl118635
+    title: Enhanced Decadal Variance in Nordic Seas With AMOC Weakening in CESM
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.aeb7887
+    title: The effects of a constructed closure of the Bering Strait on AMOC tipping
+      behavior
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-026-72555-w
+    title: Atlantic meridional overturning circulation slowdown modulates atmospheric
+      rivers in a warmer climate
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2026gl122116
+    title: Impact of the AMOC Weakening on Upper Troposphere/Lower Stratosphere
+      Warming Over the Extratropical North Pacific
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-026-10456-0
+    title: Deforestation-induced drying lowers Amazon climate threshold
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/esd-17-563-2026
+    title: Critical freshwater forcing for AMOC tipping in climate models – compensation
+      matters
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-026-03659-w
+    title: Rapid increase in Antarctic intermediate water ventilation related to
+      past Atlantic meridional overturning circulation weakening
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-026-73838-y
+    title: AMOC slowdown amplifies North Atlantic salinity variability to unprecedented
+      levels
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2026gl122705
+    title: Impacts of Deforestation‐Driven Rainfall Reductions on Amazonia Forest
+      Stability
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-026-73832-4
+    title: Co-ordinated shifts in deep-water formation and Gulf Stream migration
+      during abrupt climate changes
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.aed2633
+    title: Limited impact of Greenland meltwater on abruptness and reversibility
+      of future Atlantic overturning changes
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.5194/esd-17-769-2026
+    title: Chaotic fluctuations in Greenland ice streams limit predictability of
+      ice sheet collapse
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-026-74873-5
+    title: Volcanic eruptions caused weakening AMOC during the preindustrial past
+      millennium
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2026gl123615
+    title: Non‐Uniform Reduction of the North Atlantic Tropical Cyclones in Response
+      to the AMOC Weakening Under External Freshwater Forcing
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-026-75199-y
+    title: North Pacific meltwater weakens the Atlantic Meridional Overturning Circulation
+      and preconditions Heinrich Stadial 1
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2601529123
+    title: Fracture-driven weakening amplifies projected ice loss from West Antarctica
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1029/2025gl121359
+    title: The Observed Circumpolar Decline of Antarctic Bottom Water Volume
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-026-73612-0
+    title: Permafrost carbon release scales linearly with overshoot warming mediated
+      by AMOC tipping
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1126/sciadv.aea0455
+    title: Global biosphere productivity response to Atlantic Meridional Overturning
+      Circulation collapse during Heinrich Stadial 4
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2026gl123531
+    title: Multidecadal Changes in ENSO Drive a Substantial Decline in West Antarctic
+      Sea Ice Predictability
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.5194/esd-17-1025-2026
+    title: Simulating the impact of an AMOC weakening on the Antarctic Ice Sheet
+      using a coupled climate and ice-sheet model
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41467-026-76149-4
+    title: Regime shifts of AMOC-sea surface temperature relationship
+    reason: model_only
+    checked: 2026-10-05
+  - doi: 10.1038/s41586-026-10912-x
+    title: Multiyear tropical warm pool warming drives slowdown in Antarctic mass
+      loss
+    reason: other_element
+    checked: 2026-10-05
+  - doi: 10.1029/2026gl122809
+    title: AMOC Weakening Controls δ 18 O but Not Rainfall in North China During
+      Deglacial Abrupt Events
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1038/s43247-026-03887-0
+    title: Amazonian trees under long-term drought exposure are more resilient to
+      El Niño extreme
+    reason: process_only
+    checked: 2026-10-05
+  - doi: 10.1073/pnas.2532733123
+    title: Patagonian Ice Sheet discharge enhanced by AMOC slowdown through thermal
+      bipolar seesaw
+    reason: paleo_only
+    checked: 2026-10-05
+  - doi: 10.1029/2026gl122075
+    title: Iceberg Freshwater Transport Alleviates Future Weakening of Antarctic
+      Bottom Water Formation
+    reason: model_only
+    checked: 2026-10-05

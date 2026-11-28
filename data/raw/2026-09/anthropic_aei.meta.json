@@ -1,0 +1,10 @@
+{
+  "source_id": "anthropic_aei",
+  "url": "https://huggingface.co/api/datasets/Anthropic/EconomicIndex @ 2ea58ff75e4247d26810c37f10c179edc2466cac",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-09-24T01:48:32+00:00",
+  "sha256": "e4bba0840e7d7c43c957911002c2372763813e70ec99668510e5dac4528b99fc",
+  "bytes": 55643,
+  "handler_version": "1"
+}

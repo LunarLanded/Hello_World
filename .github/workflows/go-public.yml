@@ -1,0 +1,54 @@
+name: ready to go public?
+
+# Run by hand (Actions tab -> "ready to go public?" -> Run workflow) before
+# changing the repo's visibility. It is EXPECTED TO FAIL until every finding
+# is dealt with; the log lists each one in plain sentences.
+#
+# It checks everything the everyday CI does, plus what only matters once the
+# repo and its full git history are readable by anyone:
+#   - data from sources whose terms forbid redistribution (Global Trade
+#     Alert) or whose licence nobody has confirmed, in the files now OR in
+#     history (deleting a file does not remove it from history);
+#   - secrets in any version of any file ever committed;
+#   - personal email addresses in commit metadata;
+#   - draft readings, placeholder SECURITY.md, internal notes (warnings).
+#
+# Never add a deploy or visibility change here. Going public is a person's
+# decision, made after this passes.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # all branches and full history
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+
+      - run: pip install -r requirements.txt
+
+      - name: Pre-publication gate
+        run: python tools/check_publishable.py --go-public
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    # gitleaks lists the PR's commits through the API, which needs this.
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

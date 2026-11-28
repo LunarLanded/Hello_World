@@ -1,0 +1,12 @@
+{
+  "month": "2026-09",
+  "ran_at": "2026-09-14T08:45:29+00:00",
+  "ok": {},
+  "failed": {
+    "acled_conflict": {
+      "dial": "nuclear",
+      "error": "HTTP 403 Forbidden \u2014 body: {\"message\":\"Access denied\"}"
+    }
+  },
+  "skipped": {}
+}

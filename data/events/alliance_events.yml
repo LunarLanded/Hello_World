@@ -1,0 +1,352 @@
+# ---------------------------------------------------------------------------
+# Alliance events — hand-kept
+#
+# The rubric's coordination indicator alliance_coherence: "defence-commitment
+# credibility; forces and funding actually committed" (method/v0.1/rubric.yml).
+# sources.yml rates it tier D — "no source; requires judgement" — and that
+# stays true of the SCORE. This file is not a score. It is the dated record of
+# formal acts a judgement should be made from, so the judgement can be checked.
+#
+# WHAT COUNTS — formal acts only, never statements of doubt:
+#   * NATO: accession, withdrawal or suspension of a member; a request for
+#     consultations under Article 4; an invocation of Article 5; a summit
+#     decision setting a spending commitment or establishing standing forward
+#     forces.
+#   * Any treaty with a mutual-defence clause (an armed attack on one obliges
+#     the other to assist) signed, or terminated, by at least one nuclear-armed
+#     state: China, France, India, Israel, North Korea, Pakistan, Russia, the
+#     UK, the US.
+#   * Rhetoric is excluded however senior, because "alliance credibility
+#     openly questioned by its own members" (the 60-79 band) is exactly the
+#     thing a reader must judge, and a log that pre-judged it would be no help.
+#
+# EFFECT is fixed by type (tools/check_events.py holds the table): accession,
+# spending_commitment, forward_forces and mutual_defence_signed STRENGTHEN the
+# commitment they name; withdrawal, suspension and mutual_defence_terminated
+# WEAKEN it; consultation_invoked and collective_defence_invoked are the
+# alliance being USED, which is neither.
+# A new mutual-defence treaty strengthens ITS parties' commitment. Whether a
+# Russia-DPRK or Saudi-Türkiye-Pakistan pact is good for global coordination
+# is a different question, left to the reading — see `bloc`.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — primary
+# source, quoted, with the date it was read. Nothing from memory or news.
+#
+# tools/check_events.py validates this file in CI and prints yearly counts.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-04"
+  statement: >
+    NATO entries were read on nato.int, including its own list of every
+    Article 4 request (nine since 1949, five since 2015). Mutual-defence
+    treaties were found by searching the signatory governments' sites; that
+    half is believed complete, not proven. Unilateral changes to US forces
+    stationed with allies are NOT covered — see `pending`.
+
+# Known events that belong in scope but could not be read on a primary source
+# from here. NOT counted. Each needs a primary page before it moves to events.
+pending:
+  - what: US force posture in Europe — 2020-07-29 plan to move about 11,900 troops out of Germany; 2021-02-04 halt; October 2025 brigade not replaced in Romania; 2026-05 order to withdraw about 5,000 from Germany; 2026 rotational armoured brigade cancelled; 2026-07-28 six-month posture review
+    why_pending: >
+      These are forces actually committed, the rubric's own words, and the
+      2026-09 reading leans on them. But the Defense Department's sites
+      (war.gov, defense.gov, army.mil) answer 403 to every request from here,
+      and an entry needs the department's own text. Reported by PBS, CNN,
+      Stars and Stripes and Army Times; none of that is a primary source.
+    decision_needed: >
+      Whether to admit unilateral force posture as an event type at all, and
+      with what threshold (a brigade; 1,000 troops). Proposed, not adopted.
+
+not_included:
+  - what: US–Saudi Arabia Strategic Defense Agreement, 2025-11-19
+    why: >
+      The White House fact sheet describes defence-industrial access,
+      burden-sharing and arms sales, and no mutual-defence clause; the Saudi
+      Press Agency report quotes none. Outside the rule unless the text says
+      otherwise.
+  - what: Türkiye removed from the F-35 programme, 2019-07-17
+    why: An arms programme is not a defence commitment.
+  - what: AUKUS, 2021-09-15
+    why: A capability partnership with no mutual-defence clause.
+
+events:
+
+  - id: makkah-joint-defence-2026
+    date: 2026-08-07
+    type: mutual_defence_signed
+    parties: [Saudi Arabia, Türkiye, Pakistan]
+    bloc: other
+    quote: >
+      "The agreement is intended to strengthen collective deterrence against
+      any act of aggression, and stipulates that any armed attack against any
+      one of the three states shall be regarded as an attack against them all"
+    note: Türkiye is a NATO member. Pakistan is the nuclear-armed party.
+    url: https://www.spa.gov.sa/en/N2649227
+    checked: 2026-10-04
+
+  - id: uk-poland-northolt-2026
+    date: 2026-05-27
+    type: mutual_defence_signed
+    parties: [United Kingdom, Poland]
+    bloc: nato
+    quote: >
+      "As NATO Allies and strategic partners, the Parties affirm their deep
+      commitment to each other's defence and, in the event of an armed attack
+      on the other, shall assist one another, including by military means in
+      accordance with Article 5 of the North Atlantic Treaty."
+    note: >
+      Signing date from "PM meeting with Prime Minister Tusk of Poland: 27 May
+      2026" (gov.uk): "the new Northolt Treaty they signed together". Not yet
+      in force.
+    url: https://www.gov.uk/government/news/treaty-between-the-republic-of-poland-and-the-united-kingdom-of-great-britain-and-northern-ireland-on-a-security-and-defence-partnership
+    checked: 2026-10-04
+
+  - id: nato-art4-estonia-2025
+    date: 2025-09-23
+    type: consultation_invoked
+    parties: [Estonia]
+    bloc: nato
+    quote: >
+      "On 23 September 2025, the North Atlantic Council met following
+      Estonia's request for Article 4 consultations after three Russian
+      fighter jets violated Estonian airspace on 19 September 2025."
+    note: NATO gives the meeting date, not the request date.
+    url: https://www.nato.int/en/what-we-do/introduction-to-nato/the-consultation-process-and-article-4
+    checked: 2026-10-04
+
+  - id: saudi-pakistan-smda-2025
+    date: 2025-09-17
+    type: mutual_defence_signed
+    parties: [Saudi Arabia, Pakistan]
+    bloc: other
+    quote: >
+      "At the conclusion of the visit, HRH the Crown Prince and the Pakistani
+      prime minister signed a Strategic Mutual Defense Agreement between the
+      Kingdom of Saudi Arabia and the Islamic Republic of Pakistan" ... "The
+      agreement states that any aggression against either country shall be
+      considered an aggression against both"
+    url: https://www.spa.gov.sa/en/N2399714
+    checked: 2026-10-04
+
+  - id: nato-art4-poland-2025
+    date: 2025-09-10
+    type: consultation_invoked
+    parties: [Poland]
+    bloc: nato
+    quote: >
+      "On 10 September 2025, Poland requested to hold consultations in the
+      North Atlantic Council under Article 4 following the violation of Polish
+      airspace by multiple Russian drones."
+    url: https://www.nato.int/en/what-we-do/introduction-to-nato/the-consultation-process-and-article-4
+    checked: 2026-10-04
+
+  - id: uk-germany-kensington-2025
+    date: 2025-07-17
+    type: mutual_defence_signed
+    parties: [United Kingdom, Germany]
+    bloc: nato
+    quote: >
+      "the Parties affirm as close Allies their deep commitment to each
+      other's defence and shall assist one another, including by military
+      means, in case of an armed attack on the other."
+    note: >
+      Signing date from "PM meeting with Chancellor Merz of Germany: 17 July
+      2025" (gov.uk): "following the signing of a new UK-Germany bilateral
+      treaty, the first of its kind".
+    url: https://www.gov.uk/government/news/treaty-between-the-united-kingdom-of-great-britain-and-northern-ireland-and-the-federal-republic-of-germany-on-friendship-and-bilateral-cooperation
+    checked: 2026-10-04
+
+  - id: nato-hague-five-percent-2025
+    date: 2025-06-25
+    type: spending_commitment
+    parties: [NATO]
+    bloc: nato
+    quote: >
+      "Allies commit to invest 5% of GDP annually on core defence requirements
+      as well as defence-and security-related spending by 2035" ... "Allies
+      will allocate at least 3.5% of GDP annually based on the agreed
+      definition of NATO defence expenditure by 2035"
+    url: https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration
+    checked: 2026-10-04
+
+  - id: france-poland-nancy-2025
+    date: 2025-05-09
+    type: mutual_defence_signed
+    parties: [France, Poland]
+    bloc: nato
+    quote: >
+      "The document contains a clause on military support in the event of an
+      attack on either country. Until now, France had made such a commitment
+      only with Germany."
+    note: Page dated 09.05.2025 (gov.pl, Chancellery of the Prime Minister).
+    url: https://www.gov.pl/web/primeminister/poland-and-france-sign-historic-security-and-cooperation-treaty-in-nancy
+    checked: 2026-10-04
+
+  - id: russia-belarus-guarantees-2024
+    date: 2024-12-06
+    type: mutual_defence_signed
+    parties: [Russia, Belarus]
+    bloc: russia
+    quote: >
+      "the treaty on security guarantees delineates mutual allied commitments
+      to ensure the defence of Russia and Belarus. And, as we have previously
+      stated, with the deployment of all available forces and resources."
+    note: >
+      Putin's statement in Minsk on the day of signing. Ratification law
+      signed 2025-02-28 (http://en.kremlin.ru/acts/news/76357: "The treaty
+      was signed in Minsk on December 6, 2024").
+    url: http://en.kremlin.ru/events/president/news/75782
+    checked: 2026-10-04
+
+  - id: russia-dprk-partnership-2024
+    date: 2024-06-19
+    type: mutual_defence_signed
+    parties: [Russia, North Korea]
+    bloc: russia
+    quote: >
+      "The Treaty on Comprehensive Partnership signed today contemplates,
+      among other things, mutual assistance in the event of aggression
+      against one of the parties thereto."
+    note: Ratification law signed 2024-11-09 (http://en.kremlin.ru/acts/news/75534).
+    url: http://en.kremlin.ru/events/president/transcripts/74334
+    checked: 2026-10-04
+
+  - id: nato-accession-sweden-2024
+    date: 2024-03-07
+    type: accession
+    parties: [Sweden]
+    bloc: nato
+    quote: >
+      "Sweden became NATO's newest member on Thursday (7 March 2024), upon
+      depositing its instrument of accession to the North Atlantic Treaty with
+      the Government of the United States in Washington DC."
+    url: https://www.nato.int/en/news-and-events/articles/news/2024/03/07/sweden-officially-joins-nato
+    checked: 2026-10-04
+
+  - id: nato-vilnius-two-percent-2023
+    date: 2023-07-11
+    type: spending_commitment
+    parties: [NATO]
+    bloc: nato
+    quote: >
+      "Consistent with our obligations under Article 3 of the Washington
+      Treaty, we make an enduring commitment to invest at least 2% of our
+      Gross Domestic Product (GDP) annually on defence."
+    url: https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2023/07/11/vilnius-summit-communique
+    checked: 2026-10-04
+
+  - id: nato-accession-finland-2023
+    date: 2023-04-04
+    type: accession
+    parties: [Finland]
+    bloc: nato
+    quote: >
+      "Finland became NATO's newest member today (4 April 2023), upon
+      depositing its instrument of accession to the North Atlantic Treaty with
+      the United States at NATO Headquarters in Brussels."
+    url: https://www.nato.int/en/news-and-events/articles/news/2023/04/04/finland-joins-nato-as-31st-ally
+    checked: 2026-10-04
+
+  - id: nato-madrid-forward-forces-2022
+    date: 2022-06-29
+    type: forward_forces
+    parties: [NATO]
+    bloc: nato
+    quote: >
+      "Allies have committed to deploy additional robust in-place combat-ready
+      forces on our eastern flank, to be scaled up from the existing
+      battlegroups to brigade-size units where and when required"
+    url: https://www.nato.int/cps/en/natohq/official_texts_196951.htm
+    checked: 2026-10-04
+
+  - id: nato-art4-eastern-flank-2022
+    date: 2022-02-24
+    type: consultation_invoked
+    parties: [Bulgaria, Czechia, Estonia, Latvia, Lithuania, Poland, Romania, Slovakia]
+    bloc: nato
+    quote: >
+      "On 24 February 2022, Bulgaria, Czechia, Estonia, Latvia, Lithuania,
+      Poland, Romania and Slovakia requested to hold consultations under
+      Article 4 following Russia's full-scale invasion of Ukraine."
+    url: https://www.nato.int/en/what-we-do/introduction-to-nato/the-consultation-process-and-article-4
+    checked: 2026-10-04
+
+  - id: nato-accession-north-macedonia-2020
+    date: 2020-03-27
+    type: accession
+    parties: [North Macedonia]
+    bloc: nato
+    quote: >
+      "Today (27 March 2020), North Macedonia became NATO's newest member,
+      upon depositing its instrument of accession to the North Atlantic Treaty
+      with the US State Department in Washington DC."
+    url: https://www.nato.int/cps/en/natohq/news_174589.htm
+    checked: 2026-10-04
+
+  - id: nato-art4-turkiye-2020
+    date: 2020-02-28
+    type: consultation_invoked
+    parties: [Türkiye]
+    bloc: nato
+    quote: >
+      "On 28 February 2020, Türkiye requested consultations following the
+      death of Turkish soldiers in air strikes by the Syrian regime and its
+      backer Russia in Idlib province."
+    url: https://www.nato.int/en/what-we-do/introduction-to-nato/the-consultation-process-and-article-4
+    checked: 2026-10-04
+
+  - id: france-germany-aachen-2019
+    date: 2019-01-22
+    type: mutual_defence_signed
+    parties: [France, Germany]
+    bloc: nato
+    quote: >
+      "On the basis of existing commitments within NATO, Germany and France
+      assure one another of every possible assistance and support should their
+      territory suffer an armed attack."
+    note: >
+      Quote from the German government's page of 2019-01-09, written before
+      signing. Signing date from the title of Chancellor Merkel's speech "at
+      the signing of the Treaty ... in Aachen on 22 January 2019"
+      (bundesregierung.de, 1572746).
+    url: https://www.bundesregierung.de/breg-en/chancellor/germany-and-france-conclude-the-treaty-of-aachen-1567186
+    checked: 2026-10-04
+
+  - id: nato-accession-montenegro-2017
+    date: 2017-06-05
+    type: accession
+    parties: [Montenegro]
+    bloc: nato
+    quote: >
+      "Montenegro joined the Alliance on 5 June 2017, when the instrument for
+      its accession to the Washington Treaty (or the North Atlantic Treaty)
+      was formally deposited with the US State Department."
+    url: https://www.nato.int/en/what-we-do/partnerships-and-cooperation/relations-with-montenegro-archived
+    checked: 2026-10-04
+
+  - id: nato-warsaw-forward-presence-2016
+    date: 2016-07-09
+    type: forward_forces
+    parties: [NATO]
+    bloc: nato
+    quote: >
+      "We have decided to establish an enhanced forward presence in Estonia,
+      Latvia, Lithuania and Poland to unambiguously demonstrate, as part of
+      our overall posture, Allies' solidarity, determination, and ability to
+      act by triggering an immediate Allied response to any aggression."
+    url: https://www.nato.int/cps/en/natohq/official_texts_133169.htm
+    checked: 2026-10-04
+
+  - id: nato-art4-turkiye-2015
+    date: 2015-07-26
+    type: consultation_invoked
+    parties: [Türkiye]
+    bloc: nato
+    quote: >
+      "On 26 July 2015, Türkiye requested that the NAC convene in view of the
+      seriousness of the situation following terrorist attacks, and to inform
+      Allies of the measures it was taking."
+    url: https://www.nato.int/en/what-we-do/introduction-to-nato/the-consultation-process-and-article-4
+    checked: 2026-10-04

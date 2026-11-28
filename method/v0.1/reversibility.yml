@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# Hello_World — reversibility ledger
+#
+# For every dial: the specific OBSERVABLE conditions that would move it back,
+# with the movement pre-committed. Not aspirations — conditions.
+#
+# Three jobs (plan §8):
+#   1. Proves the instrument travels both directions, which the original can
+#      no longer do.
+#   2. Converts the project from lament into specification. A reader who wants
+#      to help has a list.
+#   3. Pre-commits the author. When a condition is met and you don't want to
+#      move the hand, you learn something useful about your own bias.
+#
+# Values below are illustrative until Phase 1 calibration.
+# ---------------------------------------------------------------------------
+
+version: "0.1"
+status: draft
+
+nuclear:
+  - condition: New START successor ratified with inspection provisions in force
+    movement: -6
+  - condition: Verified reduction in deployed strategic warheads, two consecutive years
+    movement: -4
+  - condition: No-first-use declared and doctrinally implemented by a P5 state
+    movement: -3
+
+climate:
+  - condition: Global emissions decline year-on-year, three consecutive years
+    movement: -8
+  - condition: Climate Action Tracker end-of-century projection falls below 2.0C
+    movement: -5
+  - condition: Discontinued monitoring datasets restored and independently funded
+    movement: -2
+
+biological:
+  - condition: BWC verification protocol agreed with inspection authority
+    movement: -6
+  - condition: Universal DNA-synthesis screening adopted by all major providers
+    movement: -3
+
+ai_shock:
+  - condition: >
+      Binding third-party evaluation access at all frontier labs, contractually
+      enforceable rather than discretionary
+    movement: -5
+  - condition: Autonomous task-horizon doubling interval lengthens for 12 months
+    movement: -4
+  - condition: >
+      Independent frontier-capable trainers increase, or top-3 compute share
+      falls below 50%
+    movement: -4
+  - condition: >
+      Displacement rate in exposed occupations falls below absorption rate for
+      four consecutive quarters
+    movement: -5
+
+democratic_integrity:
+  - condition: >
+      Two consecutive election cycles with certified results and conceded losses
+    movement: -8
+  - condition: Zero documented final-court-order non-compliance for four quarters
+    movement: -6
+  - condition: >
+      Inspector General vacancies filled and statutory removal protections
+      restored
+    movement: -3
+  - condition: No journalists detained or credentialled-access revoked for one year
+    movement: -3
+
+coordination:
+  - condition: Security Council paralysis rate falls below its 2010-2015 mean
+    movement: -4
+  - condition: WTO dispute settlement restored to full operability
+    movement: -3
+  - condition: Binding international AI governance instrument entered into force
+    movement: -6

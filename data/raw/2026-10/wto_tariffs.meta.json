@@ -1,0 +1,10 @@
+{
+  "source_id": "wto_tariffs",
+  "url": "https://api.wto.org/timeseries/v1/data?i=TP_A_0030&r=all&lang=1&ps=2015-2026&fmt=csv&head=M&max=2330",
+  "status": 200,
+  "content_type": "application/zip",
+  "fetched_at": "2026-10-05T01:00:27+00:00",
+  "sha256": "c325d9a1e7aaab52e73aa0a29f691227b0967461874cef29b826bb301039318a",
+  "bytes": 8602,
+  "handler_version": "1"
+}

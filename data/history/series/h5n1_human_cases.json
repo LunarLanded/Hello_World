@@ -1,0 +1,848 @@
+{
+  "source_id": "owid_h5n1",
+  "metric": "h5n1_human_cases",
+  "unit": "human H5N1 cases reported to WHO; countries with >=1 case",
+  "dial": "biological",
+  "url": "https://ourworldindata.org/grapher/h5n1-flu-reported-cases.csv",
+  "sha256": "08288d7d38af32714507723ad4e0055f417c4d58821fcf700ad748d707fedf93",
+  "fetched_at": "2026-11-19T08:38:56+00:00",
+  "points": 139,
+  "provisional_points": 3,
+  "provisional_note": "last 3 months provisional: WHO case reports arrive late and recent months are the likeliest to be revised. The window is a declared judgement, not yet measured",
+  "series": {
+    "2015-01": {
+      "cases": 47,
+      "cases_12mo": 93,
+      "countries_12mo": 4,
+      "provisional": false
+    },
+    "2015-02": {
+      "cases": 51,
+      "cases_12mo": 139,
+      "countries_12mo": 4,
+      "provisional": false
+    },
+    "2015-03": {
+      "cases": 37,
+      "cases_12mo": 172,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2015-04": {
+      "cases": 4,
+      "cases_12mo": 175,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2015-05": {
+      "cases": 0,
+      "cases_12mo": 175,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2015-06": {
+      "cases": 4,
+      "cases_12mo": 177,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2015-07": {
+      "cases": 0,
+      "cases_12mo": 177,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2015-08": {
+      "cases": 0,
+      "cases_12mo": 177,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2015-09": {
+      "cases": 0,
+      "cases_12mo": 176,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2015-10": {
+      "cases": 1,
+      "cases_12mo": 177,
+      "countries_12mo": 4,
+      "provisional": false
+    },
+    "2015-11": {
+      "cases": 0,
+      "cases_12mo": 167,
+      "countries_12mo": 4,
+      "provisional": false
+    },
+    "2015-12": {
+      "cases": 1,
+      "cases_12mo": 145,
+      "countries_12mo": 4,
+      "provisional": false
+    },
+    "2016-01": {
+      "cases": 0,
+      "cases_12mo": 98,
+      "countries_12mo": 4,
+      "provisional": false
+    },
+    "2016-02": {
+      "cases": 2,
+      "cases_12mo": 49,
+      "countries_12mo": 4,
+      "provisional": false
+    },
+    "2016-03": {
+      "cases": 2,
+      "cases_12mo": 14,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2016-04": {
+      "cases": 0,
+      "cases_12mo": 10,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2016-05": {
+      "cases": 3,
+      "cases_12mo": 13,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2016-06": {
+      "cases": 2,
+      "cases_12mo": 11,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2016-07": {
+      "cases": 1,
+      "cases_12mo": 12,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2016-08": {
+      "cases": 0,
+      "cases_12mo": 12,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2016-09": {
+      "cases": 0,
+      "cases_12mo": 12,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2016-10": {
+      "cases": 0,
+      "cases_12mo": 11,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2016-11": {
+      "cases": 0,
+      "cases_12mo": 11,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2016-12": {
+      "cases": 0,
+      "cases_12mo": 10,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2017-01": {
+      "cases": 0,
+      "cases_12mo": 10,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2017-02": {
+      "cases": 2,
+      "cases_12mo": 10,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2017-03": {
+      "cases": 0,
+      "cases_12mo": 8,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2017-04": {
+      "cases": 1,
+      "cases_12mo": 9,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2017-05": {
+      "cases": 0,
+      "cases_12mo": 6,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2017-06": {
+      "cases": 0,
+      "cases_12mo": 4,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2017-07": {
+      "cases": 0,
+      "cases_12mo": 3,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2017-08": {
+      "cases": 0,
+      "cases_12mo": 3,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2017-09": {
+      "cases": 1,
+      "cases_12mo": 4,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2017-10": {
+      "cases": 0,
+      "cases_12mo": 4,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2017-11": {
+      "cases": 0,
+      "cases_12mo": 4,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2017-12": {
+      "cases": 0,
+      "cases_12mo": 4,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2018-01": {
+      "cases": 0,
+      "cases_12mo": 4,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2018-02": {
+      "cases": 0,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2018-03": {
+      "cases": 0,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2018-04": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2018-05": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2018-06": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2018-07": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2018-08": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2018-09": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2018-10": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2018-11": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2018-12": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2019-01": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2019-02": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2019-03": {
+      "cases": 1,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2019-04": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2019-05": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2019-06": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2019-07": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2019-08": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2019-09": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2019-10": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2019-11": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2019-12": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2020-01": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2020-02": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2020-03": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2020-04": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2020-05": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2020-06": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2020-07": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2020-08": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2020-09": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2020-10": {
+      "cases": 0,
+      "cases_12mo": 0,
+      "countries_12mo": 0,
+      "provisional": false
+    },
+    "2020-11": {
+      "cases": 1,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2020-12": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2021-01": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2021-02": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2021-03": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2021-04": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2021-05": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2021-06": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2021-07": {
+      "cases": 1,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2021-08": {
+      "cases": 0,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2021-09": {
+      "cases": 0,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2021-10": {
+      "cases": 0,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2021-11": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2021-12": {
+      "cases": 0,
+      "cases_12mo": 1,
+      "countries_12mo": 1,
+      "provisional": false
+    },
+    "2022-01": {
+      "cases": 1,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2022-02": {
+      "cases": 0,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2022-03": {
+      "cases": 0,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2022-04": {
+      "cases": 1,
+      "cases_12mo": 3,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2022-05": {
+      "cases": 0,
+      "cases_12mo": 3,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2022-06": {
+      "cases": 0,
+      "cases_12mo": 3,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2022-07": {
+      "cases": 0,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2022-08": {
+      "cases": 0,
+      "cases_12mo": 2,
+      "countries_12mo": 2,
+      "provisional": false
+    },
+    "2022-09": {
+      "cases": 1,
+      "cases_12mo": 3,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2022-10": {
+      "cases": 3,
+      "cases_12mo": 6,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2022-11": {
+      "cases": 0,
+      "cases_12mo": 6,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2022-12": {
+      "cases": 1,
+      "cases_12mo": 7,
+      "countries_12mo": 6,
+      "provisional": false
+    },
+    "2023-01": {
+      "cases": 1,
+      "cases_12mo": 7,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2023-02": {
+      "cases": 2,
+      "cases_12mo": 9,
+      "countries_12mo": 6,
+      "provisional": false
+    },
+    "2023-03": {
+      "cases": 1,
+      "cases_12mo": 10,
+      "countries_12mo": 7,
+      "provisional": false
+    },
+    "2023-04": {
+      "cases": 0,
+      "cases_12mo": 9,
+      "countries_12mo": 6,
+      "provisional": false
+    },
+    "2023-05": {
+      "cases": 2,
+      "cases_12mo": 11,
+      "countries_12mo": 7,
+      "provisional": false
+    },
+    "2023-06": {
+      "cases": 0,
+      "cases_12mo": 11,
+      "countries_12mo": 7,
+      "provisional": false
+    },
+    "2023-07": {
+      "cases": 2,
+      "cases_12mo": 13,
+      "countries_12mo": 7,
+      "provisional": false
+    },
+    "2023-08": {
+      "cases": 0,
+      "cases_12mo": 13,
+      "countries_12mo": 7,
+      "provisional": false
+    },
+    "2023-09": {
+      "cases": 0,
+      "cases_12mo": 12,
+      "countries_12mo": 7,
+      "provisional": false
+    },
+    "2023-10": {
+      "cases": 2,
+      "cases_12mo": 11,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2023-11": {
+      "cases": 2,
+      "cases_12mo": 13,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2023-12": {
+      "cases": 0,
+      "cases_12mo": 12,
+      "countries_12mo": 4,
+      "provisional": false
+    },
+    "2024-01": {
+      "cases": 2,
+      "cases_12mo": 13,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2024-02": {
+      "cases": 3,
+      "cases_12mo": 14,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2024-03": {
+      "cases": 1,
+      "cases_12mo": 14,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2024-04": {
+      "cases": 1,
+      "cases_12mo": 15,
+      "countries_12mo": 4,
+      "provisional": false
+    },
+    "2024-05": {
+      "cases": 4,
+      "cases_12mo": 17,
+      "countries_12mo": 6,
+      "provisional": false
+    },
+    "2024-06": {
+      "cases": 0,
+      "cases_12mo": 17,
+      "countries_12mo": 6,
+      "provisional": false
+    },
+    "2024-07": {
+      "cases": 13,
+      "cases_12mo": 28,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2024-08": {
+      "cases": 2,
+      "cases_12mo": 30,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2024-09": {
+      "cases": 1,
+      "cases_12mo": 31,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2024-10": {
+      "cases": 30,
+      "cases_12mo": 59,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2024-11": {
+      "cases": 14,
+      "cases_12mo": 71,
+      "countries_12mo": 6,
+      "provisional": false
+    },
+    "2024-12": {
+      "cases": 11,
+      "cases_12mo": 82,
+      "countries_12mo": 6,
+      "provisional": false
+    },
+    "2025-01": {
+      "cases": 3,
+      "cases_12mo": 83,
+      "countries_12mo": 8,
+      "provisional": false
+    },
+    "2025-02": {
+      "cases": 4,
+      "cases_12mo": 84,
+      "countries_12mo": 8,
+      "provisional": false
+    },
+    "2025-03": {
+      "cases": 3,
+      "cases_12mo": 86,
+      "countries_12mo": 9,
+      "provisional": false
+    },
+    "2025-04": {
+      "cases": 3,
+      "cases_12mo": 88,
+      "countries_12mo": 10,
+      "provisional": false
+    },
+    "2025-05": {
+      "cases": 3,
+      "cases_12mo": 87,
+      "countries_12mo": 9,
+      "provisional": false
+    },
+    "2025-06": {
+      "cases": 7,
+      "cases_12mo": 94,
+      "countries_12mo": 9,
+      "provisional": false
+    },
+    "2025-07": {
+      "cases": 4,
+      "cases_12mo": 85,
+      "countries_12mo": 9,
+      "provisional": false
+    },
+    "2025-08": {
+      "cases": 0,
+      "cases_12mo": 83,
+      "countries_12mo": 9,
+      "provisional": false
+    },
+    "2025-09": {
+      "cases": 2,
+      "cases_12mo": 84,
+      "countries_12mo": 9,
+      "provisional": false
+    },
+    "2025-10": {
+      "cases": 1,
+      "cases_12mo": 55,
+      "countries_12mo": 9,
+      "provisional": false
+    },
+    "2025-11": {
+      "cases": 1,
+      "cases_12mo": 42,
+      "countries_12mo": 8,
+      "provisional": false
+    },
+    "2025-12": {
+      "cases": 0,
+      "cases_12mo": 31,
+      "countries_12mo": 8,
+      "provisional": false
+    },
+    "2026-01": {
+      "cases": 1,
+      "cases_12mo": 29,
+      "countries_12mo": 7,
+      "provisional": false
+    },
+    "2026-02": {
+      "cases": 1,
+      "cases_12mo": 26,
+      "countries_12mo": 6,
+      "provisional": false
+    },
+    "2026-03": {
+      "cases": 1,
+      "cases_12mo": 24,
+      "countries_12mo": 5,
+      "provisional": false
+    },
+    "2026-04": {
+      "cases": 3,
+      "cases_12mo": 24,
+      "countries_12mo": 3,
+      "provisional": false
+    },
+    "2026-05": {
+      "cases": 1,
+      "cases_12mo": 22,
+      "countries_12mo": 3,
+      "provisional": true
+    },
+    "2026-06": {
+      "cases": 0,
+      "cases_12mo": 15,
+      "countries_12mo": 3,
+      "provisional": true
+    },
+    "2026-07": {
+      "cases": 2,
+      "cases_12mo": 13,
+      "countries_12mo": 3,
+      "provisional": true
+    }
+  }
+}

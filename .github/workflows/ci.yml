@@ -1,0 +1,85 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # check_publishable.py reads history for frozen sources
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+
+      - run: pip install -r requirements.txt
+
+      # Method files are the instrument — a YAML typo silently changing a
+      # weight is the failure mode this guards against.
+      - name: Validate method files parse
+        run: |
+          python -c "
+          import yaml, pathlib, sys
+          for p in sorted(pathlib.Path('method').rglob('*.yml')):
+              yaml.safe_load(p.read_text()); print('ok', p)
+          "
+
+      # Proves the scorer runs end to end. EXAMPLE.yml is synthetic and the
+      # scorer says so in its own output.
+      - name: Scorer smoke test
+        run: python tools/score.py --month EXAMPLE
+
+      # An untriaged indicator is one that silently stops being collected.
+      - name: Source triage coverage
+        run: python tools/check_sources.py
+
+      # Calibration is the rubric's test suite. If a rubric change makes the
+      # instrument say the Cuban Missile Crisis was a quiet month, that is a
+      # build failure, not a judgement call.
+      - name: Calibration sanity checks
+        run: python tools/calibrate.py --check
+
+      # Hand-kept event logs have no ingest handler checking their shape, so
+      # this is that check. A typo in a GAO finding fails the build.
+      - name: Hand-kept event logs
+        run: python tools/check_events.py
+
+      # The generated series must not contradict its own hand-scored anchors.
+      - name: Dial series consistency
+        run: python tools/score_series.py --check
+
+      # Things that must never be committed, even to a private repo: key
+      # files, passwords or tokens in text, keys inside archived URLs, files
+      # too big for GitHub, unexpected email addresses, and archived data from
+      # a source nobody has made a redistribution decision about
+      # (data/reference/redistribution.yml).
+      - name: Nothing that must not be published
+        run: python tools/check_publishable.py
+
+  # A second, independent secret scanner (gitleaks) over the commits in each
+  # push or pull request, so a key committed and deleted in the same PR still
+  # fails. go-public.yml runs it over the whole history.
+  secret-scan:
+    runs-on: ubuntu-latest
+    # gitleaks lists the PR's commits through the API, which needs this.
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # No deploy job. Nothing is published while the repo is private and the
+  # method is uncalibrated.

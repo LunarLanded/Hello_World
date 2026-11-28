@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# SYNTHETIC — NOT A READING. Invented numbers, present only to exercise
+# tools/score.py and to show the file format. See data/README.md.
+# ---------------------------------------------------------------------------
+month: "EXAMPLE"
+method_version: "0.1"
+synthetic: true
+
+dials:
+  nuclear:
+    score: 10
+    band: [0, 19]
+    rationale: SYNTHETIC — ascending test pattern, not an assessment.
+    evidence: []
+  climate:
+    score: 25
+    band: [20, 39]
+    rationale: SYNTHETIC — ascending test pattern, not an assessment.
+    evidence: []
+  biological:
+    score: 35
+    band: [20, 39]
+    rationale: SYNTHETIC — ascending test pattern, not an assessment.
+    evidence: []
+  ai_shock:
+    score: 45
+    band: [40, 59]
+    rationale: SYNTHETIC — ascending test pattern, not an assessment.
+    evidence: []
+  democratic_integrity:
+    score: 55
+    band: [40, 59]
+    rationale: SYNTHETIC — ascending test pattern, not an assessment.
+    evidence: []
+  coordination:
+    score: 65
+    band: [60, 79]
+    rationale: SYNTHETIC — ascending test pattern, not an assessment.
+    evidence: []

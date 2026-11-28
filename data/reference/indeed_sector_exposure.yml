@@ -1,0 +1,195 @@
+# Which Indeed Hiring Lab sectors count as exposed to AI, and which least.
+#
+# Read by the `indeed_postings` handler in tools/ingest.py. The exposed and
+# least-exposed groups are NOT stored here: they are computed from this table
+# and the exposure file next to it, so nobody can move a sector between groups
+# without changing a job title or an occupation code in plain sight.
+#
+# The rule, fixed on 2026-10-04 before any postings figure was computed:
+#
+#   1. Each sector is represented by two job titles. Where Indeed's own
+#      sector-job-title-examples.csv lists the sector, its two titles are used
+#      as given. Six current sectors are missing from that file (it predates a
+#      renaming); their titles are chosen by analogy and marked `analogy`.
+#   2. Each title is matched to ONE O*NET-SOC occupation. A title that is a
+#      generic word ("technician", "analyst") takes the occupation the sector
+#      name points to; that is a judgement and the code is recorded so it can
+#      be argued with.
+#   3. A sector's exposure is the mean of its two occupations' scores in
+#      Eloundou, Manning, Mishkin & Rock (2023), "GPTs are GPTs", occupation
+#      level, column human_rating_beta (E1 + 0.5 x E2, rated by people).
+#      dv_rating_beta (the same measure rated by GPT-4) is the robustness run:
+#      the two disagree a great deal on some jobs (software developers 0.45
+#      against 0.87), and a finding that holds under only one of them is not
+#      a finding.
+#   4. Sectors are ranked; the top third are "exposed", the bottom third
+#      "least exposed" (15 each of 47; the middle 17 are not used). Ties break
+#      alphabetically.
+#
+# Source of the exposure file, committed alongside as
+# gpts_are_gpts_occ_level.csv:
+#   https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/occ_level.csv
+#   sha256 40c74f53de40aec91c0017d80690cbba915f83a8bb414bcf2f884692f1749acb
+#   fetched 2026-10-04
+#
+# What this cannot do: Indeed publishes no entry-level split, so this is all
+# postings in a sector, at every level. The rubric's indicator is
+# entry_level_postings_exposed; this is the nearest thing, and not it.
+
+exposure_file: data/reference/gpts_are_gpts_occ_level.csv
+exposure_sha256: 40c74f53de40aec91c0017d80690cbba915f83a8bb414bcf2f884692f1749acb
+primary_column: human_rating_beta
+robustness_column: dv_rating_beta
+
+sectors:
+  Accounting:
+    titles: [accountant, financial analyst]
+    onet: ["13-2011.00", "13-2051.00"]
+  Administrative Assistance:
+    titles: [administrative assistant, receptionist]
+    onet: ["43-6014.00", "43-4171.00"]
+  Architecture:
+    titles: [architect, interior designer]
+    onet: ["17-1011.00", "27-1025.00"]
+  Arts & Entertainment:
+    titles: [designer, artist]
+    onet: ["27-1024.00", "27-1013.00"]
+  Aviation:
+    titles: [pilot, aircraft mechanic]
+    analogy: not in Indeed's examples file
+    onet: ["53-2011.00", "49-3011.00"]
+  Banking & Finance:
+    titles: [risk manager, relationship banker]
+    onet: ["13-2054.00", "13-2072.00"]
+  Childcare:
+    titles: [preschool teacher, baby-sitter]
+    onet: ["25-2011.00", "39-9011.00"]
+  Civil Engineering:
+    titles: [civil engineer, environmental health and safety specialist]
+    onet: ["17-2051.00", "19-5011.00"]
+  Cleaning & Sanitation:
+    titles: [housekeeper, cleaner]
+    onet: ["37-2012.00", "37-2011.00"]
+  Community & Social Service:
+    titles: [case manager, social worker]
+    onet: ["21-1093.00", "21-1021.00"]
+  Construction:
+    titles: [laborer, equipment operator]
+    onet: ["47-2061.00", "47-2073.00"]
+  Customer Service:
+    titles: [customer service representative, front desk agent]
+    onet: ["43-4051.00", "43-4081.00"]
+  Data & Analytics:
+    titles: [business analyst, data scientist]
+    analogy: >
+      not in Indeed's examples file; takes one title each from the older
+      "Information Design & Documentation" and "Mathematics" sectors
+    onet: ["15-2051.01", "15-2051.00"]
+  Dental:
+    titles: [dental assistant, dental hygienist]
+    onet: ["31-9091.00", "29-1292.00"]
+  Driving:
+    titles: [truck driver, delivery driver]
+    onet: ["53-3032.00", "53-3033.00"]
+  Education & Instruction:
+    titles: [teacher, instructor]
+    onet: ["25-2021.00", "25-3021.00"]
+  Electrical Engineering:
+    titles: [electrical engineer, controls engineer]
+    onet: ["17-2071.00", "17-2072.00"]
+  Food Preparation & Service:
+    titles: [cook, server]
+    onet: ["35-2014.00", "35-3031.00"]
+  Hospitality & Tourism:
+    titles: [porter, concierge]
+    onet: ["39-6011.00", "39-6012.00"]
+  Human Resources:
+    titles: [recruiter, human resources manager]
+    onet: ["13-1071.00", "11-3121.00"]
+  IT Infrastructure, Operations & Support:
+    titles: [systems administrator, help desk]
+    analogy: >
+      not in Indeed's examples file; the older "IT Operations & Helpdesk"
+      sector, whose "it manager" title has no single occupation
+    onet: ["15-1244.00", "15-1232.00"]
+  IT Systems & Solutions:
+    titles: [systems analyst, solutions architect]
+    analogy: not in Indeed's examples file
+    onet: ["15-1211.00", "15-1299.08"]
+  Industrial Engineering:
+    titles: [system engineer, process engineer]
+    onet: ["15-1299.08", "17-2112.00"]
+  Installation & Maintenance:
+    titles: [technician, maintenance technician]
+    onet: ["49-9071.00", "49-9071.00"]
+  Insurance:
+    titles: [insurance agent, underwriter]
+    onet: ["41-3021.00", "13-2053.00"]
+  Legal:
+    titles: [compliance officer, legal assistant]
+    onet: ["13-1041.00", "23-2011.00"]
+  Loading & Stocking:
+    titles: [warehouse worker, forklift operator]
+    onet: ["53-7062.00", "53-7051.00"]
+  Logistic Support:
+    titles: [supply chain specialist, dispatcher]
+    onet: ["13-1081.00", "43-5032.00"]
+  Management:
+    titles: [shift manager, general manager]
+    onet: ["35-1012.00", "11-1021.00"]
+  Marketing:
+    titles: [marketing manager, digital marketer]
+    onet: ["11-2021.00", "13-1161.00"]
+  Mechanical Engineering:
+    titles: [mechanical engineer, mechanical technician]
+    analogy: not in Indeed's examples file
+    onet: ["17-2141.00", "17-3027.00"]
+  Media & Communications:
+    titles: [photographer, writer]
+    onet: ["27-4021.00", "27-3043.00"]
+  Medical Information:
+    titles: [patient services representative, coding specialist]
+    onet: ["43-6013.00", "29-2072.00"]
+  Medical Technician:
+    titles: [medical assistant, patient care technician]
+    onet: ["31-9092.00", "31-1131.00"]
+  Nursing:
+    titles: [registered nurse, licensed practical nurse]
+    onet: ["29-1141.00", "29-2061.00"]
+  Personal Care & Home Health:
+    titles: [caregiver, support worker]
+    onet: ["31-1122.00", "31-1121.00"]
+  Pharmacy:
+    titles: [pharmacy technician, pharmacist]
+    onet: ["29-2052.00", "29-1051.00"]
+  Physicians & Surgeons:
+    titles: [optometrist, physician]
+    onet: ["29-1041.00", "29-1215.00"]
+  Production & Manufacturing:
+    titles: [machine operator, assembler]
+    onet: ["51-4031.00", "51-2092.00"]
+  Project Management:
+    titles: [project manager, program manager]
+    onet: ["13-1082.00", "13-1082.00"]
+  Retail:
+    titles: [retail sales associate, cashier]
+    onet: ["41-2031.00", "41-2011.00"]
+  Sales:
+    titles: [sales associate, sales representative]
+    onet: ["41-2031.00", "41-4012.00"]
+  Scientific Research & Development:
+    titles: [scientist, laboratory assistant]
+    onet: ["19-2031.00", "19-4021.00"]
+  Security & Public Safety:
+    titles: [security officer, security guard]
+    onet: ["33-9032.00", "33-9032.00"]
+  Social Science:
+    titles: [economist, psychologist]
+    analogy: not in Indeed's examples file
+    onet: ["19-3011.00", "19-3033.00"]
+  Software Development:
+    titles: [software engineer, full stack developer]
+    onet: ["15-1252.00", "15-1254.00"]
+  Therapy:
+    titles: [physical therapist, occupational therapist]
+    onet: ["29-1123.00", "29-1122.00"]

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 212" width="260" height="212" role="img" aria-label="Hello_World — 2026-11: 63.5 (no reading for previous month)">
+<title>Hello_World — 2026-11: 63.5 (no reading for previous month)</title>
+<rect x="0" y="0" width="260" height="212" rx="8" fill="#17181a" stroke="#34302a"/>
+<g>
+<circle cx="130.0" cy="86" r="54" fill="none" stroke="#2c2f30" stroke-width="11"/>
+<path d="M 130.00 32.00 A 54 54 0 1 1 89.49 121.71" fill="none" stroke="#d3a34e" stroke-width="11" stroke-linecap="round"/>
+<line x1="130.00" y1="86.00" x2="90.99" y2="120.39" stroke="#d3a34e" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="130.0" cy="86" r="4.5" fill="#d3a34e"/>
+<line x1="130.00" y1="24.00" x2="130.00" y2="29.00" stroke="#6d6a61" stroke-width="1.4"/>
+<line x1="192.00" y1="86.00" x2="187.00" y2="86.00" stroke="#6d6a61" stroke-width="1.4"/>
+<line x1="130.00" y1="148.00" x2="130.00" y2="143.00" stroke="#6d6a61" stroke-width="1.4"/>
+<line x1="68.00" y1="86.00" x2="73.00" y2="86.00" stroke="#6d6a61" stroke-width="1.4"/>
+<text x="119.42" y="10.74" text-anchor="end" font-family="'IBM Plex Mono', 'Courier New', monospace" font-size="9" letter-spacing="0.08em" fill="#6d6a61">NOON</text>
+<text x="140.58" y="10.74" text-anchor="start" font-family="'IBM Plex Mono', 'Courier New', monospace" font-size="9" letter-spacing="0.08em" fill="#6d6a61">MIDNIGHT</text>
+<text x="130.00" y="94.00" text-anchor="middle" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-weight="600" font-size="34" fill="#d3a34e">63.5</text>
+<text x="130.00" y="112.00" text-anchor="middle" font-family="'IBM Plex Mono', 'Courier New', monospace" font-size="9" letter-spacing="0.1em" fill="#a19c8f">HEADLINE</text>
+<text x="130.00" y="172.00" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, Helvetica, Arial, sans-serif" font-size="12" fill="#ece7db">no reading for previous month</text>
+</g>
+<text x="130" y="198" text-anchor="middle" font-family="'IBM Plex Mono', 'Courier New', monospace" font-size="9" letter-spacing="0.06em" fill="#6d6a61">HELLO_WORLD · v0.1</text>
+</svg>

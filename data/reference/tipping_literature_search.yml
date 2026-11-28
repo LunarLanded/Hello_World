@@ -1,0 +1,89 @@
+# Which papers the tipping-element literature log has to read.
+#
+# Read by tools/tipping_search.py for the rubric indicator
+# tipping_element_warnings (climate). The log it feeds is
+# data/events/tipping_literature.yml.
+#
+# The rule, fixed on 2026-10-05 before any paper was read or sorted:
+#
+#   A paper is a candidate when it is a journal article in one of the
+#   `journals` below, published on or after `from`, and its title (as
+#   Crossref holds it) matches an element's `title_any` AND the shared
+#   `signal_any`. Matching is case-insensitive, on whole words (a term may
+#   end in * to match any ending). Hyphens and spaces inside a term match
+#   each other.
+#
+#   Every candidate is then read and put in the log, either as an entry or
+#   as excluded with a reason. Nothing outside the rule is added by hand:
+#   a paper the rule misses is reported as a miss, and the fix is a new
+#   dated version of this file, never a quiet edit.
+#
+# Why these journals: they are where the observation-based tipping papers
+# the rubric's bands rely on were published, and every one is fully
+# deposited in Crossref. Europe PMC was tried first and dropped: it does not
+# index Nature Climate Change or the AGU journals, which hold several of the
+# field's main papers. The cost is stated: papers in journals not listed
+# (Journal of Climate, Climate Dynamics, Biogeosciences, Earth System Science
+# Data, ...) are not here.
+#
+# Why titles and not abstracts: Crossref holds abstracts for some publishers
+# only, so an abstract rule would read different journals differently.
+# A paper about tipping that never says so in its title is missed; that is
+# the price of a rule anyone can rerun.
+
+version: 1
+fixed: 2026-10-05
+from: "2015-01-01"
+
+journals:
+  - {name: Nature, issn: "1476-4687"}
+  - {name: Science, issn: "1095-9203"}
+  - {name: Proceedings of the National Academy of Sciences, issn: "1091-6490"}
+  - {name: Nature Climate Change, issn: "1758-6798"}
+  - {name: Nature Geoscience, issn: "1752-0908"}
+  - {name: Nature Communications, issn: "2041-1723"}
+  - {name: Science Advances, issn: "2375-2548"}
+  - {name: Communications Earth & Environment, issn: "2662-4435"}
+  - {name: Geophysical Research Letters, issn: "1944-8007"}
+  - {name: Earth System Dynamics, issn: "2190-4987"}
+  - {name: The Cryosphere, issn: "1994-0424"}
+
+# The rubric's own note on the indicator: "AMOC proxies; WAIS/Greenland
+# mass balance; Amazon sink status". Four elements, no others.
+elements:
+  amoc:
+    title_any: [AMOC, overturning, Gulf Stream]
+  greenland_ice_sheet:
+    title_any: [Greenland]
+  west_antarctic_ice_sheet:
+    # Not "West Antarctic" alone: many papers on WAIS basins name only the
+    # glacier or say "Antarctic ice sheet". East Antarctic hits are read and
+    # excluded as other_element.
+    title_any: [Antarctic, Antarctica, Thwaites, Pine Island, Amundsen Sea, WAIS]
+  amazon:
+    title_any: [Amazon, Amazonia, Amazonian]
+
+signal_any:
+  - tipping
+  - early warning*
+  - critical
+  - resilien*
+  - stabilit*
+  - instabilit*
+  - unstable
+  - bistab*
+  - threshold*
+  - collapse*
+  - abrupt*
+  - irreversib*
+  - regime shift*
+  - hysteresis
+  - weaken*
+  - slowdown
+  - slowing
+  - decline*
+  - dieback
+  - savanna*
+  - carbon source
+  - carbon sink
+  - point of no return

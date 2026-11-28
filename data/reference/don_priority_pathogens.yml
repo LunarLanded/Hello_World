@@ -1,0 +1,74 @@
+# Which WHO Disease Outbreak News bulletins concern a pathogen with pandemic
+# or epidemic potential.
+#
+# Read by the `who_gho` handler and its backfill for the rubric indicator
+# pandemic_potential_outbreaks (biological).
+#
+# The rule, fixed on 2026-10-05 before any bulletin was counted:
+#
+#   A bulletin counts when its Title (as published by the DON feed) contains
+#   at least one term below. Matching is case-insensitive, on whole words (a
+#   term may end in * to match any ending). Hyphens and spaces inside a term
+#   match each other.
+#
+#   Nothing else decides it: no hand additions, no hand removals. Where the
+#   rule is wrong about a bulletin, that is reported in docs/series.md, and the
+#   fix is a new dated version of this file, never a quiet edit.
+#
+# Where the list comes from (two outside lists, not chosen by this project):
+#
+#   1. WHO's R&D Blueprint priority diseases, as listed on
+#      https://www.who.int/activities/prioritizing-diseases-for-research-and-development-in-emergency-contexts
+#      (read 2026-10-05): COVID-19; Crimean-Congo haemorrhagic fever; Ebola
+#      and Marburg virus disease; Lassa fever; MERS-CoV and SARS; Nipah and
+#      henipaviral diseases; Rift Valley fever; Zika; "Disease X".
+#   2. The diseases the International Health Regulations (2005), Annex 2,
+#      make notifiable in every case, less wild poliovirus: smallpox, SARS,
+#      and human influenza caused by a new subtype. WHO's R&D list leaves
+#      influenza out because influenza has its own WHO programme, not
+#      because it lacks pandemic potential.
+#
+# Choices a hostile analyst should know were made, and why:
+#   - Influenza is matched on the word alone. DON does not publish routine
+#     seasonal influenza; it reports influenza when the subtype is new or the
+#     event unusual, which is the Annex 2 category. Any seasonal bulletin the
+#     word catches is reported, not removed.
+#   - "Disease X" is read literally, as a bulletin about an illness whose
+#     cause is not yet known. Most such clusters turn out to be something
+#     ordinary; the first COVID bulletin was one of them.
+#   - Left out because neither list names them: mpox (a PHEIC twice, in 2022
+#     and 2024), cholera, dengue, yellow fever, chikungunya, plague,
+#     diphtheria, measles, poliovirus. Adding any is a new dated version.
+
+version: 2026-10-05
+fields: [Title]
+
+terms:
+  # WHO R&D Blueprint
+  - covid*
+  - coronavirus*
+  - sars
+  - sars-cov*
+  - mers
+  - mers-cov
+  - middle east respiratory
+  - crimean-congo
+  - cchf
+  - ebola*
+  - marburg*
+  - lassa*
+  - nipah*
+  - henipavir*
+  - hendra*
+  - rift valley
+  - zika*
+  # "Disease X": cause not yet known
+  - unknown cause*
+  - unknown aetiology
+  - unknown etiology
+  - unknown origin
+  - undiagnosed
+  - unexplained
+  # IHR Annex 2, always notifiable
+  - influenza*
+  - smallpox

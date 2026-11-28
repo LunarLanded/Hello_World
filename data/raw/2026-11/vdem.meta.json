@@ -1,0 +1,11 @@
+{
+  "source_id": "vdem",
+  "url": "https://raw.githubusercontent.com/vdeminstitute/vdemdata/f4dd26922e658442524dfd954bf14f7ebe622d5d/data/vdem.RData",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-11-19T08:33:53+00:00",
+  "sha256": "ad484e4616bb1fa90cfb6d3486495abb1189ccab22c2cb267d687c60ac7673fb",
+  "bytes": 847626,
+  "stored": "gzip; sha256 and bytes are of the uncompressed body",
+  "handler_version": "1"
+}

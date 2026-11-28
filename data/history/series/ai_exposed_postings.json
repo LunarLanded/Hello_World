@@ -1,0 +1,754 @@
+{
+  "source_id": "indeed_postings",
+  "metric": "ai_exposed_postings",
+  "unit": "Indeed postings index (100 = 2020-02-01), sectors most and least exposed to AI; gap = exposed / least x 100; _gpt4 = groups from GPT-4 exposure ratings",
+  "dial": "ai_shock",
+  "url": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/job_postings_by_sector_US.csv",
+  "sha256": "aff050a6983bc8d31619f69c3e36f03bc7f3bf7cea56f1a8ae25bee097e001a5",
+  "fetched_at": "2026-11-19T09:06:04+00:00",
+  "points": 82,
+  "provisional_points": 1,
+  "provisional_note": "a month with fewer days than the calendar month is provisional. Separately, Indeed re-estimates seasonal factors and revises its history (it did so in November 2024), so an old copy of this series is not comparable with a new one; the archived raw file is the record",
+  "series": {
+    "2020-02": {
+      "exposed": 99.94,
+      "least_exposed": 99.75,
+      "gap": 100.19,
+      "exposed_gpt4": 100.04,
+      "least_exposed_gpt4": 99.6,
+      "gap_gpt4": 100.44,
+      "software_development": 99.65
+    },
+    "2020-03": {
+      "exposed": 95.38,
+      "least_exposed": 94.27,
+      "gap": 101.17,
+      "exposed_gpt4": 95.84,
+      "least_exposed_gpt4": 93.56,
+      "gap_gpt4": 102.43,
+      "software_development": 98.22
+    },
+    "2020-04": {
+      "exposed": 64.67,
+      "least_exposed": 66.05,
+      "gap": 97.91,
+      "exposed_gpt4": 66.49,
+      "least_exposed_gpt4": 64.09,
+      "gap_gpt4": 103.74,
+      "software_development": 77.42
+    },
+    "2020-05": {
+      "exposed": 55.78,
+      "least_exposed": 63.86,
+      "gap": 87.35,
+      "exposed_gpt4": 57.53,
+      "least_exposed_gpt4": 61.05,
+      "gap_gpt4": 94.23,
+      "software_development": 66.55
+    },
+    "2020-06": {
+      "exposed": 59.64,
+      "least_exposed": 75.18,
+      "gap": 79.32,
+      "exposed_gpt4": 60.41,
+      "least_exposed_gpt4": 72.33,
+      "gap_gpt4": 83.51,
+      "software_development": 65.25
+    },
+    "2020-07": {
+      "exposed": 66.76,
+      "least_exposed": 85.4,
+      "gap": 78.17,
+      "exposed_gpt4": 66.57,
+      "least_exposed_gpt4": 82.94,
+      "gap_gpt4": 80.26,
+      "software_development": 67.34
+    },
+    "2020-08": {
+      "exposed": 71.58,
+      "least_exposed": 91.12,
+      "gap": 78.56,
+      "exposed_gpt4": 70.58,
+      "least_exposed_gpt4": 89.56,
+      "gap_gpt4": 78.81,
+      "software_development": 70.07
+    },
+    "2020-09": {
+      "exposed": 76.48,
+      "least_exposed": 95.8,
+      "gap": 79.83,
+      "exposed_gpt4": 74.95,
+      "least_exposed_gpt4": 94.31,
+      "gap_gpt4": 79.47,
+      "software_development": 72.94
+    },
+    "2020-10": {
+      "exposed": 81.11,
+      "least_exposed": 100.14,
+      "gap": 81.0,
+      "exposed_gpt4": 79.55,
+      "least_exposed_gpt4": 98.55,
+      "gap_gpt4": 80.72,
+      "software_development": 77.79
+    },
+    "2020-11": {
+      "exposed": 85.79,
+      "least_exposed": 102.21,
+      "gap": 83.94,
+      "exposed_gpt4": 84.22,
+      "least_exposed_gpt4": 100.78,
+      "gap_gpt4": 83.57,
+      "software_development": 83.62
+    },
+    "2020-12": {
+      "exposed": 89.41,
+      "least_exposed": 101.55,
+      "gap": 88.05,
+      "exposed_gpt4": 88.3,
+      "least_exposed_gpt4": 100.16,
+      "gap_gpt4": 88.16,
+      "software_development": 89.98
+    },
+    "2021-01": {
+      "exposed": 92.54,
+      "least_exposed": 105.73,
+      "gap": 87.53,
+      "exposed_gpt4": 91.66,
+      "least_exposed_gpt4": 104.42,
+      "gap_gpt4": 87.78,
+      "software_development": 93.43
+    },
+    "2021-02": {
+      "exposed": 100.42,
+      "least_exposed": 112.77,
+      "gap": 89.05,
+      "exposed_gpt4": 99.42,
+      "least_exposed_gpt4": 111.39,
+      "gap_gpt4": 89.26,
+      "software_development": 102.64
+    },
+    "2021-03": {
+      "exposed": 108.8,
+      "least_exposed": 120.11,
+      "gap": 90.58,
+      "exposed_gpt4": 107.65,
+      "least_exposed_gpt4": 119.15,
+      "gap_gpt4": 90.35,
+      "software_development": 112.25
+    },
+    "2021-04": {
+      "exposed": 118.87,
+      "least_exposed": 132.51,
+      "gap": 89.7,
+      "exposed_gpt4": 116.87,
+      "least_exposed_gpt4": 132.0,
+      "gap_gpt4": 88.54,
+      "software_development": 120.42
+    },
+    "2021-05": {
+      "exposed": 127.7,
+      "least_exposed": 139.49,
+      "gap": 91.55,
+      "exposed_gpt4": 125.66,
+      "least_exposed_gpt4": 139.62,
+      "gap_gpt4": 90.0,
+      "software_development": 131.33
+    },
+    "2021-06": {
+      "exposed": 134.56,
+      "least_exposed": 144.0,
+      "gap": 93.44,
+      "exposed_gpt4": 132.56,
+      "least_exposed_gpt4": 144.13,
+      "gap_gpt4": 91.97,
+      "software_development": 137.52
+    },
+    "2021-07": {
+      "exposed": 141.03,
+      "least_exposed": 148.11,
+      "gap": 95.22,
+      "exposed_gpt4": 139.85,
+      "least_exposed_gpt4": 148.35,
+      "gap_gpt4": 94.27,
+      "software_development": 145.72
+    },
+    "2021-08": {
+      "exposed": 146.5,
+      "least_exposed": 146.85,
+      "gap": 99.76,
+      "exposed_gpt4": 146.57,
+      "least_exposed_gpt4": 147.14,
+      "gap_gpt4": 99.62,
+      "software_development": 158.2
+    },
+    "2021-09": {
+      "exposed": 154.48,
+      "least_exposed": 150.98,
+      "gap": 102.32,
+      "exposed_gpt4": 155.76,
+      "least_exposed_gpt4": 151.06,
+      "gap_gpt4": 103.11,
+      "software_development": 173.61
+    },
+    "2021-10": {
+      "exposed": 161.06,
+      "least_exposed": 154.64,
+      "gap": 104.15,
+      "exposed_gpt4": 163.44,
+      "least_exposed_gpt4": 154.55,
+      "gap_gpt4": 105.75,
+      "software_development": 186.3
+    },
+    "2021-11": {
+      "exposed": 170.25,
+      "least_exposed": 158.94,
+      "gap": 107.12,
+      "exposed_gpt4": 173.29,
+      "least_exposed_gpt4": 158.63,
+      "gap_gpt4": 109.25,
+      "software_development": 202.46
+    },
+    "2021-12": {
+      "exposed": 177.08,
+      "least_exposed": 161.78,
+      "gap": 109.45,
+      "exposed_gpt4": 180.92,
+      "least_exposed_gpt4": 161.81,
+      "gap_gpt4": 111.81,
+      "software_development": 213.83
+    },
+    "2022-01": {
+      "exposed": 176.0,
+      "least_exposed": 162.13,
+      "gap": 108.56,
+      "exposed_gpt4": 179.64,
+      "least_exposed_gpt4": 161.64,
+      "gap_gpt4": 111.14,
+      "software_development": 216.09
+    },
+    "2022-02": {
+      "exposed": 182.3,
+      "least_exposed": 164.01,
+      "gap": 111.15,
+      "exposed_gpt4": 187.1,
+      "least_exposed_gpt4": 162.77,
+      "gap_gpt4": 114.95,
+      "software_development": 229.17
+    },
+    "2022-03": {
+      "exposed": 184.23,
+      "least_exposed": 165.75,
+      "gap": 111.15,
+      "exposed_gpt4": 190.19,
+      "least_exposed_gpt4": 164.62,
+      "gap_gpt4": 115.53,
+      "software_development": 228.73
+    },
+    "2022-04": {
+      "exposed": 182.29,
+      "least_exposed": 165.78,
+      "gap": 109.96,
+      "exposed_gpt4": 189.04,
+      "least_exposed_gpt4": 165.1,
+      "gap_gpt4": 114.5,
+      "software_development": 224.77
+    },
+    "2022-05": {
+      "exposed": 181.46,
+      "least_exposed": 166.1,
+      "gap": 109.25,
+      "exposed_gpt4": 188.81,
+      "least_exposed_gpt4": 165.24,
+      "gap_gpt4": 114.26,
+      "software_development": 226.65
+    },
+    "2022-06": {
+      "exposed": 177.05,
+      "least_exposed": 165.41,
+      "gap": 107.04,
+      "exposed_gpt4": 184.42,
+      "least_exposed_gpt4": 164.26,
+      "gap_gpt4": 112.27,
+      "software_development": 217.88
+    },
+    "2022-07": {
+      "exposed": 170.53,
+      "least_exposed": 165.04,
+      "gap": 103.33,
+      "exposed_gpt4": 177.99,
+      "least_exposed_gpt4": 163.86,
+      "gap_gpt4": 108.63,
+      "software_development": 202.03
+    },
+    "2022-08": {
+      "exposed": 164.28,
+      "least_exposed": 163.44,
+      "gap": 100.51,
+      "exposed_gpt4": 171.31,
+      "least_exposed_gpt4": 162.98,
+      "gap_gpt4": 105.11,
+      "software_development": 187.35
+    },
+    "2022-09": {
+      "exposed": 158.78,
+      "least_exposed": 162.14,
+      "gap": 97.93,
+      "exposed_gpt4": 165.36,
+      "least_exposed_gpt4": 161.62,
+      "gap_gpt4": 102.31,
+      "software_development": 173.92
+    },
+    "2022-10": {
+      "exposed": 152.8,
+      "least_exposed": 161.92,
+      "gap": 94.37,
+      "exposed_gpt4": 159.74,
+      "least_exposed_gpt4": 161.72,
+      "gap_gpt4": 98.78,
+      "software_development": 160.7
+    },
+    "2022-11": {
+      "exposed": 146.85,
+      "least_exposed": 163.22,
+      "gap": 89.97,
+      "exposed_gpt4": 153.31,
+      "least_exposed_gpt4": 163.33,
+      "gap_gpt4": 93.87,
+      "software_development": 147.07
+    },
+    "2022-12": {
+      "exposed": 140.33,
+      "least_exposed": 161.37,
+      "gap": 86.96,
+      "exposed_gpt4": 146.51,
+      "least_exposed_gpt4": 161.55,
+      "gap_gpt4": 90.69,
+      "software_development": 135.25
+    },
+    "2023-01": {
+      "exposed": 134.69,
+      "least_exposed": 159.7,
+      "gap": 84.34,
+      "exposed_gpt4": 140.87,
+      "least_exposed_gpt4": 159.21,
+      "gap_gpt4": 88.48,
+      "software_development": 126.3
+    },
+    "2023-02": {
+      "exposed": 128.62,
+      "least_exposed": 156.72,
+      "gap": 82.07,
+      "exposed_gpt4": 134.86,
+      "least_exposed_gpt4": 156.09,
+      "gap_gpt4": 86.4,
+      "software_development": 114.14
+    },
+    "2023-03": {
+      "exposed": 123.57,
+      "least_exposed": 155.33,
+      "gap": 79.56,
+      "exposed_gpt4": 129.74,
+      "least_exposed_gpt4": 154.98,
+      "gap_gpt4": 83.71,
+      "software_development": 102.53
+    },
+    "2023-04": {
+      "exposed": 121.03,
+      "least_exposed": 155.44,
+      "gap": 77.87,
+      "exposed_gpt4": 126.58,
+      "least_exposed_gpt4": 155.25,
+      "gap_gpt4": 81.53,
+      "software_development": 98.15
+    },
+    "2023-05": {
+      "exposed": 117.52,
+      "least_exposed": 154.17,
+      "gap": 76.23,
+      "exposed_gpt4": 122.8,
+      "least_exposed_gpt4": 153.97,
+      "gap_gpt4": 79.76,
+      "software_development": 97.33
+    },
+    "2023-06": {
+      "exposed": 111.95,
+      "least_exposed": 151.52,
+      "gap": 73.88,
+      "exposed_gpt4": 117.12,
+      "least_exposed_gpt4": 151.18,
+      "gap_gpt4": 77.47,
+      "software_development": 86.93
+    },
+    "2023-07": {
+      "exposed": 109.1,
+      "least_exposed": 149.56,
+      "gap": 72.95,
+      "exposed_gpt4": 114.05,
+      "least_exposed_gpt4": 149.1,
+      "gap_gpt4": 76.49,
+      "software_development": 83.51
+    },
+    "2023-08": {
+      "exposed": 107.78,
+      "least_exposed": 149.82,
+      "gap": 71.94,
+      "exposed_gpt4": 112.45,
+      "least_exposed_gpt4": 149.21,
+      "gap_gpt4": 75.36,
+      "software_development": 79.39
+    },
+    "2023-09": {
+      "exposed": 106.6,
+      "least_exposed": 149.74,
+      "gap": 71.19,
+      "exposed_gpt4": 111.2,
+      "least_exposed_gpt4": 148.91,
+      "gap_gpt4": 74.68,
+      "software_development": 77.27
+    },
+    "2023-10": {
+      "exposed": 104.76,
+      "least_exposed": 147.29,
+      "gap": 71.13,
+      "exposed_gpt4": 109.52,
+      "least_exposed_gpt4": 146.6,
+      "gap_gpt4": 74.71,
+      "software_development": 75.13
+    },
+    "2023-11": {
+      "exposed": 102.51,
+      "least_exposed": 142.49,
+      "gap": 71.94,
+      "exposed_gpt4": 106.9,
+      "least_exposed_gpt4": 141.91,
+      "gap_gpt4": 75.33,
+      "software_development": 72.98
+    },
+    "2023-12": {
+      "exposed": 101.06,
+      "least_exposed": 138.99,
+      "gap": 72.71,
+      "exposed_gpt4": 105.09,
+      "least_exposed_gpt4": 138.29,
+      "gap_gpt4": 75.99,
+      "software_development": 72.48
+    },
+    "2024-01": {
+      "exposed": 99.48,
+      "least_exposed": 136.54,
+      "gap": 72.86,
+      "exposed_gpt4": 103.62,
+      "least_exposed_gpt4": 135.92,
+      "gap_gpt4": 76.23,
+      "software_development": 71.81
+    },
+    "2024-02": {
+      "exposed": 98.42,
+      "least_exposed": 135.69,
+      "gap": 72.54,
+      "exposed_gpt4": 102.97,
+      "least_exposed_gpt4": 134.82,
+      "gap_gpt4": 76.38,
+      "software_development": 71.11
+    },
+    "2024-03": {
+      "exposed": 98.07,
+      "least_exposed": 135.75,
+      "gap": 72.24,
+      "exposed_gpt4": 102.28,
+      "least_exposed_gpt4": 135.23,
+      "gap_gpt4": 75.64,
+      "software_development": 70.76
+    },
+    "2024-04": {
+      "exposed": 97.47,
+      "least_exposed": 134.07,
+      "gap": 72.7,
+      "exposed_gpt4": 101.3,
+      "least_exposed_gpt4": 133.94,
+      "gap_gpt4": 75.63,
+      "software_development": 70.37
+    },
+    "2024-05": {
+      "exposed": 96.01,
+      "least_exposed": 131.23,
+      "gap": 73.16,
+      "exposed_gpt4": 99.67,
+      "least_exposed_gpt4": 130.95,
+      "gap_gpt4": 76.11,
+      "software_development": 69.13
+    },
+    "2024-06": {
+      "exposed": 95.6,
+      "least_exposed": 129.89,
+      "gap": 73.6,
+      "exposed_gpt4": 99.2,
+      "least_exposed_gpt4": 129.35,
+      "gap_gpt4": 76.7,
+      "software_development": 69.88
+    },
+    "2024-07": {
+      "exposed": 95.18,
+      "least_exposed": 128.83,
+      "gap": 73.88,
+      "exposed_gpt4": 98.34,
+      "least_exposed_gpt4": 128.13,
+      "gap_gpt4": 76.75,
+      "software_development": 70.11
+    },
+    "2024-08": {
+      "exposed": 94.49,
+      "least_exposed": 127.14,
+      "gap": 74.32,
+      "exposed_gpt4": 97.6,
+      "least_exposed_gpt4": 126.74,
+      "gap_gpt4": 77.01,
+      "software_development": 68.44
+    },
+    "2024-09": {
+      "exposed": 94.72,
+      "least_exposed": 126.24,
+      "gap": 75.03,
+      "exposed_gpt4": 97.73,
+      "least_exposed_gpt4": 125.87,
+      "gap_gpt4": 77.64,
+      "software_development": 69.38
+    },
+    "2024-10": {
+      "exposed": 92.58,
+      "least_exposed": 123.23,
+      "gap": 75.12,
+      "exposed_gpt4": 95.6,
+      "least_exposed_gpt4": 122.73,
+      "gap_gpt4": 77.89,
+      "software_development": 68.65
+    },
+    "2024-11": {
+      "exposed": 92.57,
+      "least_exposed": 122.56,
+      "gap": 75.53,
+      "exposed_gpt4": 95.15,
+      "least_exposed_gpt4": 121.97,
+      "gap_gpt4": 78.01,
+      "software_development": 67.31
+    },
+    "2024-12": {
+      "exposed": 93.03,
+      "least_exposed": 124.39,
+      "gap": 74.78,
+      "exposed_gpt4": 95.45,
+      "least_exposed_gpt4": 123.38,
+      "gap_gpt4": 77.37,
+      "software_development": 67.42
+    },
+    "2025-01": {
+      "exposed": 93.04,
+      "least_exposed": 124.3,
+      "gap": 74.85,
+      "exposed_gpt4": 95.29,
+      "least_exposed_gpt4": 123.09,
+      "gap_gpt4": 77.41,
+      "software_development": 67.46
+    },
+    "2025-02": {
+      "exposed": 91.15,
+      "least_exposed": 124.14,
+      "gap": 73.43,
+      "exposed_gpt4": 93.15,
+      "least_exposed_gpt4": 122.53,
+      "gap_gpt4": 76.02,
+      "software_development": 64.85
+    },
+    "2025-03": {
+      "exposed": 88.92,
+      "least_exposed": 121.59,
+      "gap": 73.13,
+      "exposed_gpt4": 90.8,
+      "least_exposed_gpt4": 120.02,
+      "gap_gpt4": 75.66,
+      "software_development": 62.3
+    },
+    "2025-04": {
+      "exposed": 87.87,
+      "least_exposed": 119.06,
+      "gap": 73.8,
+      "exposed_gpt4": 89.5,
+      "least_exposed_gpt4": 117.59,
+      "gap_gpt4": 76.11,
+      "software_development": 63.53
+    },
+    "2025-05": {
+      "exposed": 86.2,
+      "least_exposed": 118.62,
+      "gap": 72.67,
+      "exposed_gpt4": 87.52,
+      "least_exposed_gpt4": 117.14,
+      "gap_gpt4": 74.71,
+      "software_development": 62.67
+    },
+    "2025-06": {
+      "exposed": 87.21,
+      "least_exposed": 118.11,
+      "gap": 73.84,
+      "exposed_gpt4": 88.6,
+      "least_exposed_gpt4": 116.85,
+      "gap_gpt4": 75.83,
+      "software_development": 65.36
+    },
+    "2025-07": {
+      "exposed": 87.01,
+      "least_exposed": 117.23,
+      "gap": 74.22,
+      "exposed_gpt4": 88.54,
+      "least_exposed_gpt4": 116.61,
+      "gap_gpt4": 75.93,
+      "software_development": 65.44
+    },
+    "2025-08": {
+      "exposed": 87.53,
+      "least_exposed": 117.13,
+      "gap": 74.73,
+      "exposed_gpt4": 88.63,
+      "least_exposed_gpt4": 116.51,
+      "gap_gpt4": 76.07,
+      "software_development": 66.12
+    },
+    "2025-09": {
+      "exposed": 86.97,
+      "least_exposed": 116.01,
+      "gap": 74.97,
+      "exposed_gpt4": 87.87,
+      "least_exposed_gpt4": 115.61,
+      "gap_gpt4": 76.0,
+      "software_development": 64.75
+    },
+    "2025-10": {
+      "exposed": 86.47,
+      "least_exposed": 114.77,
+      "gap": 75.35,
+      "exposed_gpt4": 87.49,
+      "least_exposed_gpt4": 114.55,
+      "gap_gpt4": 76.37,
+      "software_development": 64.92
+    },
+    "2025-11": {
+      "exposed": 86.94,
+      "least_exposed": 114.77,
+      "gap": 75.75,
+      "exposed_gpt4": 88.02,
+      "least_exposed_gpt4": 114.77,
+      "gap_gpt4": 76.69,
+      "software_development": 66.23
+    },
+    "2025-12": {
+      "exposed": 87.8,
+      "least_exposed": 115.84,
+      "gap": 75.8,
+      "exposed_gpt4": 88.9,
+      "least_exposed_gpt4": 116.18,
+      "gap_gpt4": 76.52,
+      "software_development": 66.93
+    },
+    "2026-01": {
+      "exposed": 88.37,
+      "least_exposed": 115.96,
+      "gap": 76.2,
+      "exposed_gpt4": 89.45,
+      "least_exposed_gpt4": 116.4,
+      "gap_gpt4": 76.85,
+      "software_development": 68.13
+    },
+    "2026-02": {
+      "exposed": 90.23,
+      "least_exposed": 117.45,
+      "gap": 76.83,
+      "exposed_gpt4": 91.74,
+      "least_exposed_gpt4": 118.22,
+      "gap_gpt4": 77.61,
+      "software_development": 70.28
+    },
+    "2026-03": {
+      "exposed": 90.47,
+      "least_exposed": 114.75,
+      "gap": 78.84,
+      "exposed_gpt4": 92.27,
+      "least_exposed_gpt4": 115.79,
+      "gap_gpt4": 79.69,
+      "software_development": 71.55
+    },
+    "2026-04": {
+      "exposed": 89.39,
+      "least_exposed": 111.63,
+      "gap": 80.07,
+      "exposed_gpt4": 91.08,
+      "least_exposed_gpt4": 112.29,
+      "gap_gpt4": 81.12,
+      "software_development": 72.81
+    },
+    "2026-05": {
+      "exposed": 89.56,
+      "least_exposed": 110.8,
+      "gap": 80.83,
+      "exposed_gpt4": 91.59,
+      "least_exposed_gpt4": 111.03,
+      "gap_gpt4": 82.49,
+      "software_development": 74.14
+    },
+    "2026-06": {
+      "exposed": 88.69,
+      "least_exposed": 110.29,
+      "gap": 80.42,
+      "exposed_gpt4": 91.29,
+      "least_exposed_gpt4": 110.36,
+      "gap_gpt4": 82.72,
+      "software_development": 73.15
+    },
+    "2026-07": {
+      "exposed": 90.49,
+      "least_exposed": 112.13,
+      "gap": 80.7,
+      "exposed_gpt4": 93.68,
+      "least_exposed_gpt4": 112.04,
+      "gap_gpt4": 83.61,
+      "software_development": 75.0
+    },
+    "2026-08": {
+      "exposed": 90.36,
+      "least_exposed": 113.42,
+      "gap": 79.67,
+      "exposed_gpt4": 94.18,
+      "least_exposed_gpt4": 113.42,
+      "gap_gpt4": 83.04,
+      "software_development": 74.37
+    },
+    "2026-09": {
+      "exposed": 92.07,
+      "least_exposed": 115.03,
+      "gap": 80.04,
+      "exposed_gpt4": 96.21,
+      "least_exposed_gpt4": 115.28,
+      "gap_gpt4": 83.46,
+      "software_development": 77.1
+    },
+    "2026-10": {
+      "exposed": 92.88,
+      "least_exposed": 116.42,
+      "gap": 79.78,
+      "exposed_gpt4": 97.34,
+      "least_exposed_gpt4": 116.69,
+      "gap_gpt4": 83.42,
+      "software_development": 79.45
+    },
+    "2026-11": {
+      "exposed": 93.86,
+      "provisional": true,
+      "days": "13 of 30 days",
+      "least_exposed": 118.47,
+      "gap": 79.23,
+      "exposed_gpt4": 98.02,
+      "least_exposed_gpt4": 118.78,
+      "gap_gpt4": 82.52,
+      "software_development": 81.62
+    }
+  }
+}

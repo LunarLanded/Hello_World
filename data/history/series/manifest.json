@@ -1,0 +1,194 @@
+{
+  "built_at": "2026-09-21T06:12:20+00:00",
+  "from": "2015-01",
+  "series": {
+    "temperature_anomaly_12mo": {
+      "source_id": "gistemp",
+      "points": 140,
+      "provisional": 0,
+      "first": "2015-01",
+      "last": "2026-08"
+    },
+    "global_co2_emissions": {
+      "source_id": "owid_co2",
+      "points": 10,
+      "provisional": 0,
+      "first": "2015",
+      "last": "2024"
+    },
+    "frontier_compute": {
+      "source_id": "epoch_models",
+      "points": 123,
+      "provisional": 8,
+      "first": "2015-02",
+      "last": "2026-09"
+    },
+    "unsc_veto_rate_12mo": {
+      "source_id": "unsc_vetoes",
+      "points": 136,
+      "provisional": 0,
+      "first": "2015-01",
+      "last": "2026-04"
+    },
+    "nuclear_power_active_conflicts": {
+      "source_id": "ucdp_prio",
+      "points": 11,
+      "provisional": 0,
+      "first": "2015",
+      "last": "2025",
+      "built_at": "2026-11-19T09:06:19+00:00"
+    },
+    "nuclear_power_conflict_monthly": {
+      "source_id": "ucdp_ged",
+      "points": 141,
+      "provisional": 9,
+      "first": "2015-01",
+      "last": "2026-09",
+      "built_at": "2026-11-19T09:06:05+00:00"
+    },
+    "unsc_split_share_12mo": {
+      "source_id": "unsc_votes",
+      "points": 141,
+      "provisional": 1,
+      "first": "2015-01",
+      "last": "2026-09",
+      "built_at": "2026-09-23T07:19:58+00:00"
+    },
+    "geopolitical_risk": {
+      "source_id": "gpr",
+      "points": 140,
+      "provisional": 0,
+      "first": "2015-01",
+      "last": "2026-08",
+      "built_at": "2026-09-23T07:31:17+00:00"
+    },
+    "h5n1_human_cases": {
+      "source_id": "owid_h5n1",
+      "points": 139,
+      "provisional": 3,
+      "first": "2015-01",
+      "last": "2026-07",
+      "built_at": "2026-09-23T07:54:32+00:00"
+    },
+    "flunet_surveillance": {
+      "source_id": "who_flunet",
+      "points": 141,
+      "provisional": 3,
+      "first": "2015-01",
+      "last": "2026-09",
+      "built_at": "2026-09-23T22:45:03+00:00"
+    },
+    "ai_capability_frontier": {
+      "source_id": "epoch_benchmarks",
+      "points": 44,
+      "provisional": 5,
+      "first": "2023-02",
+      "last": "2026-09",
+      "built_at": "2026-09-24T01:41:49+00:00"
+    },
+    "ai_delegation_share": {
+      "source_id": "anthropic_aei",
+      "points": 5,
+      "provisional": 0,
+      "first": "2025-08",
+      "last": "2026-05",
+      "built_at": "2026-09-24T01:47:56+00:00"
+    },
+    "trade_policy_uncertainty": {
+      "source_id": "tpu",
+      "points": 142,
+      "provisional": 0,
+      "first": "2015-01",
+      "last": "2026-10",
+      "built_at": "2026-11-19T09:06:25+00:00"
+    },
+    "merchandise_imports_monthly": {
+      "source_id": "wto_imports",
+      "points": 141,
+      "provisional": 1,
+      "first": "2015-01",
+      "last": "2026-09",
+      "built_at": "2026-11-19T09:05:59+00:00"
+    },
+    "mfn_applied_tariffs": {
+      "source_id": "wto_tariffs",
+      "points": 11,
+      "provisional": 0,
+      "first": "2015",
+      "last": "2025",
+      "built_at": "2026-11-19T09:06:02+00:00"
+    },
+    "impeachment_resolutions": {
+      "source_id": "congress_impeach",
+      "points": 142,
+      "provisional": 6,
+      "first": "2015-01",
+      "last": "2026-10",
+      "built_at": "2026-10-05T09:07:20+00:00"
+    },
+    "trade_measures_monthly": {
+      "source_id": "gta",
+      "points": 70,
+      "provisional": 7,
+      "first": "2021-01",
+      "last": "2026-10",
+      "built_at": "2026-10-12T12:33:36+00:00"
+    },
+    "ai_exposed_postings": {
+      "source_id": "indeed_postings",
+      "points": 82,
+      "provisional": 1,
+      "first": "2020-02",
+      "last": "2026-11",
+      "built_at": "2026-11-19T09:06:03+00:00"
+    },
+    "ai_incidents": {
+      "source_id": "aiid",
+      "points": 141,
+      "provisional": 12,
+      "first": "2015-01",
+      "last": "2026-09",
+      "built_at": "2026-10-04T16:53:44+00:00"
+    },
+    "disease_outbreak_bulletins": {
+      "source_id": "who_gho",
+      "points": 142,
+      "provisional": 1,
+      "first": "2015-01",
+      "last": "2026-10",
+      "built_at": "2026-10-05T01:04:01+00:00"
+    },
+    "ihr_self_assessment": {
+      "source_id": "who_spar",
+      "points": 11,
+      "provisional": 1,
+      "first": "2015",
+      "last": "2025",
+      "built_at": "2026-10-05T01:40:50+00:00"
+    },
+    "democracy_indices": {
+      "source_id": "vdem",
+      "points": 11,
+      "provisional": 1,
+      "first": "2015",
+      "last": "2025",
+      "built_at": "2026-10-05T01:50:29+00:00"
+    },
+    "warhead_inventory": {
+      "source_id": "fas_warheads",
+      "points": 12,
+      "provisional": 1,
+      "first": "2015",
+      "last": "2026",
+      "built_at": "2026-10-05T08:13:59+00:00"
+    }
+  },
+  "not_backfillable": {
+    "federal_register": "point-in-time response; needs per-month API paging (Phase 2b)",
+    "courtlistener": "point-in-time response; needs per-month API paging (Phase 2b)",
+    "press_freedom": "point-in-time response; needs per-month API paging (Phase 2b)",
+    "census_btos": "point-in-time response; needs per-month API paging (Phase 2b)",
+    "bls_labour": "point-in-time response; needs per-month API paging (Phase 2b)",
+    "acled_conflict": "point-in-time response; needs per-month API paging (Phase 2b)"
+  }
+}

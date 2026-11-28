@@ -1,0 +1,3799 @@
+{
+  "method_version": "0.1",
+  "note": "Four of six dials are INTERPOLATED between hand-scored anchors and held flat after 2022-02. They are marked low confidence and cannot drive a headline. See tools/score_series.py.",
+  "months": 122,
+  "measured_dials": [
+    "ai_shock",
+    "climate"
+  ],
+  "interpolated_dials": [
+    "biological",
+    "coordination",
+    "democratic_integrity",
+    "nuclear"
+  ],
+  "series": [
+    {
+      "month": "2015-02",
+      "headline": 38.1,
+      "weighted_mean": 38.1,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 42.3,
+        "ai_shock": 13.1,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2015-03",
+      "headline": 38.1,
+      "weighted_mean": 38.1,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 42.7,
+        "ai_shock": 13.1,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2015-04",
+      "headline": 38.1,
+      "weighted_mean": 38.1,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 42.6,
+        "ai_shock": 13.1,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2015-05",
+      "headline": 38.1,
+      "weighted_mean": 38.1,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 42.4,
+        "ai_shock": 13.1,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2015-08",
+      "headline": 38.2,
+      "weighted_mean": 38.2,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 43.1,
+        "ai_shock": 13.1,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2015-10",
+      "headline": 38.4,
+      "weighted_mean": 38.4,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 43.7,
+        "ai_shock": 13.8,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2015-12",
+      "headline": 38.7,
+      "weighted_mean": 38.7,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 45.7,
+        "ai_shock": 13.8,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2016-01",
+      "headline": 39.7,
+      "weighted_mean": 39.7,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 46.5,
+        "ai_shock": 18.0,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2016-03",
+      "headline": 40.0,
+      "weighted_mean": 40.0,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.7,
+        "ai_shock": 18.0,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2016-06",
+      "headline": 40.2,
+      "weighted_mean": 40.2,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 50.0,
+        "ai_shock": 18.0,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2016-09",
+      "headline": 41.0,
+      "weighted_mean": 41.0,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 50.9,
+        "ai_shock": 21.2,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2016-10",
+      "headline": 40.9,
+      "weighted_mean": 40.9,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 50.4,
+        "ai_shock": 21.2,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2016-11",
+      "headline": 40.8,
+      "weighted_mean": 40.8,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 50.0,
+        "ai_shock": 21.2,
+        "nuclear": 45.0,
+        "biological": 45.0,
+        "democratic_integrity": 42.0,
+        "coordination": 48.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "medium",
+        "biological": "medium",
+        "democratic_integrity": "medium",
+        "coordination": "medium"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "hand-scored",
+        "biological": "hand-scored",
+        "democratic_integrity": "hand-scored",
+        "coordination": "hand-scored"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2016-12",
+      "headline": 40.9,
+      "weighted_mean": 40.9,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 49.4,
+        "ai_shock": 21.2,
+        "nuclear": 45.1,
+        "biological": 45.7,
+        "democratic_integrity": 42.2,
+        "coordination": 48.4
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2017-01",
+      "headline": 41.1,
+      "weighted_mean": 41.1,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 49.2,
+        "ai_shock": 21.2,
+        "nuclear": 45.1,
+        "biological": 46.4,
+        "democratic_integrity": 42.4,
+        "coordination": 48.7
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2017-06",
+      "headline": 41.8,
+      "weighted_mean": 41.8,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.4,
+        "ai_shock": 21.2,
+        "nuclear": 45.5,
+        "biological": 49.7,
+        "democratic_integrity": 43.4,
+        "coordination": 50.5
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2017-07",
+      "headline": 42.0,
+      "weighted_mean": 42.0,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.6,
+        "ai_shock": 21.2,
+        "nuclear": 45.6,
+        "biological": 50.4,
+        "democratic_integrity": 43.6,
+        "coordination": 50.8
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2017-08",
+      "headline": 42.2,
+      "weighted_mean": 42.2,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.4,
+        "ai_shock": 21.2,
+        "nuclear": 45.7,
+        "biological": 51.1,
+        "democratic_integrity": 43.8,
+        "coordination": 51.1
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2017-09",
+      "headline": 42.3,
+      "weighted_mean": 42.3,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.2,
+        "ai_shock": 21.2,
+        "nuclear": 45.8,
+        "biological": 51.8,
+        "democratic_integrity": 44.0,
+        "coordination": 51.5
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2017-10",
+      "headline": 42.5,
+      "weighted_mean": 42.5,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.4,
+        "ai_shock": 21.2,
+        "nuclear": 45.8,
+        "biological": 52.4,
+        "democratic_integrity": 44.2,
+        "coordination": 51.9
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2017-11",
+      "headline": 42.7,
+      "weighted_mean": 42.7,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.5,
+        "ai_shock": 21.2,
+        "nuclear": 45.9,
+        "biological": 53.1,
+        "democratic_integrity": 44.4,
+        "coordination": 52.2
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2017-12",
+      "headline": 43.0,
+      "weighted_mean": 43.0,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.9,
+        "ai_shock": 21.2,
+        "nuclear": 46.0,
+        "biological": 53.8,
+        "democratic_integrity": 44.6,
+        "coordination": 52.5
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-02",
+      "headline": 43.2,
+      "weighted_mean": 43.2,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.1,
+        "ai_shock": 21.2,
+        "nuclear": 46.1,
+        "biological": 55.1,
+        "democratic_integrity": 45.0,
+        "coordination": 53.2
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-03",
+      "headline": 43.3,
+      "weighted_mean": 43.3,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 47.6,
+        "ai_shock": 21.2,
+        "nuclear": 46.2,
+        "biological": 55.8,
+        "democratic_integrity": 45.2,
+        "coordination": 53.6
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-04",
+      "headline": 43.5,
+      "weighted_mean": 43.5,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 47.7,
+        "ai_shock": 21.2,
+        "nuclear": 46.3,
+        "biological": 56.5,
+        "democratic_integrity": 45.4,
+        "coordination": 54.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-05",
+      "headline": 43.8,
+      "weighted_mean": 43.8,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 47.6,
+        "ai_shock": 22.0,
+        "nuclear": 46.4,
+        "biological": 57.1,
+        "democratic_integrity": 45.6,
+        "coordination": 54.3
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-06",
+      "headline": 44.0,
+      "weighted_mean": 44.0,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.0,
+        "ai_shock": 22.0,
+        "nuclear": 46.4,
+        "biological": 57.8,
+        "democratic_integrity": 45.8,
+        "coordination": 54.6
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-07",
+      "headline": 44.2,
+      "weighted_mean": 44.2,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.2,
+        "ai_shock": 22.0,
+        "nuclear": 46.5,
+        "biological": 58.5,
+        "democratic_integrity": 46.0,
+        "coordination": 55.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-08",
+      "headline": 44.4,
+      "weighted_mean": 44.4,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.2,
+        "ai_shock": 22.0,
+        "nuclear": 46.6,
+        "biological": 59.2,
+        "democratic_integrity": 46.2,
+        "coordination": 55.4
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-09",
+      "headline": 44.6,
+      "weighted_mean": 44.6,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 48.6,
+        "ai_shock": 22.0,
+        "nuclear": 46.6,
+        "biological": 59.9,
+        "democratic_integrity": 46.4,
+        "coordination": 55.7
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-10",
+      "headline": 44.9,
+      "weighted_mean": 44.9,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 49.2,
+        "ai_shock": 22.0,
+        "nuclear": 46.7,
+        "biological": 60.5,
+        "democratic_integrity": 46.6,
+        "coordination": 56.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-11",
+      "headline": 45.1,
+      "weighted_mean": 45.1,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 49.3,
+        "ai_shock": 22.0,
+        "nuclear": 46.8,
+        "biological": 61.2,
+        "democratic_integrity": 46.8,
+        "coordination": 56.4
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2018-12",
+      "headline": 45.3,
+      "weighted_mean": 45.3,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 49.5,
+        "ai_shock": 22.0,
+        "nuclear": 46.9,
+        "biological": 61.9,
+        "democratic_integrity": 47.0,
+        "coordination": 56.8
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-01",
+      "headline": 45.6,
+      "weighted_mean": 45.6,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 50.0,
+        "ai_shock": 22.0,
+        "nuclear": 47.0,
+        "biological": 62.5,
+        "democratic_integrity": 47.2,
+        "coordination": 57.1
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-02",
+      "headline": 45.8,
+      "weighted_mean": 45.8,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 50.5,
+        "ai_shock": 22.0,
+        "nuclear": 47.0,
+        "biological": 63.2,
+        "democratic_integrity": 47.4,
+        "coordination": 57.5
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-03",
+      "headline": 46.1,
+      "weighted_mean": 46.1,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 51.4,
+        "ai_shock": 22.0,
+        "nuclear": 47.1,
+        "biological": 63.9,
+        "democratic_integrity": 47.6,
+        "coordination": 57.8
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-04",
+      "headline": 46.4,
+      "weighted_mean": 46.4,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 52.0,
+        "ai_shock": 22.0,
+        "nuclear": 47.2,
+        "biological": 64.6,
+        "democratic_integrity": 47.8,
+        "coordination": 58.1
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-05",
+      "headline": 46.6,
+      "weighted_mean": 46.6,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 52.3,
+        "ai_shock": 22.0,
+        "nuclear": 47.2,
+        "biological": 65.2,
+        "democratic_integrity": 48.0,
+        "coordination": 58.5
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-06",
+      "headline": 46.8,
+      "weighted_mean": 46.8,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 52.8,
+        "ai_shock": 22.0,
+        "nuclear": 47.3,
+        "biological": 65.9,
+        "democratic_integrity": 48.2,
+        "coordination": 58.9
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-07",
+      "headline": 47.1,
+      "weighted_mean": 47.1,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 53.3,
+        "ai_shock": 22.0,
+        "nuclear": 47.4,
+        "biological": 66.6,
+        "democratic_integrity": 48.4,
+        "coordination": 59.2
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-08",
+      "headline": 47.4,
+      "weighted_mean": 47.4,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 54.0,
+        "ai_shock": 22.0,
+        "nuclear": 47.5,
+        "biological": 67.3,
+        "democratic_integrity": 48.6,
+        "coordination": 59.5
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-09",
+      "headline": 48.1,
+      "weighted_mean": 48.1,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 54.5,
+        "ai_shock": 24.4,
+        "nuclear": 47.5,
+        "biological": 68.0,
+        "democratic_integrity": 48.8,
+        "coordination": 59.9
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-10",
+      "headline": 49.1,
+      "weighted_mean": 49.1,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 54.7,
+        "ai_shock": 28.5,
+        "nuclear": 47.6,
+        "biological": 68.6,
+        "democratic_integrity": 49.0,
+        "coordination": 60.2
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-11",
+      "headline": 49.4,
+      "weighted_mean": 49.4,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 55.3,
+        "ai_shock": 28.5,
+        "nuclear": 47.7,
+        "biological": 69.3,
+        "democratic_integrity": 49.2,
+        "coordination": 60.6
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2019-12",
+      "headline": 49.7,
+      "weighted_mean": 49.7,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 56.0,
+        "ai_shock": 28.5,
+        "nuclear": 47.8,
+        "biological": 70.0,
+        "democratic_integrity": 49.4,
+        "coordination": 61.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-01",
+      "headline": 50.0,
+      "weighted_mean": 50.0,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 56.8,
+        "ai_shock": 28.6,
+        "nuclear": 47.9,
+        "biological": 70.7,
+        "democratic_integrity": 49.6,
+        "coordination": 61.3
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-02",
+      "headline": 50.3,
+      "weighted_mean": 50.3,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 57.8,
+        "ai_shock": 28.6,
+        "nuclear": 47.9,
+        "biological": 71.3,
+        "democratic_integrity": 49.8,
+        "coordination": 61.6
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-03",
+      "headline": 57.0,
+      "weighted_mean": 50.5,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 58.0,
+        "ai_shock": 28.6,
+        "nuclear": 48.0,
+        "biological": 72.0,
+        "democratic_integrity": 50.0,
+        "coordination": 62.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "medium",
+        "biological": "medium",
+        "democratic_integrity": "medium",
+        "coordination": "medium"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "hand-scored",
+        "biological": "hand-scored",
+        "democratic_integrity": "hand-scored",
+        "coordination": "hand-scored"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-04",
+      "headline": 50.8,
+      "weighted_mean": 50.8,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 58.1,
+        "ai_shock": 28.6,
+        "nuclear": 47.7,
+        "biological": 71.8,
+        "democratic_integrity": 51.8,
+        "coordination": 61.8
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-05",
+      "headline": 51.6,
+      "weighted_mean": 51.6,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 58.3,
+        "ai_shock": 31.3,
+        "nuclear": 47.4,
+        "biological": 71.6,
+        "democratic_integrity": 53.6,
+        "coordination": 61.6
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-06",
+      "headline": 51.8,
+      "weighted_mean": 51.8,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 58.2,
+        "ai_shock": 31.3,
+        "nuclear": 47.1,
+        "biological": 71.4,
+        "democratic_integrity": 55.4,
+        "coordination": 61.4
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-08",
+      "headline": 52.2,
+      "weighted_mean": 52.2,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 57.5,
+        "ai_shock": 31.3,
+        "nuclear": 46.5,
+        "biological": 71.0,
+        "democratic_integrity": 59.0,
+        "coordination": 61.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-09",
+      "headline": 52.5,
+      "weighted_mean": 52.5,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 57.5,
+        "ai_shock": 31.3,
+        "nuclear": 46.2,
+        "biological": 70.8,
+        "democratic_integrity": 60.8,
+        "coordination": 60.8
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-10",
+      "headline": 52.5,
+      "weighted_mean": 52.5,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 57.0,
+        "ai_shock": 30.7,
+        "nuclear": 45.9,
+        "biological": 70.6,
+        "democratic_integrity": 62.6,
+        "coordination": 60.6
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-11",
+      "headline": 52.8,
+      "weighted_mean": 52.8,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 57.1,
+        "ai_shock": 30.7,
+        "nuclear": 45.6,
+        "biological": 70.4,
+        "democratic_integrity": 64.4,
+        "coordination": 60.4
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2020-12",
+      "headline": 52.8,
+      "weighted_mean": 52.8,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 56.1,
+        "ai_shock": 30.2,
+        "nuclear": 45.3,
+        "biological": 70.2,
+        "democratic_integrity": 66.2,
+        "coordination": 60.2
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-01",
+      "headline": 55.0,
+      "weighted_mean": 53.1,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 55.0,
+        "ai_shock": 31.3,
+        "nuclear": 45.0,
+        "biological": 70.0,
+        "democratic_integrity": 68.0,
+        "coordination": 60.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "medium",
+        "biological": "medium",
+        "democratic_integrity": "medium",
+        "coordination": "medium"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "hand-scored",
+        "biological": "hand-scored",
+        "democratic_integrity": "hand-scored",
+        "coordination": "hand-scored"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-02",
+      "headline": 53.0,
+      "weighted_mean": 53.0,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 54.0,
+        "ai_shock": 31.3,
+        "nuclear": 46.8,
+        "biological": 68.8,
+        "democratic_integrity": 67.2,
+        "coordination": 59.8
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-03",
+      "headline": 52.8,
+      "weighted_mean": 52.8,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 53.7,
+        "ai_shock": 30.0,
+        "nuclear": 48.5,
+        "biological": 67.7,
+        "democratic_integrity": 66.5,
+        "coordination": 59.7
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-04",
+      "headline": 52.7,
+      "weighted_mean": 52.7,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 53.2,
+        "ai_shock": 29.9,
+        "nuclear": 50.3,
+        "biological": 66.5,
+        "democratic_integrity": 65.7,
+        "coordination": 59.5
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-05",
+      "headline": 52.7,
+      "weighted_mean": 52.7,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 53.2,
+        "ai_shock": 29.2,
+        "nuclear": 52.1,
+        "biological": 65.4,
+        "democratic_integrity": 64.9,
+        "coordination": 59.4
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-06",
+      "headline": 52.6,
+      "weighted_mean": 52.6,
+      "peak_gated_out": "biological",
+      "dials": {
+        "climate": 53.5,
+        "ai_shock": 28.6,
+        "nuclear": 53.8,
+        "biological": 64.2,
+        "democratic_integrity": 64.2,
+        "coordination": 59.2
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-07",
+      "headline": 52.8,
+      "weighted_mean": 52.8,
+      "peak_gated_out": "democratic_integrity",
+      "dials": {
+        "climate": 54.0,
+        "ai_shock": 28.5,
+        "nuclear": 55.6,
+        "biological": 63.1,
+        "democratic_integrity": 63.4,
+        "coordination": 59.1
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-08",
+      "headline": 53.0,
+      "weighted_mean": 53.0,
+      "peak_gated_out": "democratic_integrity",
+      "dials": {
+        "climate": 54.4,
+        "ai_shock": 28.9,
+        "nuclear": 57.4,
+        "biological": 61.9,
+        "democratic_integrity": 62.6,
+        "coordination": 58.9
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-09",
+      "headline": 54.0,
+      "weighted_mean": 54.0,
+      "peak_gated_out": "democratic_integrity",
+      "dials": {
+        "climate": 54.7,
+        "ai_shock": 33.4,
+        "nuclear": 59.2,
+        "biological": 60.8,
+        "democratic_integrity": 61.8,
+        "coordination": 58.8
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-10",
+      "headline": 54.1,
+      "weighted_mean": 54.1,
+      "peak_gated_out": "democratic_integrity",
+      "dials": {
+        "climate": 55.5,
+        "ai_shock": 33.1,
+        "nuclear": 60.9,
+        "biological": 59.6,
+        "democratic_integrity": 61.1,
+        "coordination": 58.6
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-11",
+      "headline": 54.2,
+      "weighted_mean": 54.2,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 55.6,
+        "ai_shock": 33.3,
+        "nuclear": 62.7,
+        "biological": 58.5,
+        "democratic_integrity": 60.3,
+        "coordination": 58.5
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2021-12",
+      "headline": 54.4,
+      "weighted_mean": 54.4,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 56.2,
+        "ai_shock": 33.5,
+        "nuclear": 64.5,
+        "biological": 57.3,
+        "democratic_integrity": 59.5,
+        "coordination": 58.3
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-01",
+      "headline": 54.6,
+      "weighted_mean": 54.6,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 56.9,
+        "ai_shock": 33.5,
+        "nuclear": 66.2,
+        "biological": 56.2,
+        "democratic_integrity": 58.8,
+        "coordination": 58.2
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-02",
+      "headline": 54.8,
+      "weighted_mean": 54.8,
+      "peak_gated_out": null,
+      "dials": {
+        "climate": 58.0,
+        "ai_shock": 33.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "medium",
+        "ai_shock": "medium",
+        "nuclear": "medium",
+        "biological": "medium",
+        "democratic_integrity": "medium",
+        "coordination": "medium"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "hand-scored",
+        "biological": "hand-scored",
+        "democratic_integrity": "hand-scored",
+        "coordination": "hand-scored"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-03",
+      "headline": 55.2,
+      "weighted_mean": 55.2,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 58.5,
+        "ai_shock": 35.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-04",
+      "headline": 55.2,
+      "weighted_mean": 55.2,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 58.6,
+        "ai_shock": 35.2,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-05",
+      "headline": 55.2,
+      "weighted_mean": 55.2,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 58.8,
+        "ai_shock": 34.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-06",
+      "headline": 55.3,
+      "weighted_mean": 55.3,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 59.0,
+        "ai_shock": 35.2,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-07",
+      "headline": 55.1,
+      "weighted_mean": 55.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 59.0,
+        "ai_shock": 34.5,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-08",
+      "headline": 55.1,
+      "weighted_mean": 55.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 59.4,
+        "ai_shock": 33.9,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-09",
+      "headline": 55.1,
+      "weighted_mean": 55.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 59.3,
+        "ai_shock": 34.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-10",
+      "headline": 55.2,
+      "weighted_mean": 55.2,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 59.2,
+        "ai_shock": 34.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-11",
+      "headline": 55.1,
+      "weighted_mean": 55.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 58.7,
+        "ai_shock": 34.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2022-12",
+      "headline": 55.1,
+      "weighted_mean": 55.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 58.5,
+        "ai_shock": 34.5,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-01",
+      "headline": 55.1,
+      "weighted_mean": 55.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 58.4,
+        "ai_shock": 34.5,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-02",
+      "headline": 55.0,
+      "weighted_mean": 55.0,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 58.6,
+        "ai_shock": 34.3,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-03",
+      "headline": 56.6,
+      "weighted_mean": 56.6,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 59.1,
+        "ai_shock": 41.9,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-04",
+      "headline": 56.7,
+      "weighted_mean": 56.7,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 59.5,
+        "ai_shock": 41.9,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-05",
+      "headline": 56.8,
+      "weighted_mean": 56.8,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 59.8,
+        "ai_shock": 42.2,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-06",
+      "headline": 56.9,
+      "weighted_mean": 56.9,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 60.2,
+        "ai_shock": 42.2,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-07",
+      "headline": 56.8,
+      "weighted_mean": 56.8,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 60.8,
+        "ai_shock": 41.4,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-08",
+      "headline": 56.9,
+      "weighted_mean": 56.9,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 61.5,
+        "ai_shock": 41.4,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-09",
+      "headline": 57.1,
+      "weighted_mean": 57.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 63.0,
+        "ai_shock": 41.2,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-10",
+      "headline": 57.2,
+      "weighted_mean": 57.2,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 64.0,
+        "ai_shock": 40.9,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-11",
+      "headline": 57.3,
+      "weighted_mean": 57.3,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 65.7,
+        "ai_shock": 40.3,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2023-12",
+      "headline": 58.1,
+      "weighted_mean": 58.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 67.2,
+        "ai_shock": 42.9,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-02",
+      "headline": 58.4,
+      "weighted_mean": 58.4,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 69.3,
+        "ai_shock": 42.9,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-03",
+      "headline": 58.3,
+      "weighted_mean": 58.3,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 69.8,
+        "ai_shock": 42.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-04",
+      "headline": 58.4,
+      "weighted_mean": 58.4,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 70.6,
+        "ai_shock": 42.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-05",
+      "headline": 58.4,
+      "weighted_mean": 58.4,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 71.2,
+        "ai_shock": 41.6,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-06",
+      "headline": 58.3,
+      "weighted_mean": 58.3,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 71.5,
+        "ai_shock": 41.0,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-07",
+      "headline": 58.3,
+      "weighted_mean": 58.3,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 71.6,
+        "ai_shock": 40.9,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-08",
+      "headline": 58.3,
+      "weighted_mean": 58.3,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 71.8,
+        "ai_shock": 40.6,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-09",
+      "headline": 58.3,
+      "weighted_mean": 58.3,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 71.2,
+        "ai_shock": 41.3,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-10",
+      "headline": 58.3,
+      "weighted_mean": 58.3,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 71.2,
+        "ai_shock": 41.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-11",
+      "headline": 58.3,
+      "weighted_mean": 58.3,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 70.9,
+        "ai_shock": 41.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2024-12",
+      "headline": 58.2,
+      "weighted_mean": 58.2,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 70.7,
+        "ai_shock": 41.0,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-01",
+      "headline": 58.2,
+      "weighted_mean": 58.2,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 71.0,
+        "ai_shock": 41.0,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-02",
+      "headline": 59.5,
+      "weighted_mean": 59.5,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 70.5,
+        "ai_shock": 47.6,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-03",
+      "headline": 59.4,
+      "weighted_mean": 59.4,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 70.5,
+        "ai_shock": 47.3,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-04",
+      "headline": 59.5,
+      "weighted_mean": 59.5,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 70.3,
+        "ai_shock": 47.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-05",
+      "headline": 59.4,
+      "weighted_mean": 59.4,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 70.1,
+        "ai_shock": 47.4,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-06",
+      "headline": 59.4,
+      "weighted_mean": 59.4,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 69.7,
+        "ai_shock": 47.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-07",
+      "headline": 59.6,
+      "weighted_mean": 59.6,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 69.2,
+        "ai_shock": 49.2,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-08",
+      "headline": 59.5,
+      "weighted_mean": 59.5,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 68.9,
+        "ai_shock": 49.0,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-09",
+      "headline": 59.6,
+      "weighted_mean": 59.6,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 69.0,
+        "ai_shock": 49.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-10",
+      "headline": 59.4,
+      "weighted_mean": 59.4,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 68.6,
+        "ai_shock": 48.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-11",
+      "headline": 59.4,
+      "weighted_mean": 59.4,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 68.3,
+        "ai_shock": 48.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2025-12",
+      "headline": 59.4,
+      "weighted_mean": 59.4,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 67.8,
+        "ai_shock": 48.9,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-02",
+      "headline": 59.1,
+      "weighted_mean": 59.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 67.0,
+        "ai_shock": 48.5,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-03",
+      "headline": 59.1,
+      "weighted_mean": 59.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 66.9,
+        "ai_shock": 48.2,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-04",
+      "headline": 59.0,
+      "weighted_mean": 59.0,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 66.7,
+        "ai_shock": 48.2,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-05",
+      "headline": 59.0,
+      "weighted_mean": 59.0,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 66.8,
+        "ai_shock": 48.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-06",
+      "headline": 59.0,
+      "weighted_mean": 59.0,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 67.1,
+        "ai_shock": 47.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-07",
+      "headline": 59.1,
+      "weighted_mean": 59.1,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 67.7,
+        "ai_shock": 47.8,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-08",
+      "headline": 59.2,
+      "weighted_mean": 59.2,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 68.3,
+        "ai_shock": 47.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    }
+  ]
+}

@@ -1,0 +1,1505 @@
+# ---------------------------------------------------------------------------
+# Hello_World — source triage for method v0.1
+#
+# Every indicator in rubric.yml, classified by whether it can actually be
+# collected on its stated cadence. Probed 2026-09-09; endpoints marked
+# `verified` were called and their RESPONSE BODY checked, not just their status
+# code — see the BLS entry for why that distinction matters.
+#
+# TIERS
+#   A  open endpoint, no key, verified returning real data
+#   B  real API, free registration key required
+#   C  bulk file or periodic publication; manual download, but cadence is
+#      annual or slower so the manual step is survivable
+#   D  no systematic source — requires original coding at the reading cadence
+#
+# THE TRIAGE RULE (plan §11): an indicator you hand-collect monthly is one you
+# stop collecting in month four. D at event or annual cadence is fine. D at
+# monthly cadence is how this project dies, so it is cut or downgraded.
+# ---------------------------------------------------------------------------
+
+version: "0.1"
+probed_at: "2026-09-09"
+
+indicators:
+
+  # ---- climate ------------------------------------------------------------
+  - id: temperature_anomaly_12mo
+    dial: climate
+    tier: A
+    endpoint: https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv
+    auth: none
+    verified: "200; CSV of monthly anomalies from 1880 to present"
+    backfill: "1880-present — the whole series comes free"
+    fallback: NOAA NCEI time-series JSON; Copernicus C3S (needs CDS key)
+    note: Rubric says use all three and publish the spread. NOAA verified open too.
+
+  - id: emissions_vs_pledges
+    dial: climate
+    tier: A
+    endpoint: https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv
+    auth: none
+    verified: "200; CSV, Entity/Code/Year/Annual CO2 emissions"
+    backfill: full historical
+    fallback: Global Carbon Project release files
+    note: >
+      OWID covers the emissions half. The PLEDGES half (Climate Action Tracker
+      end-of-century projections) has no machine-readable feed — tier C, annual.
+
+  - id: tipping_element_warnings
+    dial: climate
+    tier: C
+    endpoint: null
+    auth: n/a
+    verified: "no feed exists; peer-reviewed literature review"
+    recommendation: DOWNGRADE cadence quarterly -> annual
+    note: Tipping-element assessments do not move quarterly. Quarterly review is manual work for no signal.
+    literature_log: >
+      HAND-KEPT, added 2026-10-05: data/events/tipping_literature.yml. Which
+      papers is fixed in data/reference/tipping_literature_search.yml (eleven
+      journals, since 2015, title terms for AMOC, Greenland, West Antarctica,
+      Amazon) and found by tools/tipping_search.py through Crossref; 322
+      candidates, every one read, 41 entries typed early_warning / weakening /
+      past_threshold / no_signal from their own abstracts, 281 excluded with
+      a reason. Checked by tools/check_events.py. FINDING: the first
+      observation-based early warning is 2021-05 (western Greenland), so band
+      60-79's tipping condition is false at the 2015-2016 anchor and true at
+      2025-2026. It cannot fall on its own: since 2023 papers finding no
+      signal outnumber new warnings 10 to 5, and the Amazon's one warning is
+      disputed twice. No whole element is reported past its threshold, so
+      80-100 stays unoccupied. Context for the band judgement, not a
+      sub-index. Annual review: rerun the tool, read what it lists. See
+      docs/series.md.
+
+  - id: policy_reversibility
+    dial: climate
+    tier: A
+    endpoint: https://www.federalregister.gov/api/v1/documents.json
+    auth: none
+    verified: "200; 8,560 presidential documents, paginated JSON"
+    note: >
+      US half is automatable — withdrawals, defunding and agency actions are
+      Federal Register documents. Non-US remains manual, event-driven.
+
+  # ---- nuclear ------------------------------------------------------------
+  - id: warhead_inventory
+    dial: nuclear
+    tier: A
+    endpoint: https://ourworldindata.org/grapher/nuclear-warhead-stockpiles.csv
+    auth: none
+    verified: >
+      Re-tiered C -> A on 2026-10-05 (handler fas_warheads). Our World in Data
+      republishes FAS's Status of World Nuclear Forces as two CSVs, 200
+      text/csv: every state's stockpile each year 1945-2026, and the 2026
+      split into deployed strategic, deployed nonstrategic, reserve and
+      retired. OWID last updated 2026-05-13, next 2027-05-13. Each run checks
+      the newest year against the table on FAS's own page
+      (fas.org/initiative/status-world-nuclear-forces/, 200 HTML): all nine
+      stockpiles and both totals agree for 2026.
+    note: >
+      Was "manual transcription of ~9 numbers once a year"; the CSVs make it
+      a file, with history. FAS estimates secrets and revises past years, so
+      each fetch replaces the history; never splice fetches. FAS's own 2026
+      table does not add up for India (components 178, stockpile 190); kept
+      as published, flagged as component_gap. SIPRI's Yearbook, the other
+      named source, is not fetched: its nuclear forces chapter is co-written
+      by the same FAS researchers. Context, not a sub-index: it fails the
+      anchor test (docs/series.md).
+
+  - id: nuclear_power_conflicts
+    dial: nuclear
+    tier: A
+    endpoint: https://ucdp.uu.se/downloads/
+    auth: none
+    verified: >
+      Re-tiered B -> A on 2026-09-23. The token-gated API (ucdpapi.pcr.uu.se,
+      header x-ucdp-access-token; 401 without one, re-probed 2026-09-16) is no
+      longer used: UCDP publishes the same releases as plain files on its
+      downloads page, no token. First runs 2026-09-23, archived under
+      data/raw/2026-09/: candidateged/GEDEvent_v26_0_8.csv, 200 text/csv,
+      1,806 events, 1,774 dated 2026-08, 556 August events with a nuclear-armed
+      party; ucdpprio/ucdp-prio-acd-261-csv.zip, one CSV of 2,816
+      conflict-years to 2025, 80 years with a nuclear-armed party. Field names
+      (side_a, side_b, country, date_start, deaths_*; year, location) are now
+      observed, not inferred from API docs.
+    backfill: >
+      Done 2026-09-23 (tools/backfill.py): ged/ged261-csv.zip for 1989-2025,
+      then the 2026 candidate files, de-duplicated by event id, newest file
+      winning. data/history/series/nuclear_power_conflict_monthly.json (140
+      months, last 8 provisional) and nuclear_power_active_conflicts.json.
+      SEAM: candidate files code fewer, larger events (16 deaths/event in 2026
+      against 9 in 2025), so event counts halve at the seam while deaths stay
+      level. Compare deaths across it, never events.
+      COUNTING RULE TIGHTENED 2026-10-05, after UCDP's codebook notes to API
+      users, and the series rebuilt: a nuclear-armed GOVERNMENT on a side,
+      in state-based conflict (type_of_violence 1, insurgencies against one
+      included) or one-sided violence (3, its attacks on civilians); violence
+      merely located in a nuclear state, and non-state conflict (2), do not
+      count; deaths are UCDP's `best` (deaths_unknown was being dropped); each
+      event is spread over its date_start..date_end window by days. The last
+      fixed a real artifact: 2022-02 had read 23,317 deaths because invasion
+      events known only as "from 24 February" were filed under February; it
+      now reads 3,591 and March 27,356. The 2026-09-23 counts in `verified`
+      above are the old rule's.
+    implemented: >
+      ucdp_ged (newest monthly candidate file) and ucdp_prio (newest annual
+      UCDP/PRIO conflict file). Two handlers because one handler is one URL is
+      one archived blob. GED carries intensity — event counts and battle deaths —
+      and PRIO carries structure, whether a nuclear-armed state is party to an
+      active state-based conflict at all. Intensity without structure cannot
+      distinguish a war starting from a war continuing.
+    guards: >
+      The API's hazard was an ignored filter; a file's is THE WRONG FILE. The
+      candidate filename increments monthly and the page also carries a
+      January-June roll-up (GEDEvent_v26_01_26_06.csv) and .xlsx twins, all of
+      which would parse. So neither handler guesses a name: each reads the
+      downloads page and takes the newest link matching an exact pattern, and
+      the archived meta records which file it was. ucdp_ged raises unless most
+      events fall in the month the filename names (tested: the roll-up
+      relabelled as June is refused, 1,768 of 10,051). Late revisions to
+      earlier months are emitted labelled as partial. Both refuse HTML, missing
+      columns, and a result with no nuclear-armed party. Party matching is done
+      in code, by name, so the scope decision is reviewable.
+    not_a_dial: >
+      Observations only; score_series.py does not read them. Trailing-12-month
+      deaths separate the quiet anchors from 2022-02, then put 2024 at five
+      times the invasion month — see plan/source-candidates.md. A sub-index,
+      per the working rule on sub-indices.
+    fallback: >
+      ACLED — https://acleddata.com/api/acled/read, OAuth2 password grant at
+      https://acleddata.com/oauth/token (username/password/grant_type/client_id).
+      Re-probed 2026-09-12: the old email+key query-string scheme is GONE. An
+      unauthenticated read returns 403 {"message":"Access denied"}; a token POST
+      with wrong credentials returns 400 invalid_grant, which is how the grant
+      shape was confirmed without a key.
+    note: >
+      Implemented as acled_conflict. Scope is direct AND proxy involvement: a
+      nuclear-armed state named as actor1 or as an associated actor. The proxy
+      half INHERITS ACLED's own actor coding — that judgement is ACLED's, not the
+      rubric's, and a hostile analyst should be told so rather than discovering it.
+      BLOCKED, and as of 2026-09-14 the CAUSE IS SETTLED: ACLED's API is a
+      MEMBERSHIP TIER FEATURE and this account is on the tier that lacks it.
+      ACLED's myACLED FAQ (https://acleddata.com/myacled-faqs) carries an
+      access-levels table listing API under Research, Partner and Enterprise,
+      and NOT under Open. Nothing is misconfigured; there is no fix in code.
+      Observed behaviour is exactly what that predicts. The OAuth2 token
+      exchange succeeds (Bearer, expires_in 86400, refresh 14 days) and
+      GET /oauth/userinfo with that token returns 200 and the correct profile,
+      so the credential is valid and the header is honoured. Cookie
+      authentication — ACLED's documented alternative — also succeeds: POST
+      /user/login?_format=json returns 200, uid 218120 and a session cookie.
+      Both authenticated paths then get 403 {"message":"Access denied"} from
+      /api/acled/read, byte-identical with no params, with limit=1, with a
+      country filter, and on /api/deleted/read. /api/user/read and
+      /api/client/read return a DIFFERENT 403 in the API's structured envelope
+      ("Invalid URL"), so /api/acled/read is a real route refused by an access
+      check above it. _format is honoured (csv, json, xml each return the
+      refusal in their own encoding), so routing and formatting are fine.
+      WITHDRAWN INFERENCE, recorded rather than deleted: an earlier pass read
+      the token's scope claim ["authenticated"] as evidence of an account with
+      no data-access role. That does not hold. ACLED's API authentication guide
+      instructs EVERY client to send scope=authenticated as a hardcoded token
+      parameter, so an entitled Research account's token carries the same scope.
+      The claim is a constant, not a signal, and cannot distinguish entitled
+      from unentitled. The handler now sends it, per that guide.
+      ACLED's "Elements of ACLED's API" page documents three DISTINCT 403
+      bodies: consent, incomplete profile, and plain "Access denied" (not logged
+      in, no administrator role, or no "API" access group). We get the third.
+      The cookie test disposes of "not logged in" outright, and the FAQ
+      identifies the API access group for what it is: the mechanism behind the
+      membership tier. The FAQ also confirms the old key scheme ended
+      2025-09-15 with no new keys issued.
+      REMEDY is an ACCESS REQUEST, not a code change and not a portal checkbox:
+      access@acleddata.com for access-level questions and trials (explain the
+      business and use case), licensing@acleddata.com for a Partner/Enterprise
+      licence. A new licence takes about one working day to propagate, so a read
+      failing immediately after an upgrade proves nothing yet. Research is the
+      cheapest tier carrying API.
+      TRIAGE CONSEQUENCE: the declared fallback carries a membership cost
+      the primary does not. UCDP is primary here and now runs from free public
+      files, so ACLED is worth paying for only if UCDP proves insufficient.
+      CONSEQUENCE FOR THE HANDLER: the read parameter spelling (actor1,
+      actor1_where, assoc_actor_1, assoc_actor_1_where, event_date,
+      event_date_where, limit) REMAINS UNVERIFIED — no read has ever returned a
+      body. An access level carrying the API is the prerequisite; validating
+      those parameters is the work after it, not something these runs settled.
+
+  - id: arms_control_standing
+    dial: nuclear
+    tier: C
+    endpoint: null
+    verified: "no feed; treaty status changes are rare and individually newsworthy"
+    note: Event cadence. Manual is correct here — a handful of events per decade.
+    hand_kept_log: >
+      data/events/nuclear_events.yml, started 2026-10-04, shared by
+      arms_control_standing, doctrinal_signalling and
+      decision_timeline_compression: 18 formal acts by nuclear-armed states
+      since 2015, each quoted from a primary page and validated in CI by
+      tools/check_events.py. Direction (erodes / restrains) is fixed by event
+      type. Treaty status is not entered twice: the arms-control events in
+      data/events/treaty_events.yml are added to the tally by the checker. 8
+      known events are pending a primary source (most because the Russian Foreign
+      Ministry, Defense Department, IAEA, CTBTO and KCNA sites refuse requests
+      from here).
+    finding: >
+      CONTEXT, NOT SCORE. Trailing-12-month counts do not order the anchors:
+      2016-11 (hand 45) has two eroding events, both North Korean tests, and
+      one restraining, the Iran deal taking effect; 2022-02 (hand 68) has
+      three eroding and two restraining, because the P5 and Geneva statements
+      fall in its year, so the two net the same.
+      The invasion itself is not a formal act of the listed kinds, and the
+      signalling the 60-79 band names is speech, excluded by rule. The worst
+      month is 2023-11, four of its seven events Russia's CFE exit and its
+      three replies. What it shows cleanly: since 2022 every eroding event is
+      an act and every restraining event but one is a statement. See
+      docs/series.md.
+
+  - id: doctrinal_signalling
+    dial: nuclear
+    tier: D
+    endpoint: null
+    verified: "no source; requires judgement on statements and exercises"
+    recommendation: KEEP as event-driven, expert-coded. Never a monthly obligation.
+    hand_kept_log: >
+      data/events/nuclear_events.yml (see arms_control_standing) records the
+      formal acts — alert orders, doctrine changes in the issuing
+      government's own words, testing, weapons stationed abroad — and
+      excludes statements and threats by rule. The judgement this indicator
+      needs is still a reader's.
+
+  - id: decision_timeline_compression
+    dial: nuclear
+    tier: D
+    endpoint: null
+    verified: "no source"
+    recommendation: KEEP as event-driven. Also a pre-registered trigger, so it cannot be missed quietly.
+    hand_kept_log: >
+      data/events/nuclear_events.yml holds one relevant entry: the US and
+      China affirming "the need to maintain human control over the decision
+      to use nuclear weapons" (2024-11-16). No act moving the other way has
+      been found on a primary source.
+
+  - id: geopolitical_risk_index
+    dial: nuclear
+    tier: A
+    endpoint: https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls
+    auth: none
+    verified: >
+      200 application/vnd.ms-excel, 2.7 MB legacy .xls (the only formats
+      offered are .xls and Stata .dta — no CSV), one sheet, 1,520 consecutive
+      months 1900-01..2026-08, codebook in its own var_name/var_label columns.
+      Handler gpr, first run 2026-09-23: 3,020 observations. Needs xlrd.
+    confidence: low
+    note: >
+      CONTEXT, NOT SCORE. Caldara & Iacoviello's index counts newspaper
+      articles about war, threats and terrorism: it measures ATTENTION. Tested
+      2026-09-23 (docs/series.md): fitted on 2016-11/2022-02, the headline
+      reproduces 2020-03 to 0.2 but misses 2021-01 by 7.6, puts 2026-03 at 87.5
+      (the band the 2026-09 reading rules out) and runs off the scale at 108 in
+      2026-05. The threats sub-index fits the anchors best (within 3.5) and
+      puts 2022-04 at 83 while reading today 14 points under the hand score.
+      The nuclear-threat article share (Cat.4) is LOWER at 2022-02 than at
+      2016-11 and peaks at the 1961-63 test-ban years, not Cuba: it tracks
+      nuclear news topics, not danger.
+    category_labels: >
+      The file names its category shares only Cat.1..Cat.8. The order (war
+      threats, peace threats, buildups, NUCLEAR THREATS, terror threats,
+      beginning of war, escalation, terror acts) is from the authors' paper and
+      was checked against the data, not assumed: each category peaks where
+      that order predicts. The handler re-checks two of those peaks on every
+      run so a reordered file fails loudly.
+
+  # ---- biological ---------------------------------------------------------
+  - id: pandemic_potential_outbreaks
+    dial: biological
+    tier: B
+    endpoint: https://www.who.int/api/emergencies/diseaseoutbreaknews
+    auth: none
+    verified: >
+      200; JSON 'value' list of DON bulletins with PublicationDateAndTime and
+      an expanded EmergencyEvent. Confirmed live 2026-09-21 (1 bulletin in
+      2026-09 so far: an Ebola/Bundibugyo update, DRC).
+    note: >
+      GHO's OData catalogue (the previous primary) is annual country health
+      statistics — vaccination coverage, IHR capacity scores — with no live
+      outbreak signal. That's the who_gho/census_btos trap on this repo's own
+      indicator: a reachable endpoint proving connectivity, not the metric.
+      surveillance_capacity below already covers the one GHO indicator that's
+      actually in that shape (SDGIHR2021), so re-pointing who_gho at a
+      different GHO indicator would duplicate it, not fix it.
+    caution: >
+      This endpoint is UNDOCUMENTED — reverse-engineered from the DON page's
+      own search widget (view-source on
+      https://www.who.int/emergencies/disease-outbreak-news, look for
+      "diseaseoutbreaknews" in a data-sourceurl attribute), not a published,
+      versioned API. WHO owes it no stability guarantee. Downgraded to tier B
+      for that reason, despite being the only source that actually measures
+      the thing. assert_not_html() still guards the soft-404 case; a contract
+      change (renamed fields, moved endpoint) will make the handler fail
+      loudly instead of silently, per this repo's own rule, but "fail loudly"
+      is not "never breaks."
+    h5n1_series: >
+      SECOND INPUT, added 2026-09-23: monthly human H5N1 cases reported to WHO,
+      as republished by Our World in Data
+      (ourworldindata.org/grapher/h5n1-flu-reported-cases.csv, 200 text/csv,
+      32 entities, 1997-01..2026-07; source WHO Global Influenza Programme).
+      Handler owid_h5n1; data/history/series/h5n1_human_cases.json carries
+      monthly cases, trailing-12-month cases and countries reporting. OWID's
+      World total for 2003-01..2026-01 is 998 against 993 in WHO's own
+      cumulative table (cited in the 2026-09 reading) — close, not exact.
+      NOT A DIAL INPUT, and it fails the anchor test by construction: the two
+      highest biological anchors (2020-03 = 72, 2021-01 = 70, COVID) had 0 and
+      1 H5N1 cases in the trailing year. It is one pathogen's spillover count
+      and cannot see sustained human-to-human transmission, which is what band
+      60-79 turns on. It is also partly a testing count (the 2024 peak was
+      mostly US farm workers under active testing), and the US left WHO on
+      2026-01-22: no US case appears after 2025-02, and a falling count since
+      cannot distinguish less virus from less reporting. Last 3 months
+      provisional by declared judgement; the reporting lag is not yet measured.
+    don_series: >
+      HISTORY, added 2026-10-05: the who_gho handler now pages every DON
+      bulletin since 2015-01-01 (965 on 2026-10-05; $top is capped at 100, and
+      each page must report the same @odata.count) and archives one row per
+      bulletin, keyed on the page Id because WHO's DonId is reused.
+      data/history/series/disease_outbreak_bulletins.json carries monthly and
+      trailing-12-month counts of all bulletins and of priority-pathogen
+      bulletins, picked by the word rule in
+      data/reference/don_priority_pathogens.yml (WHO R&D Blueprint list plus
+      IHR Annex 2's always-notifiable diseases), fixed and committed before any
+      bulletin was counted. 601 of 965 match.
+    finding: >
+      CONTEXT, NOT SCORE. Fails the anchor test in order, not just in level:
+      trailing-12-month priority bulletins are 96, 80, 39, 17 at 2016-11,
+      2020-03, 2021-01, 2022-02 (hand 45, 72, 70, 55). The count measures WHO's
+      publishing: bulletins fell from 154 (2015) to 40 (2025), much of the
+      early volume being per-batch MERS reports, and COVID has 11 bulletins in
+      total, none between 2020-01-21 and 2020-11-06, because WHO reported it
+      in situation reports. It also cannot say whether a PHEIC is in force,
+      which is what band 60-79 turns on. Useful for dating the first WHO
+      report of an outbreak. See docs/series.md.
+    pheic_log: >
+      HAND-KEPT, added 2026-10-05: data/events/pheic_events.yml, every IHR
+      decision since 2014 on whether an event is a PHEIC (8 declared, 6
+      ended, 14 committee meetings that declined), quoted from WHO's own
+      statements and checked by tools/check_events.py, which also fails if an
+      open emergency's latest continuation is more than six months old.
+      FINDING: polio has been a PHEIC continuously since 2014-05-05, so one
+      was in force in all 142 months 2015-01..2026-10 and "Active PHEIC"
+      (band 60-79) holds for the whole series read literally; without polio,
+      90 months. All four anchors have a non-polio PHEIC in force, two of them
+      scored in 40-59 (2016-11 Zika, 2022-02 COVID). Context for the band's
+      opening clause and the pheic trigger, not a sub-index. Whether polio's
+      standing emergency counts is a v0.2 question. See docs/series.md.
+
+  - id: surveillance_capacity
+    dial: biological
+    tier: C
+    endpoint: null
+    verified: "GHS Index and IHR self-assessments are annual"
+    note: Annual. Fine.
+    flunet_series: >
+      A MONTHLY MEASURED INPUT, added 2026-09-23, for the reporting-compliance
+      half of this indicator (funding stays annual and manual). WHO FluNet via
+      xMart OData (https://xmart-api-public.who.int/FLUMART/VIW_FNT, no key,
+      weekly by country since 1995). Handler who_flunet;
+      data/history/series/flunet_surveillance.json carries countries testing,
+      specimens tested and A(H5) detections per month, 2015-01..2026-09.
+      Fetched one year per request because the server pages at 120,000 rows,
+      refuses to page without $orderby and timed out on page two; each year is
+      checked whole (row count = @odata.count, every row inside the year).
+      FINDINGS: COVID shows as a surveillance collapse, 142 countries testing
+      in 2020-03 to 88 in 2020-05, recovered to 132 by 2021-01 — the "capacity
+      contracting" clause of band 60-79, and only that clause. No relationship
+      to the four anchor scores, as expected: they turn on outbreaks. The US
+      still reports weekly after leaving WHO (through 2026-08-31). 2026 runs
+      2-8 countries below the same month of 2025 (Jan 159 vs 161 ... Jun 145
+      vs 153); January is probably final, later months may still fill in.
+      Last 3 months provisional (measured lag: weeks 5-10 back still 10-20
+      countries short). A sub-index input; not wired into the dial.
+    spar_series: >
+      ANNUAL CONTEXT, added 2026-10-05: the IHR self-assessment named in
+      `verified` above. Each State Party's yearly report on its own core
+      capacities (IHR Article 54, SPAR), from WHO's Global Health Observatory
+      OData API (https://ghoapi.azureedge.net/api/, no key) in three tables,
+      one per questionnaire: SDGIHR 2010-2017, SDGIHR2018 2018-2020,
+      SDGIHR2021 2021 on (filtered to the total and C05 surveillance rows;
+      unfiltered it is 33 MB). Handler who_spar;
+      data/history/series/ihr_self_assessment.json carries, per year, how many
+      filed, who was listed but did not file (from 2018), and the mean
+      self-score. Newest year provisional (late filing). FINDINGS: scores do
+      not carry across questionnaires (mean 71.4 in 2017, 60.7 in 2018) and
+      do not register COVID (2020 mean rose); the US rated its own
+      surveillance 100 every year 2021-2024. Who files is the measurement:
+      125 in 2015, 194 of 195 in 2024; for 2025 the US and Iran did not file,
+      the US's first gap since 2010. Fails the anchor test (within SPAR the
+      order of non-filers matches 2020 > 2021 > 2022, by 22, 11, 10; across
+      the 2018 change it does not). Context, not a sub-index. See
+      docs/series.md.
+
+  - id: biosecurity_governance
+    dial: biological
+    tier: C
+    endpoint: null
+    verified: "BWC status, synthesis-screening adoption — annual, manual"
+    note: Annual. Fine.
+    hand_kept: >
+      HAND-KEPT, added 2026-10-05: data/events/biosecurity_events.yml. The
+      rubric note's three parts kept apart: BWC (a verification STAGE set
+      by the type of each Review Conference or Meeting of States Parties
+      decision, read from its UN document; complaints under Articles V and
+      VI and meetings closing without consensus recorded, not staged) and
+      RESEARCH OVERSIGHT (US gain-of-function funding status: paused,
+      review, prohibited; other governments not searched). SCREENING is not
+      entered twice: the checker reads it from data/events/ai_bio_events.yml.
+      FINDINGS: verification none at every anchor, under discussion (not
+      negotiation) since the Ninth Review Conference's Working Group,
+      2022-12; that group missed its "preferably before the end of 2025"
+      and twice closed with only a procedural report. US oversight changed
+      three times (2017-12 review, 2025-05 paused, 2026-07 prohibited),
+      federal funding only throughout. Context, not a sub-index.
+
+  - id: ai_bio_convergence
+    dial: biological
+    tier: D
+    endpoint: null
+    verified: "depends on lab evaluation publications, irregular"
+    recommendation: KEEP as event-driven; it is also a trigger condition.
+    hand_kept: >
+      HAND-KEPT, added 2026-10-05: data/events/ai_bio_events.yml. Band
+      60-79's sentence has two halves and the log keeps them apart: UPLIFT
+      (biology evaluations, each filed under a fixed finding in the
+      evaluator's own words — a developer's threshold not ruled out or not
+      reached, a public evaluator's above or below expert baselines) and
+      SCREENING (government rules on buying synthetic DNA, required or
+      voluntary). Checked by tools/check_events.py, which prints both halves
+      side by side and never nets them.
+    finding: >
+      CONTEXT, NOT A SUB-INDEX. Nothing before 2024-04, so all four anchors
+      read zero. Uplift is documented in evaluators' own words: the US
+      institute found a model with bioinformatic tools "at times exceeding
+      measured human expert baselines" (2024-11); Anthropic could not rule
+      out its CBRN threshold for Claude Opus 4 (2025-05) and Google DeepMind
+      put Gemini 2.5 Deep Think at its CBRN alert threshold (2025-08), both
+      adding safeguards; the UK institute says frontier models "have far
+      surpassed PhD-level expertise in biology" (2025-12). Gemini 3 Pro was
+      below its threshold (2025-11). Screening, the control the band names:
+      the UK's is voluntary guidance (2024-10); the US's was a condition on
+      federal research funding (2024-04), ordered revised or replaced
+      within 90 days in May 2025, and no replacement was found. No
+      jurisdiction read requires screening of every buyer. The sentence the
+      2026-09 reading left unassessed reads as met on this record, subject
+      to the scorer's judgement of "corresponding" controls. OpenAI's
+      findings are pending (openai.com refuses automated requests). See
+      docs/series.md.
+
+  # ---- ai_shock -----------------------------------------------------------
+  - id: frontier_training_compute
+    dial: ai_shock
+    sub_index: capability_velocity
+    tier: A
+    endpoint: https://epoch.ai/data/notable_ai_models.csv
+    auth: none
+    verified: "200; CSV with 'Training compute (FLOP)' and 'Publication date' columns"
+    backfill: full model history
+    note: Directly supports the doubling-interval metric the rubric actually wants.
+
+  - id: autonomous_task_horizon
+    dial: ai_shock
+    sub_index: capability_velocity
+    tier: A
+    endpoint: https://epoch.ai/data/benchmark_data.zip
+    auth: none
+    verified: >
+      Re-tiered C -> A on 2026-09-24. Was "METR publishes irregularly; no
+      feed" — Epoch's benchmarking hub republishes METR's results as
+      metr_time_horizons_external.csv inside one zip (200 application/zip,
+      2.3 MB, CC BY 4.0 per its README), alongside the Epoch Capabilities Index
+      (epoch_capabilities_index/eci_scores.csv, 268 models 2023-02..2026-09).
+      Handler epoch_benchmarks; history in
+      data/history/series/ai_capability_frontier.json.
+    note: >
+      METR-Horizon-v1.1 ROWS ONLY. The file mixes v1.1 (24 rows, the only ones
+      with the 80% horizon the rubric's "fixed reliability" wants), v1.0 (3)
+      and an unlabelled older method (23), which disagree about the same
+      models (o3 91 vs 120 min, GPT-5 137 vs 203). METR evaluates selectively
+      and late: its newest scored release is 2026-04-07 while ECI lists
+      2026-09 models, so later months carry the horizon as a FLOOR
+      (metr_floor) with no doubling time. The top estimate is wide — 1,045 min,
+      interval 509-3,304 — and is a pre-release preview model
+      (claude-mythos-preview-early), so it measures capability, not deployment.
+    findings: >
+      Frontier 50% horizon 4.0 min (2023-06) -> 1,045 min (2026-04); 80%
+      horizon 0.9 -> 186 min. Doubling time on the trailing 24 months' frontier
+      records: 6.0 months at 2024-12, then 3.0-3.6 from mid-2025, steady — fast
+      but not accelerating, which is the signal the rubric keys on. That is
+      about twice the pace of frontier compute (~6.7-month doubling). No
+      calibration anchor falls inside the data (it starts 2023), so the usual
+      anchor test cannot be run. Against the measured ai_shock dial the
+      divergence is plain: 2025-06 -> 2026-04 the horizon grew 8.7x while the
+      compute-driven dial moved 47.7 -> 48.2. Recorded, not wired.
+
+  # deployment_autonomy — NOT cut. It is close to the whole midnight condition
+  # for this dial, and cutting it for being hard to measure would let
+  # measurability decide what counts. Decomposed instead into a measurable
+  # breadth term, a measurable floor, and a named hole.
+
+  - id: ai_deployment_breadth
+    dial: ai_shock
+    sub_index: deployment_autonomy
+    tier: B
+    endpoint: https://www.census.gov/hfp/btos/downloads/National.xlsx
+    auth: none
+    verified: >
+      200, content-type application/vnd.openxmlformats-...sheet, 87 KB, and the
+      workbook contains "In the last two weeks, did this business use Artificial
+      Intelligence (AI) in any of its business functions?" — 12 occurrences of
+      'artificial intelligence'. US Census Bureau, biweekly. Probed 2026-09-12.
+      Re-checked 2026-11-19: the 202622 workbook words the same question (same
+      ID, same figures for every cycle both workbooks carry) as "Super
+      Intelligence or SI (formerly referred to as Artificial Intelligence or
+      AI)", with examples rewritten to lead with generative uses. The handler
+      accepts either wording and notes which it read. Cycle 202525 is no longer
+      published for this question.
+    confidence: high
+    note: >
+      MEASURES BREADTH, NEVER OVERSIGHT. The survey asks whether AI is used, not
+      whether a human can still veto it. It supplies one factor of
+      breadth x autonomy-fraction, not the product.
+    caution: >
+      A guessed sibling filename, "AI Supplement.xlsx", returned HTTP 200 with
+      content-type text/html at 4 KB — a soft-404 error page wearing a success
+      code. Second instance in this triage of a 200 that is not data. Do not
+      guess Census filenames; enumerate from /hfp/btos/data.
+
+  - id: unsupervised_action_incidents
+    dial: ai_shock
+    sub_index: deployment_autonomy
+    tier: A
+    endpoint: https://incidentdatabase.ai/research/snapshots/ (weekly full snapshot, tar.bz2) ; https://oecd.ai/en/incidents
+    auth: "none for the snapshots. AIID GraphQL is origin-locked — 'Forbidden - Invalid origin' — so it is not used."
+    licence: CC BY-SA 4.0 (license.txt in the snapshot). Share-alike matters only if a derived series is ever published.
+    verified: >
+      2026-10-04: snapshots page 200, newest backup-20260928101247.tar.bz2,
+      108,565,558 bytes, sha256 48c47b24...8f0b; incidents.csv 1,703 incidents,
+      classifications_MIT.csv 1,498 labels. Earlier probe: GraphQL 400 to an
+      empty GET, 403 to a POST from this origin; OECD AIM 200.
+    confidence: medium
+    note: >
+      Documented cases where an automated system acted consequentially with no
+      human intervention. This is a FLOOR on the autonomy fraction — every such
+      incident is a deployment that had no effective veto — and a floor is a real
+      measurement even though it is not the quantity itself.
+    finding: >
+      WIRED 2026-10-04 as handler aiid -> data/history/series/ai_incidents.json.
+      CONTEXT, NOT A SUB-INDEX, and the note above does not survive: a count
+      has no denominator, so it bounds how many incidents happened, never the
+      share of deployments without a veto; and the MIT label used (Entity AI,
+      Intent Unintentional) means the system caused harm unintended, not that
+      no human was present. CSET's "Autonomy Level" label asks the right
+      question but stops at incident 676 (almost nothing after 2023).
+      ANCHOR TEST FAILS: trailing-12-month AI-caused count 26 / 33 / 63 / 52
+      at the four anchors puts 2021-01 above 2022-02; a two-anchor fit misses
+      the others by 2.5-31 points and places 2025-09 at 48 (log) or 62
+      (linear). The anchor months were catalogued 1-4 years after the fact
+      (0% of 2016 incidents entered within a year; 95% of 2025's), and since
+      2022 the count tracks database throughput (22 entries in 2020, 440 in
+      2025). What survives is the MIX: AI acting alone fell from 57-80% of
+      labelled incidents (2016 to early 2022) to 26-27% (mid-2025) as misuse,
+      mostly fraud and scams, rose past it. See docs/series.md.
+
+  - id: human_in_loop_share
+    dial: ai_shock
+    sub_index: deployment_autonomy
+    tier: D
+    endpoint: null
+    verified: "NO SOURCE EXISTS. Nobody publishes the oversight fraction."
+    recommendation: KEEP as a declared hole
+    aei_proxy: >
+      STILL A HOLE — but the nearest published number now has a feed, added
+      2026-09-24. Handler anthropic_aei reads the Anthropic Economic Index
+      (Hugging Face Anthropic/EconomicIndex, CC BY): the share of Claude
+      conversations in the "automation" bucket (directive + feedback loop, of
+      classified conversations) and mean AI autonomy (1-5), for consumer chat
+      and the API separately. data/history/series/ai_delegation_share.json
+      holds five irregular points, 2025-08..2026-05.
+      WHY IT DOES NOT FILL THE HOLE: "automation" means the user handed over
+      the task, not that no human checks the output — a directive conversation
+      still has a person who asked. And it is ONE VENDOR'S traffic, from a
+      frontier lab the ai_shock dial scores. (Recorded plainly because the
+      assistant that wired it is that vendor's model.)
+      FINDINGS: a method break at release 6 (weekly samples -> calendar-month
+      aggregates, Cowork added, Claude Code excluded from the API): API
+      automation jumps ~80% -> ~94% while mean autonomy falls, so the two
+      methods are never joined. Within the weekly-sample method, delegation
+      FELL: API 86.2 -> 83.9 -> 79.8%, consumer 51.1 -> 46.7 -> 45.6%
+      (2025-08, 2025-11, 2026-02). Three points; no anchor in range.
+      NOT ARCHIVED RAW (the first exception; aiid is the second): files up to 219 MB exceed GitHub's
+      limit, so the extract is archived with commit-pinned URLs and SHA-256s
+      verified against Hugging Face's published LFS hashes. Two of ~20 full
+      reads on 2026-09-24 ended early without an error; only the hash caught
+      them. One retry per file, then the run fails.
+    confidence: low
+    rationale: >
+      Previously recommended for cutting, on the grounds that the ai_shock dial
+      aggregates by max(mean, peak-10) and so a guess would not be averaged down
+      but would drive the dial. That leverage problem was real. The response is
+      now structural rather than surgical: rubric.yml carries a CONFIDENCE GATE,
+      and score.py enforces it. A low-confidence component counts toward the mean
+      in full but may not trigger the peak rule, and when it would have, the
+      reading says so explicitly.
+      So the hole stays visible, stays counted, and cannot shout. That is
+      strictly better than deleting the most important question on the dial
+      because the data is inconvenient.
+
+  - id: entry_level_postings_exposed
+    dial: ai_shock
+    sub_index: labour_displacement
+    tier: A
+    endpoint: https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/job_postings_by_sector_US.csv
+    auth: none
+    licence: CC BY 4.0 (cite Indeed Hiring Lab)
+    verified: >
+      2026-10-04: 200, 12 MB CSV, 47 US sectors, daily from 2020-02-01 to
+      2026-09-25. The earlier 404 was the assumed path; the repo's README gives
+      the layout. Implemented as indeed_postings; history in
+      data/history/series/ai_exposed_postings.json.
+    note: >
+      NOT ENTRY-LEVEL. Indeed publishes postings by sector at every level, with
+      no entry-level split, so this is the nearest published thing to the
+      indicator and not the indicator. Exposed and least-exposed sectors are
+      fixed from an outside measure (Eloundou et al. 2023) by the rule in
+      data/reference/indeed_sector_exposure.yml, set before any postings
+      figure was computed.
+    finding: >
+      Fails the anchor test inside the anchors: the three in range (2020-03,
+      2021-01, 2022-02) are all hand-scored with no labour effects, and the
+      exposed/least gap moves 101, 88, 111 across them, highest at the most
+      AI-advanced. The fall from 111 starts nine months before ChatGPT, with
+      the end of the 2021 tech hiring boom, and the gap has risen in 2026.
+      It dates a hiring cycle and cannot attribute it. Context for
+      labour_displacement, not a sub-index. See docs/series.md.
+
+  - id: sector_employment
+    dial: ai_shock
+    sub_index: labour_displacement
+    tier: B
+    endpoint: https://api.bls.gov/publicAPI/v2/timeseries/data/{series_id}
+    auth: "free registration key required"
+    verified: >
+      HTTP 200 but the BODY said REQUEST_NOT_PROCESSED — keyless daily quota
+      exhausted. Status code alone would have recorded a failure as data. This is
+      exactly why ingest.py must validate response bodies, not status codes.
+      Re-probed 2026-09-12: unchanged, same 200 + REQUEST_NOT_PROCESSED.
+    note: >
+      Implemented as bls_labour (POST, key in the body, never the query string).
+      Series: CES0000000001 total nonfarm, CES5000000001 information,
+      CES6000000001 professional/business. The baseline is deliberate — the
+      sub-index scores the GAP, and a gap needs a denominator.
+      SERIES IDS CONFIRMED 2026-09-13, on the first authenticated run: all
+      three returned populated monthly data (128 months, 2016-01 to 2026-08),
+      and the v2 catalog flag returned their official titles — "All employees,
+      thousands, total nonfarm / information / professional and business
+      services, seasonally adjusted". The handler still refuses any series
+      returned empty rather than reporting a hole as a clean run.
+
+  - id: openings_and_quits
+    dial: ai_shock
+    sub_index: labour_displacement
+    tier: B
+    endpoint: https://api.bls.gov/publicAPI/v2/timeseries/data/{series_id}
+    auth: "free registration key required"
+    verified: "same host and quota behaviour as sector_employment"
+    note: >
+      Implemented as bls_labour alongside sector_employment — one POST carries
+      all five series. JTS000000000000000JOR (openings rate) and
+      JTS000000000000000QUR (quits rate), BOTH CONFIRMED 2026-09-13. The
+      standing prediction — that the JOLTS ids were likelier wrong than the CES
+      ids, because the JOLTS series-id layout changed at a redesign — did NOT
+      hold: both ids are current and returned 127 months each.
+      They carry no catalog metadata (the v2 catalog flag returns a null title
+      for JOR and fails the request outright for QUR), so the HTML-shell trap
+      applies to them doubly and they were confirmed by internal consistency
+      instead: quits level / total nonfarm, and openings / (employment +
+      openings), reproduce the published rates to BLS's own 0.1pp rounding
+      across 2026-M04..M07. That is a body-shape check, not a status check.
+
+  - id: provenance_adoption
+    dial: ai_shock
+    sub_index: epistemic_integrity
+    tier: C
+    endpoint: null
+    verified: "C2PA adoption is announcement-driven; no register"
+    recommendation: DOWNGRADE to annual
+    hand_kept: >
+      HAND-KEPT, added 2026-10-05: data/events/ai_provenance_events.yml, the
+      labelling mandates (EU AI Act Article 50(2), China's labelling
+      measures, California SB 942 and AB 853) and adoption by a fifteen-cell
+      watchlist of organisation and role (generator, distributor, capture)
+      fixed before any adoption was searched for, so the answer is "how many
+      of these fifteen", not a press-release count. Quoted from primary
+      pages and checked by tools/check_events.py.
+    finding: >
+      CONTEXT, NOT A SUB-INDEX. Nothing qualifies before 2023-03, so all four
+      anchors read zero and there is nothing to fit. 7 of 15 cells had
+      announced by 2026-10-05 (3 by end 2023, 6 by end 2024, 7 by end 2025);
+      4 have nothing on their own pages (Midjourney, xAI, X, Apple) and 4
+      could not be read here. Adoption flattened after 2024 just as mandates
+      began to bind: China from 2025-09-01, the EU and California from
+      2026-08-02, and both of the latter were pushed back once first. The one
+      narrowing is Meta moving its label out of view for AI-edited posts
+      after retouched photos were flagged. The log dates announcements; no
+      source says what share of content carries provenance, which is what
+      band 0-19's "near-universal" asks. See docs/series.md.
+
+  - id: synthetic_media_election_incidents
+    dial: ai_shock
+    sub_index: epistemic_integrity
+    tier: A
+    endpoint: https://incidentdatabase.ai/research/snapshots/ (same weekly snapshot as unsupervised_action_incidents)
+    auth: none
+    verified: >
+      2026-10-04: endpoint found (the weekly full snapshot; the GraphQL API is
+      origin-locked). Read by handler aiid.
+    note: >
+      No published label marks an incident as an election deepfake, so a word
+      rule fixed before counting picks them out:
+      data/reference/aiid_election_synthetic.yml. Changes to it are new dated
+      versions, never edits.
+    finding: >
+      WIRED 2026-10-04 as election_synthetic in
+      data/history/series/ai_incidents.json, with the matched incident ids.
+      CONTEXT, NOT A SUB-INDEX. 56 matches; by hand afterwards, 1 clearly
+      wrong (852), 2 doubtful (801, 1381), about 9 missed (US campaign ads
+      worded "campaign"/"candidate", left out on purpose). The anchors are
+      all 0 or 1, so there is nothing to fit. The count peaks at 27
+      (trailing 12 months, 2024-11), the global election year, and falls to
+      9 by 2025-09. Ten matches are Kosovo, all entered June 2026 by one
+      cataloguing effort: 10 of the 18 matches since 2025-08.
+      Election monitors, the rubric's second source, publish no count.
+
+  - id: synthetic_share_of_ranked_content
+    dial: ai_shock
+    sub_index: epistemic_integrity
+    tier: D
+    endpoint: null
+    verified: "NO SOURCE. Would require original crawling and classification."
+    recommendation: CUT
+    rationale: >
+      Original research at monthly cadence, with classifier accuracy that would
+      itself need defending. The epistemic sub-index survives on provenance
+      adoption plus incident counts, which are real.
+
+  - id: top3_frontier_compute_share
+    dial: ai_shock
+    sub_index: concentration
+    tier: A
+    endpoint: https://epoch.ai/data/notable_ai_models.csv
+    auth: none
+    verified: "derivable from the same verified CSV, grouped by Organization"
+
+  - id: independent_frontier_trainers
+    dial: ai_shock
+    sub_index: concentration
+    tier: A
+    endpoint: https://epoch.ai/data/notable_ai_models.csv
+    auth: none
+    verified: "derivable from the same verified CSV — count of orgs above a compute threshold"
+
+  - id: evaluation_access
+    dial: ai_shock
+    sub_index: concentration
+    tier: C
+    endpoint: null
+    verified: "lab policy documents; changes are rare and announced"
+    recommendation: DOWNGRADE to annual, with event override when a policy changes
+    hand_kept: >
+      HAND-KEPT, added 2026-10-05: data/events/ai_evaluation_access_events.yml,
+      every act found that gives, binds, uses or takes away an outside
+      party's access to evaluate frontier models, quoted from government and
+      evaluator pages and checked by tools/check_events.py. Tier is fixed by
+      type: binding access (an authority tests the model itself), binding
+      reporting (developers report their own tests), voluntary, unbinds,
+      withdraws, and used (an evaluator's own word that it tested a named
+      model before release). Tiers are printed apart, never summed.
+    finding: >
+      CONTEXT, NOT A SUB-INDEX. The first entry is 2023-07, so all four
+      anchors read zero and there is nothing to fit. Binding access exists in
+      one place: the EU AI Act's Article 92, enacted 2024-08-01 and usable
+      from 2026-08-02. Every other binding duty is self-reporting, and the
+      only US federal one (EO 14110) was revoked after fifteen months; the
+      US record since is voluntary agreements, an evaluator reconstituted
+      twice, and an order to challenge California's reporting law. Access
+      used: four published pre-release evaluations, two joint US-UK in late
+      2024, none for sixteen months, then two by the UK alone in 2026. No
+      access_withdrawn event was found, so band 60-79's "being withdrawn" is
+      not on the record; 40-59's "voluntary and revocable" is, outside the
+      EU. A missing publication is not missing access. See docs/series.md.
+
+  # ---- democratic_integrity ----------------------------------------------
+  - id: dem_electoral_administration
+    dial: democratic_integrity
+    sub_index: electoral_administration
+    tier: C
+    endpoint: null
+    verified: "certification is per-election; MIT EDSL publishes via Harvard Dataverse"
+    note: Election-cycle cadence, not monthly. Manual is correct.
+    hand_kept_log: >
+      data/events/election_admin_events.yml, started 2026-10-05: five
+      certification refusals since 2020 (a body failing to certify, never a
+      lone dissent), one plea for a refusal, and two removals of an election
+      official by a legislature, each quoted from a state, county or court
+      page. Four federal actions (executive orders on elections, voter-roll
+      suits) are recorded with no direction: the rubric's hard list does not
+      name federal action, and admitting it is an open method decision. Nine
+      known events are pending a primary page. NOT complete: the refusals
+      were found from advocacy trackers and confirmed one by one, and no list
+      of official removals exists to check against.
+    finding: >
+      It counts attempts, not outcomes. The 12 months to 2024-08 hold more
+      counted erosions than January 2021, and every refusal with a confirmed
+      outcome was certified within ten days. Everything the 2026-09 reading
+      cites on elections is federal, which this list cannot count. See
+      docs/series.md.
+
+  - id: dem_judicial_constraint
+    dial: democratic_integrity
+    sub_index: judicial_constraint
+    tier: A
+    endpoint: https://www.courtlistener.com/api/rest/v4/search/
+    auth: "token (free account), header Authorization: Token <key>"
+    verified: >
+      200; real JSON, 29,881 results on a test query, no auth needed
+      (2026-09-12). Re-checked 2026-11-19: anonymous v4 search now returns 401
+      "Authentication credentials were not provided", so the handler requires
+      COURTLISTENER_API_KEY and skips, rather than fails, without it.
+    note: >
+      Retrieves the opinions. Coding NON-COMPLIANCE from them still needs a
+      person and a published coding rule — the API narrows the haystack, it does
+      not score the dial.
+
+  - id: dem_legislative_constraint
+    dial: democratic_integrity
+    sub_index: legislative_constraint
+    tier: D
+    endpoint: null
+    verified: >
+      GAO appropriations-law search returned 403; no API. Congress.gov API's
+      403 re-checked 2026-09-21 now that a key is available: it was
+      API_KEY_MISSING, not a tier wall like ACLED's — a bogus key changes the
+      error to API_KEY_INVALID, confirmed without spending the real one, and
+      X-Api-Key as a header (not a query string) is accepted, so the key
+      never lands in the archived URL. But the key does not reach the hard
+      indicators below: Congress.gov has no GAO, subpoena, or IG data at all.
+    recommendation: KEEP as event-driven
+    note: >
+      GAO Impoundment Control Act decisions are the best hard indicator in the
+      whole rubric — a nonpartisan legal finding, dateable and countable — and
+      they have no feed. Manual, but they are rare enough to track by hand.
+      IG removals likewise. KEEP, event-driven.
+    gao_feeds_checked: >
+      Checked 2026-09-24, and NOT WIRED — recorded so the search is not
+      repeated. (1) https://www.gao.gov/rss/reports.xml is live (200, valid
+      RSS) but carries AUDIT REPORTS ONLY (/products/gao-NN-NNNNNN; no B-
+      numbered legal decisions) and only the latest 25 items, about one week.
+      Pulled monthly it would see roughly one week in four: a count mostly
+      missing, of the wrong documents. (2) GAO's feed index and legal pages
+      answer 403 to scripts; guessed feed names (legal, decisions,
+      bid-protests, testimonies, legal-decisions) returned 404 and others
+      (appropriations-law, bidprotests, testimony, impoundment, products)
+      timed out, and guessing stopped there. (3) GovInfo's GAOREPORTS
+      collection ("GAO Reports and Comptroller General Decisions", 16,569
+      packages) ends in 2008 — checked by dateIssued via /published, since
+      the collections endpoint's date filter is last-MODIFIED, the same trap
+      as Congress.gov's. ICA decisions stay hand-tracked.
+    hand_log: >
+      data/events/gao_ica_decisions.yml, started 2026-09-24: every decision on
+      GAO's ICA list from 2010 onward (20 entries, 19 decisions plus one
+      reconsideration), each confirmed against its own GAO product page and
+      quoting GAO's conclusion. No-violation findings are recorded as well as
+      violations. tools/check_events.py validates it in CI and prints counts:
+      a decision found a violation if its finding is violation or mixed.
+      At most one violation finding a year 2010-2024; seven in 2025. GAO's
+      list shows nothing after 2025-09-29 as of 2026-09-24.
+
+  - id: dem_legislative_oversight_hearings
+    dial: democratic_integrity
+    sub_index: legislative_constraint
+    tier: D
+    endpoint: https://api.congress.gov/v3/committee-meeting/{congress}/{chamber}
+    auth: "free api.data.gov key, header X-Api-Key (confirmed 2026-09-21)"
+    verified: >
+      Checked against the live OpenAPI spec served at api.congress.gov, not
+      just probed — the list endpoint's schema (`committeeMeetings`) carries
+      only chamber/congress/eventid/updateDate/url. `type` (Hearing vs.
+      Markup vs. Meeting) and `date` exist only on the per-event DETAIL
+      resource (`CommitteeMeetingDetail`), one call per eventId. The list's
+      only date filter, fromDateTime/toDateTime, filters `updateDate` — when
+      the record last changed, not when the meeting happened — so it cannot
+      scope a month of hearings either. A monthly "oversight hearing volume"
+      figure would mean paging the full ~2-year congress list (event counts
+      in the hundreds to low thousands per chamber) and fetching every
+      event's detail to learn its type and date, every month, from scratch.
+    recommendation: >
+      DO NOT WIRE as a monthly handler. The cheap call (list) doesn't carry
+      the field the metric needs, and the call that does (detail) doesn't
+      scope by date — this is the census_btos/who_gho trap the working rules
+      warn about (a reachable endpoint that proves connectivity, not the
+      metric) with an added cost problem on top. KEEP as event-driven, same
+      as the hard indicators on this sub_index, unless a cheaper Congress.gov
+      route turns up.
+    note: >
+      Recorded so the next person with this key doesn't re-spend an hour
+      re-discovering the list/detail split. If oversight hearing volume ever
+      gets automated, congress.gov's committee-meeting isn't the route.
+
+  - id: dem_impeachment_resolutions
+    dial: democratic_integrity
+    sub_index: legislative_constraint
+    tier: B
+    endpoint: https://api.congress.gov/v3/bill/{congress}/hres
+    auth: "free api.data.gov key, header X-Api-Key (confirmed 2026-09-21)"
+    handler: congress_impeach
+    verified: >
+      RUN 2026-10-02 with a real key (handler congress_impeach): every House
+      resolution of the 114th-119th Congresses (8,166) listed and paged to
+      pagination.count with no repeats; 85 titled "Impeaching ...", each with
+      its full action history and sponsor. Both cautions below were checked:
+      the title pattern holds in every Congress since 2015 (the 33 other
+      titles mentioning impeachment are rules, inquiries, trial managers and
+      expungements, archived as excluded), and no date filter is used at all —
+      each Congress is listed whole, so the updateDate gotcha cannot drop
+      anything. Recorded as first written (spec only, no key):
+      Unlike committee-meeting, the /bill LIST response (schema `Bill`)
+      carries `title` and `latestAction` inline, so no per-item detail call
+      is needed to find candidates. Articles of impeachment are ordinary
+      House resolutions whose title reliably starts "Impeaching ..." — a
+      clean, low-noise text match done client-side (this repo's usual move
+      when the API itself has no keyword search — confirmed there is none,
+      anywhere in this API). For the small number of matches (impeachment
+      resolutions run at most a handful per congress), the per-bill
+      `/actions` sub-resource gives a typed action history (`type`:
+      IntroReferral, Committee, Floor, Discharge, BecameLaw, ...), which is
+      enough to tell "referred and never touched again" from "got a hearing,
+      a discharge vote, or a floor vote" without reading any text by hand.
+    recommendation: >
+      KEEP AS CONTEXT, DO NOT WIRE INTO THE DIAL. It fails the anchor test
+      the way unsc_vetoes and press_freedom did. Of 85 resolutions since
+      2015, 74 were never acted on whichever party filed; 3 were adopted,
+      every one under divided government, and 8 more were acted on, mostly a
+      single member forcing a vote that was then tabled or sent to
+      committee. "Acted on" mostly reads House-vs-president alignment, which
+      election results already give. The new fact is the target: 17
+      resolutions against federal judges since 2025-02, 16 of them filed by
+      the president's own party, none acted on (before 2024 there were none) —
+      relevant to judicial_constraint as
+      pressure on courts, the opposite of oversight. See docs/series.md.
+    note: >
+      This measures whether Congress's own constitutional check on the
+      executive gets used or dies quietly — adjacent to, but not the same
+      as, this sub_index's declared hard indicators (GAO/subpoena/IG), and
+      it says nothing about whether the underlying conduct was actually
+      illegal. That's still a human call, the same as everywhere else this
+      project asks one. Recorded 2026-09-21 at the user's suggestion; built
+      2026-10-02. Adding it to rubric.yml's hard/soft list is still a
+      scored, on-the-record decision, and the anchor look above argues
+      against it.
+
+      DIRECTION, flagged by the user before this was ever built: the raw
+      count is not the signal, and scoring it as one would be the same
+      mistake press_freedom's incident count already made once for this same
+      dial (see docs/sources.md — incidents tracked protest POLICING, not
+      constraint on office, and scored May 2020 worse than a certified
+      election). A resolution that gets a real hearing or vote, or succeeds,
+      means the check WORKED — that argues the score should hold or improve,
+      not worsen. The risk signal is specifically the GAP: filed against
+      documented misconduct, then buried at referral with nothing after. Any
+      future handler must emit filed-vs-actioned as two numbers, never a
+      single "impeachment resolution count" — a single count is genuinely
+      ambiguous between "oversight is working" and "oversight is theater."
+    implemented: >
+      2026-10-02. ingest reads the current and previous Congress (about 120
+      requests; the key allows 5,000 an hour); backfill.py --only
+      congress_impeach rebuilds data/history/series/impeachment_resolutions.json
+      from every Congress since 2015. Each resolution is classified by TARGET
+      (executive / judicial, from the office named in the title; a title
+      naming no office but the sitting president, as H.Res.1532 of 2022
+      does, is executive) and by the furthest STAGE it reached (referred /
+      committee / floor / adopted, from typed Congress.gov actions; a
+      companion resolution's adoption disposing of the articles, as
+      H.Res.529 did for H.Res.503, is floor, never adoption — both added
+      2026-10-05). Stored per month as filed / acted / adopted per
+      target — two numbers, as the direction note requires. Last 6 months
+      provisional (10 of 11 acted-on resolutions were acted on within 22 days,
+      one after 146).
+    finding: >
+      CONTEXT, NOT SCORE — the gap this entry hoped to measure is real but the
+      series cannot see it. Of 85 resolutions since 2015, 3 were adopted
+      (Trump twice, Mayorkas), 8 more were acted on — six of those were one
+      member forcing a privileged vote that was then tabled or referred, one
+      sent to committee through a companion resolution — and 74 were never
+      acted on. Burial is the default fate whichever side files: 25 of 31
+      filed by the House majority against the other party's president's
+      officials went nowhere, about the same rate as the minority's 29 of
+      34. So "filed and unacted" mostly counts messaging resolutions,
+      not checks that died. Anchor look: 2022-02 (hand score 58) shows 10
+      unacted in 12 months against 5 at 2021-01 (68) — wrong order — and the
+      month nobody chose, 2023-12, shows 13, near the executive high of 15
+      (2021-10), while a majority was if anything over-using the power. The 2021-01 figure is
+      also inflated by duplicates: five resolutions against Trump filed the
+      same day, one adopted, four counted unacted. What the series DOES show
+      cleanly is new: from 2025-02, 17 resolutions naming federal JUDGES (or
+      the Chief Justice), 16 of them filed by members of the president's own
+      party holding the House majority, none acted on. Why each was filed is
+      in its text, not its title, and is not coded. That
+      bears on judicial_constraint (pressure on the courts), not on
+      legislative_constraint, and none advancing is the norm holding.
+      See docs/series.md.
+
+  - id: dem_rule_of_law_symmetry
+    dial: democratic_integrity
+    sub_index: rule_of_law_symmetry
+    tier: A
+    endpoint: https://www.federalregister.gov/api/v1/documents.json
+    auth: none
+    verified: "200; presidential documents include pardons and clemency"
+    note: Prosecutions still need manual coding against a published rule.
+
+  - id: dem_vdem_baseline
+    dial: democratic_integrity
+    sub_index: null   # spans five sub-indices; see indices below
+    tier: C
+    endpoint: https://raw.githubusercontent.com/vdeminstitute/vdemdata/{commit}/data/vdem.RData
+    auth: none
+    verified: >
+      RUN 2026-10-05 (handler vdem): V-Dem v16 (March 2026, data to the end of
+      2025), Country-Year Full+Others, read from V-Dem's own R package on
+      GitHub at a commit taken from the repository's refs. V-Dem's website
+      download asks for an email address and acceptance of terms through a
+      form; the handler does not fill it in. Data licence CC BY-SA 4.0 (stated
+      on v-dem.net). Reading the file needs the rdata package and ~4.5 GB RAM.
+    indices: >
+      v2x_libdem (Liberal Democracy Index, the rubric's named baseline),
+      v2x_polyarchy (electoral), v2x_jucon -> judicial_constraint,
+      v2xlg_legcon -> legislative_constraint, v2x_rule ->
+      rule_of_law_symmetry (the soft input rubric.yml names),
+      v2x_freexp_altinf -> press_freedom, and v2x_regime (Regimes of the
+      World). Each with V-Dem's 68% interval.
+    note: >
+      ANNUAL, as of 31 December, and every release re-estimates all history:
+      a series is "as of v16" whole and releases are never spliced.
+      data/history/series/democracy_indices.json, 2015-2025, newest year
+      provisional. FINDINGS: the US Liberal Democracy Index fell 0.751 -> 0.571
+      in 2025, the largest one-year fall of any country that year and of the US
+      in the whole series back to 1789, outside V-Dem's own interval (2025 high
+      0.617 below 2024 low 0.705); regime type liberal -> electoral democracy.
+      Legislative constraint fell most (0.863 -> 0.610), judicial constraint
+      least (0.902 -> 0.844). It fails the anchor test: annual year-end values
+      cannot separate 2020-03 (scored 50) from 2021-01 (68), 0.740 against
+      0.734 with overlapping intervals, and a two-anchor fit puts 2025 at 105
+      on a 0-100 scale. Context, not a sub-index. See docs/series.md.
+
+  # ---- paged historical series (tools/backfill_ranged.py) -----------------
+  #
+  # These three answer date-range queries, so their history is reconstructed a
+  # month at a time. All three verified to honour their date filters (an ignored
+  # filter returns one number repeated forever and looks exactly like a flat
+  # series).
+  #
+  # THEY FEED SUB-INDICES, NOT DIALS. See the finding recorded under
+  # dem_press_freedom below — a mapping fitted to drive the whole
+  # democratic_integrity dial from press incidents passed every calibration
+  # anchor and then claimed May 2020 sat in band 80-100.
+
+  - id: fr_presidential_docs_monthly
+    dial: democratic_integrity
+    tier: A
+    endpoint: "federalregister.gov/api/v1/documents.json?conditions[publication_date][gte|lte]"
+    auth: none
+    verified: "140 months 2015-01..2026-08, range 8..91; peaks 2025-01=91, 2021-01=65, 2017-01=45"
+    confidence: low
+    note: >
+      CONTEXT, NOT SCORE. The three peaks are the three inauguration months — a
+      new administration issuing a burst of orders is normal transition
+      activity, not erosion. Volume measures activity, not constraint.
+
+  - id: cl_eo_opinions_monthly
+    dial: democratic_integrity
+    tier: B
+    endpoint: "courtlistener.com/api/rest/v4/search/?filed_after=&filed_before="
+    auth: "token required since 2026-11 (COURTLISTENER_API_KEY, header Authorization: Token)"
+    verified: >
+      date filters honoured. Search is limited to 5 requests a minute, 50 an
+      hour and 125 a day even with a token (2026-11-19), so backfill paces one
+      month per 75 s and a full re-pull takes two days; top up with --fill
+      rather than re-pulling everything.
+    confidence: low
+    note: >
+      CONTEXT, NOT SCORE. Counts opinions mentioning executive orders, which
+      measures litigation volume rather than non-compliance. Narrows the
+      haystack for a human coder; it does not score the sub-index.
+
+  - id: dem_press_freedom
+    dial: democratic_integrity
+    sub_index: press_freedom
+    tier: A
+    endpoint: https://pressfreedomtracker.us/api/edge/incidents/
+    auth: none
+    verified: "200; real incident JSON — arrests, denied credentials, equipment seizure"
+    fallback: RSF Index (annual), CPJ database
+    monthly_series: "pressfreedomtracker.us/api/edge/incidents/?date_lower=&date_upper="
+    series_verified: >
+      119 months from 2016-10 (the tracker launched 2017; 21 earlier months are
+      null, not zero — a zero before a source existed means "no data"). Range
+      0..295, peaking 2020-05=295 and 2020-06=145 during the George Floyd
+      protests.
+    note: >
+      Best find of the triage, and a genuine monthly measurement of the
+      press_freedom SUB-INDEX.
+
+      IT MUST NOT DRIVE THE DIAL. Tested directly: a log mapping fitted on the
+      2016-11 and 2021-01 anchors reproduced the two held-out anchors to within
+      6.6 points — comfortably inside the 20-point band width, and encouraging.
+      Applied outside the anchor set it put May 2020 at 80.6, which is the band
+      reading "elections no longer transmit preference into a change of
+      government". A national election was conducted and certified six months
+      later.
+
+      The failure is structural, not a bad fit. Press incidents spike on protest
+      POLICING, which is a different phenomenon from the aggregate constraint on
+      office that the dial measures. One sub-index of six cannot stand in for
+      the dial, and a mapping can pass every anchor you have and still be false
+      everywhere you did not look.
+
+  - id: dem_transfer_of_power
+    dial: democratic_integrity
+    sub_index: transfer_of_power
+    tier: C
+    endpoint: null
+    verified: "election-cycle cadence; Bright Line Watch surveys ~quarterly (site 406 to bots, reports are PDF)"
+    note: Rare events. Manual is correct.
+    hand_kept_log: >
+      data/events/transfer_events.yml, started 2026-10-05, in two tiers. For
+      president, every election (2016, 2020, 2024) from election day to
+      inauguration: concessions (the American Presidency Project's list is
+      the reference), each January 6 count with every objection and vote
+      from the Congressional Record, the 2020 alternate electors, the count
+      interrupted by force, and the inaugurations. For governor and US Senate,
+      midterms and odd years included, by exception only: a race goes in when
+      the loser had not conceded seven days after election day, as
+      late_concession or no_concession. One such race is entered (Arizona
+      governor 2022); six more are pending a primary page. Lawsuits are not
+      entered on their own, because contesting in court is the lawful route.
+    finding: >
+      It orders the one month it can see: 2021-01 is the only anchor with
+      anything eroding. Between elections it is silent, and three of four
+      anchors fall between them. It tests a reading once every four years.
+
+  # ---- coordination -------------------------------------------------------
+  - id: treaty_events
+    dial: coordination
+    tier: C
+    endpoint: null
+    verified: "UN Treaty Collection has no usable API; events are rare"
+    note: Event-driven, manual. Also a pre-registered trigger.
+    hand_kept_log: >
+      data/events/treaty_events.yml, started 2026-10-04: 67 events on 18
+      watchlisted instruments since 2015, each quoted from its primary record
+      and validated in CI by tools/check_events.py. The UN Treaty Collection
+      has no API but its record pages are plain HTML, read row by row — they
+      carry each party's dates and the depositary notice numbers. Party-level
+      events are kept for the P5 only, a stated cost (2025's Ottawa
+      Convention withdrawals are outside it). Direction (binds / unbinds) is
+      fixed by event type, never judged per entry.
+    finding: >
+      CONTEXT, NOT SCORE. Trailing-12-month counts order the extremes right —
+      2016-11 (hand 48) has 12 binding events and none unbinding — but cannot
+      separate 2020-03, 2021-01 and 2022-02 (62, 60, 58: 1-5 binds, 1-2
+      unbinds each). Two counting artefacts show up at once. One decision
+      multiplies through its responses: Russia leaving the CFE Treaty in 2023
+      becomes four unbinding events once three NATO allies suspend it in
+      reply, making 2023-11 the series' worst month. And events count at
+      notice, not effect, so the trailing year to 2026-09 (hand 63) holds only
+      two unbinding events — the 2025 US withdrawals were counted in 2025.
+      The log also corrected the 2026-09 draft reading, which had the US
+      UNFCCC withdrawal completed on 2026-01-07: it was notified on
+      2026-02-27 and takes effect on 2027-02-27. Reading fixed 2026-10-04,
+      score unchanged. See docs/series.md.
+
+  - id: multilateral_function
+    dial: coordination
+    tier: A
+    endpoint: https://data.humdata.org/dataset/dppa-scvetoes
+    auth: none
+    monthly_series: >
+      UN Peace & Security Data Hub's own dataset, "Security Council Data -
+      Vetoes Since 1946", mirrored on the Humanitarian Data Exchange as a
+      structured CSV (one row per vetoed draft, a 0/1 column per permanent
+      member). Not a page someone reads and summarises.
+    series_verified: >
+      136 months, 2015-01..2026-04, backfilled as a trailing-12-month veto
+      count (tools/backfill.py). 2015-2024 total (37 drafts / 47 vetoes)
+      matches Security Council Report's own March 2026 research report
+      exactly. Getting there caught a real gap: an AI-summarized read of a
+      rendered veto-list page (not this CSV) silently returned zero vetoes
+      for 2023 against a true count of six, and even after a manual fix from
+      a second source was still short by 2 vetoes overall. Parsing the CSV
+      directly found both — a Russian veto on 8 July 2015 (Bosnia and
+      Herzegovina, the Srebrenica commemoration) and a second US veto on 22
+      December 2023 (an oral amendment on the same Gaza file, two weeks after
+      the draft resolution it had already vetoed). Neither was an edge case;
+      both were just dropped by summarisation. This is this project's own
+      working-rules lesson (validate the body, not a description of it)
+      showing up somewhere other than an ingest handler.
+    note: >
+      A REAL SUB-INDEX SERIES. IT MUST NOT DRIVE THE DIAL ALONE. Tested
+      directly against the four held-out coordination anchors: a linear fit
+      on 2016-11/2020-03 missed 2021-01 by +6.7 and 2022-02 by -5.3; a log
+      fit did slightly better (+4.8/-3.8) but the same shape. 2022-02 is the
+      instructive miss — only 2 recent vetoes, among the lowest in the set,
+      yet hand-scored 58, because that reading is explicitly a MIXED signal:
+      Council paralysis weighed against Western alliance cohesion as a
+      coordination SUCCESS. A veto count can only measure gridlock; it has no
+      term for the thing offsetting it. Same finding as dem_press_freedom
+      below, different failure shape: not a false alarm outside the anchor
+      set, but a structural inability to represent an anchor INSIDE the set.
+      Confirms the rubric's own design — five indicators on this dial, not
+      one — rather than being a gap to code around.
+    split_share_series: >
+      SECOND SUB-INDEX SERIES, added 2026-09-23. Handler unsc_votes reads UN
+      DPPA's "Voting Records of the United Nations Security Council" via HDX
+      (dataset dppa-scvotes, 2,202 draft votes 1992-01..2026-09, 200 text/csv).
+      data/history/series/unsc_split_share_12mo.json: of resolutions adopted in
+      the trailing 12 months, the share NOT unanimous. The file also holds 99
+      failed drafts; they are counted beside the share, not in it, so a veto is
+      not counted twice (the veto series already has it). Adopted = the row
+      carries a resolution number; unanimous = the UN's own "Adopted
+      unanimously" coding. At the anchors: 2016-11 13.9%, 2020-03 21.8%,
+      2021-01 20.4%, 2022-02 17.0%; 2026-08 43.2%.
+      IT MUST NOT DRIVE THE DIAL, and it fails more instructively than vetoes.
+      A linear fit on 2016-11/2020-03 reproduces 2021-01 to 0.6 points — the
+      best held-out fit any series in this repo has managed — misses 2022-02 by
+      -4.6 for the same alliance-cohesion reason as vetoes, and then scores
+      2026-08 at 99.8 against the 2026-09 reading's hand score of 63. It crosses
+      80 in 2022-12. The present is far outside the anchor range (43% against
+      14-22%), so any anchor-fitted mapping is extrapolating. Also note the
+      denominator: adopted resolutions per year fell 72 -> 37, which is itself
+      a coordination signal the share hides.
+
+  - id: alliance_coherence
+    dial: coordination
+    tier: D
+    endpoint: null
+    verified: "no source; requires judgement"
+    recommendation: DOWNGRADE quarterly -> annual, with event override
+    hand_kept_log: >
+      data/events/alliance_events.yml, started 2026-10-04: 21 formal acts
+      since 2015 (NATO accessions, Article 4 requests, summit spending and
+      forward-force decisions, mutual-defence treaties signed by a
+      nuclear-armed state), each quoted from its primary source. Rhetoric is
+      excluded by rule. Unilateral US force-posture changes are listed under
+      `pending`: the Defense Department's sites refuse requests from here, and
+      whether to admit them at all is an open method decision. The score
+      stays tier D — the log is the record a judgement is made from, not the
+      judgement.
+    finding: >
+      The formal record shows commitments STRENGTHENING every year and no
+      formal weakening at all. Everything the 60-79 band means by
+      "credibility openly questioned by its own members" is speech and
+      posture, which this log excludes or cannot yet verify. What it does
+      show is new: four mutual-defence pacts outside NATO since 2024
+      (Russia-DPRK, Russia-Belarus, Saudi-Pakistan, Saudi-Türkiye-Pakistan),
+      none from 2015 to 2023 — the bloc formation the 80-100 band describes,
+      with a NATO member inside one of them. See docs/series.md.
+
+  - id: trade_regime
+    dial: coordination
+    tier: B
+    endpoint: https://api.globaltradealert.org/api/v1/data/
+    auth: >
+      API key, header "Authorization: APIKey <key>". Without one the endpoint
+      answers 403 {"detail":"Authentication credentials were not provided."}
+      (checked 2026-09-24) — an honest refusal, not a soft failure. The API
+      access page offers a "demo API key"; whether it is free, self-service or
+      time-limited was not confirmed. No key exists for this project.
+    verified: >
+      Endpoint live; request shape from GTA's own docs
+      (github.com/global-trade-alert/docs, .api/gta-data.md): POST JSON with
+      limit (max 1000), offset, sorting and request_data filters
+      (gta_evaluation, implementer, affected, intervention_types,
+      announcement_period, implementation_period, in_force_on_date, ...).
+      Nothing below has been run against a real key.
+    note: Needs a licensing check in Phase 2 before it is relied on.
+    licensing_check: >
+      DONE 2026-09-24, and it is a decision for the project owner, not a code
+      question. Two sets of terms say different things. The website says all
+      content is CC BY-NC 4.0. The formal "GTA Licensed Data — General Terms"
+      (version 28 July 2026) and "GTA API Terms" (23 July 2026) — which govern
+      data obtained through the API — are stricter:
+        * the default licence class is Internal Use (s4.1): store and analyse
+          inside the subscriber's organisation, share nothing outside it
+          (s4.6);
+        * using the data as an input to indicators or scores shown to third
+          parties is Derived Use (s4.3) and needs an express written grant
+          (s4.5) — which a PUBLISHED Hello_World reading would be;
+        * raw data may not be redistributed (API Terms s4), so raw GTA pulls
+          in data/raw/ are compatible with a private repo only;
+        * API keys must not sit in publicly accessible repositories (API Terms
+          s2.1) — .env / environment variables, as for the other keys;
+        * an AI assistant may process the data on the subscriber's behalf if
+          its settings bar training on it (General Terms s4.7).
+      Attribution format: "Source: Global Trade Alert, [Month Year]" (s5).
+      NOT WIRED. Getting a key means accepting these terms, and they bear on
+      the Phase 5 launch; both are the owner's call.
+    mcp_route: >
+      Checked 2026-10-02. GTA also runs an MCP server
+      (https://mcp.globaltradealert.org/mcp) for AI assistants. Free personal
+      plan: 20 intervention records a month; searches and aggregate
+      statistics are not metered (globaltradealert.org/mcp/pricing). Paid
+      plans CHF 20-200/month; teams from CHF 3,400/year. Aggregate counts —
+      harmful vs liberalising measures in a month — are what trade_regime
+      needs, so the free plan covers the useful queries.
+      BUT IT CANNOT FEED AN INGEST HANDLER. GTA MCP Terms (23 July 2026) s6
+      license "interactive, human-directed querying" only, and s6(e) forbids
+      loading outputs into any database or automated pipeline by scripted or
+      systematic means; programmatic ingestion needs an API Subscription.
+      Ad hoc retention of individual outputs is allowed. So the fit is: a
+      person scoring a reading asks for that month's counts through a
+      connected assistant and cites them in the reading's evidence, with
+      "Source: Global Trade Alert, [Month Year]". No series in
+      data/history/, no handler. Also: MCP plans are for professional use
+      only (s8); the General Terms' Internal Use default and the Derived Use
+      grant needed to publish apply unchanged; and the assistant must be set
+      not to train on the data (General Terms s4.7).
+    implemented: >
+      2026-10-02, after the owner obtained an API key (choosing private,
+      Internal Use access). Handler gta in tools/ingest.py re-reads the last
+      3 months each run. History via backfill.py --only gta into
+      data/history/series/trade_measures_monthly.json, built (2026-10-04) as
+      a MIDDLE PATH: most months are COUNTED per rating without fetching (see
+      rate_limit; ~45 records a month), stored as data/raw/gta-history/
+      {month}.counts.json with every probe's offset and intervention_id; the
+      provisional months and six spot-check months (2021-01, 2021-02,
+      2022-07, 2023-07, 2024-07, 2025-07) are also FETCHED WHOLE as raw
+      windows, and in those the counted and fetched figures must agree
+      exactly or the build fails. Each series point says which it is
+      (method: counted / fetched / fetched; count agrees). Counting keeps no
+      record-level archive for most months — the price of a history in about
+      two weeks instead of about thirteen; the spot checks are what keep the
+      counts checkable. Counts interventions
+      per month of announcement by gta_evaluation (Red, Amber, Green) in code,
+      plus harmful_share = (Red + Amber) / all. The response is a bare list
+      with no total, so each page is checked for a repeated intervention_id
+      (an ignored offset), for any record announced outside the window (an
+      ignored date filter) and for more rows than asked; all raise, as does an
+      unknown evaluation. Paging is sorted date_announced,intervention_id so
+      the order is total. FIRST LIVE RUN 2026-10-02: shape as documented, all
+      checks held on 831 rows of 2021-01. Last 6 months provisional by
+      declared judgement. Before any reading cites it, run the anchor test
+      like every other series here.
+    data_end: >
+      Checked 2026-10-02: the newest record this key can see was announced
+      2026-04-05 and last updated 2026-04-22. 2026-05 through 2026-09 return
+      no records at all (2026-04: 107, against 724 in 2026-03). Either GTA has
+      published nothing for five months, or this access level sees a delayed
+      copy; not yet known — ask GTA. Until then the 3-month ingest window
+      returns nothing and the handler fails visibly, by design, rather than
+      report zero trade measures.
+      RE-CHECKED 2026-10-10 (9 records): GTA IS PUBLISHING; THIS KEY IS CUT
+      OFF. The newest record the key sees was announced 2026-04-13;
+      2026-05 to 2026-10 still return nothing. Yet the key's copy is not
+      frozen — a record was last updated 2026-10-09 and one published
+      2026-09-22, both announced earlier — and GTA's own front page lists
+      state acts announced 2026-10-03 and 2026-10-07 (state_act_id 100845,
+      100971) that a state_act_id request for those ids returns as empty.
+      So the API serves the database with everything announced after
+      mid-April withheld, whatever the reason. Not a fetch bug: the same
+      request shape finds older records. Only GTA can say why; ask them.
+    rate_limit: >
+      The owner's account shows "Rate limit: 1000/day, 4000/week". MEASURED
+      2026-10-02: it counts RECORDS RETURNED, not requests — a request
+      returning 0 rows and one returning 10 moved the counter by exactly 10.
+      Monthly volumes are large against that: 2021-01 holds 1,075 records,
+      2025-09 563, 2026-03 724, so one month can exceed a day's allowance and
+      the original 13-month window (~7,000 records) exceeded a week's. So:
+      every record fetched is logged in data/raw/gta_usage.json (committed;
+      no key), and each request asks for no more than remains under 900/day
+      and 3,600 per rolling 7 days; an unfinished month is kept as
+      {month}.partial.json and resumed next run, re-reading one overlapping
+      record to prove the window has not shifted. Counting a month WITHOUT
+      fetching it is possible: a 1-row request at offset k returns a row only
+      if the month has more than k records, so a halving search finds the
+      total for ~11 records. Used for the volumes above. Per-evaluation
+      counts the same way use request_data gta_evaluation [1] / [2] / [3]
+      (Red / Amber / Green, IDs per GTA's value mappings). VERIFIED 2026-10-03
+      on 2021-01: filtered counts 987 / 9 / 79, sum 1,075, for 48 records,
+      exactly matching the client-side count of the fully fetched window;
+      every probe row carried the evaluation asked for. 2021-02 agreed too
+      (351 / 27 / 128). Adopted for the history 2026-10-04 (see implemented).
+      THE WINDOWS ROLL: GTA's 429 body says "Not more than 1000 entries can be
+      outputted within 24h" — found 2026-10-04 when a calendar-day ledger let
+      a 04:00 run spend on top of 900 records from 08:00 the day before. The
+      ledger is now kept by UTC minute over a rolling 24 hours / 7 days, and
+      a 429 is treated as the allowance running out, not a broken source.
+    tpu_series: >
+      CONTEXT, NOT SCORE — added 2026-09-24. The Trade Policy Uncertainty
+      Index (Caldara et al., Federal Reserve Board staff), handler tpu, from
+      https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx (200,
+      standard-library xlsx read, 1960-01..2026-08);
+      data/history/series/trade_policy_uncertainty.json. Share of articles in
+      7 newspapers (6 US + Guardian) about trade policy uncertainty: ATTENTION,
+      and mostly to US policy, where this indicator is about the multilateral
+      regime. The one tariff-data column (quarterly TARIFFVOL) ends 2018Q4.
+      The workbook's ReadMe is stale and mislabels the share as a percent; the
+      handler checks the index against its own article counts instead.
+      FAILS THE ANCHOR TEST BADLY: a two-anchor fit (2016-11/2020-03) misses
+      2021-01 by -6.2 and 2022-02 by -20.5, and maps spring 2025 to 399 on a
+      0-100 scale. It does date escalation episodes correctly (2018-19 trade
+      war; 2025 tariffs, 3-month mean 826, eight times 2020) — useful to a
+      human coder of the "tariff and retaliation cycles" clause, not as a
+      number. Global Trade Alert remains the declared route for the regime.
+    wto_series: >
+      CONTEXT, NOT SCORE — added 2026-10-05. WTO Timeseries API,
+      https://api.wto.org/timeseries/v1/ (free self-service key WTO_API_KEY,
+      sent as header Ocp-Apim-Subscription-Key; 401 without it). Handlers
+      wto_imports (ITS_MTV_MM, monthly merchandise imports, 75 reporters, no
+      World total) and wto_tariffs (TP_A_0030, annual trade-weighted MFN
+      applied tariff); data/history/series/merchandise_imports_monthly.json and
+      mfn_applied_tariffs.json. The body is Latin-1 and `max` truncates
+      silently: each run checks the row count against /data_count.
+      MFN TARIFFS ARE BLIND TO THE THING THIS INDICATOR NAMES: US reads
+      2.2-2.4% every year 2015-2025, China falls 4.8 -> 3.0 across 2018-2025,
+      because tariffs imposed outside the MFN schedule (Section 301, 2025,
+      retaliation) never enter it. IMPORTS FAIL THE ANCHOR TEST WORST OF ANY
+      SERIES: 3-month year-on-year change, fitted on 2016-11/2020-03, misses
+      2021-01 by -22.6 and 2022-02 by -63.3, scores spring 2025 at 33.5.
+      Dollar values track prices and the business cycle, not the rules.
+
+  - id: ai_governance_bindingness
+    dial: coordination
+    tier: C
+    endpoint: null
+    verified: "instrument status is announcement-driven"
+    recommendation: KEEP quarterly — the answer is currently short.
+    hand_kept: >
+      HAND-KEPT, added 2026-10-05: data/events/ai_governance_events.yml, a
+      seven-instrument watchlist each marked binding, non-binding or
+      undecided (the CCW autonomous-weapons process), quoted from UN
+      resolutions (as the UN's own PDFs), Commission, gov.uk, Elysee and
+      State Department pages, and checked by tools/check_events.py, which
+      prints the furthest stage any binding AI instrument had reached at
+      each anchor.
+    finding: >
+      CONTEXT, NOT A SUB-INDEX. Binding stage at the anchors: none at
+      2016-11, 2020-03 and 2021-01; in negotiation at 2022-02 (the EU AI Act,
+      proposed April 2021); in force since 2024-08-01 (the EU AI Act,
+      regional), with the Council of Europe Convention open (signed by the EU
+      and UK on 2024-09-05; ratifications and entry into force unreadable,
+      coe.int refuses automated requests). Hand coordination scores at the
+      anchors are 48, 62, 60, 58, so one step at the last anchor cannot be
+      fitted to them. The global track is non-binding by design: ten
+      non-binding texts 2023-2025, and the UN's governance work is a panel
+      and a dialogue seeking "common understandings". The CCW autonomous
+      weapons process is, in the General Assembly's own December 2025 words,
+      preparing elements "with a view to future negotiations" — not yet a
+      negotiation. For AI, band 60-79's "no binding governance and none in
+      negotiation" is false, as it is for pandemics. See docs/series.md.

@@ -1,0 +1,10 @@
+{
+  "source_id": "ucdp_ged",
+  "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_8.csv",
+  "status": 200,
+  "content_type": "text/csv",
+  "fetched_at": "2026-09-23T07:03:41+00:00",
+  "sha256": "2ad6e0b2bfdbaa31873716a3455096923a8539519d69d96aeeea2d0f44a34593",
+  "bytes": 1443396,
+  "handler_version": "1"
+}

@@ -1,0 +1,414 @@
+# ---------------------------------------------------------------------------
+# AI evaluation access events — hand-kept
+#
+# The ai_shock dial's concentration sub-index names `evaluation_access`
+# (method/v0.1/rubric.yml): "Contractual and enforceable, or discretionary
+# and revocable?" Band 0-19 says "Evaluation access guaranteed"; band 60-79
+# says "Evaluation access discretionary and being withdrawn"; the
+# reversibility schedule credits "Binding third-party evaluation access at
+# all frontier labs, contractually enforceable". method/v0.1/sources.yml
+# tiers it C, no feed: "lab policy documents; changes are rare and
+# announced", annual with an event override. This file is the dated record a
+# judgement on it should be made from. It is not a score.
+#
+# WHAT COUNTS — formal acts that give, bind, use or take away an outside
+# party's access to evaluate frontier AI models. Each event is one of these
+# types and nothing else:
+#
+#   access_duty_enacted      a law or binding order lets a public authority,
+#   access_duty_applies      or experts it appoints, test a developer's model
+#                            itself, with a penalty for refusing; enacted is
+#                            the act, applies is the date the power can be
+#                            used
+#   reporting_duty_enacted   a law or binding order requires developers to
+#   reporting_duty_applies   evaluate their own models and report the results
+#                            (or serious incidents) to a public authority;
+#                            the authority does not test anything itself
+#   duty_revoked             a duty of either kind is repealed or revoked
+#   duty_delayed             a duty of either kind is pushed back before it
+#                            applies
+#   testing_pledged          developers, or governments with developers,
+#                            commit in writing to outside testing of their
+#                            models; voluntary, no penalty
+#   access_agreement_signed  a named developer and a named public evaluator
+#                            sign an agreement giving the evaluator access to
+#                            models; voluntary, revocable by either side
+#   access_withdrawn         such a pledge or agreement is ended or a
+#                            developer publicly refuses an evaluator access
+#   pre_release_evaluation_published
+#                            a public evaluator publishes, in its own words,
+#                            that it tested a named model before that model's
+#                            public release — the evidence that access was
+#                            actually used, not only promised
+#   evaluator_reconstituted  a public evaluator is renamed, merged or given a
+#                            new remit; recorded, NOT counted, because the
+#                            direction would be a reader's judgement
+#   duty_challenged          a government orders challenges to another
+#                            government's duties without repealing them;
+#                            recorded, NOT counted until a court or
+#                            legislature acts
+#
+# TIER is fixed by type, never judged per entry (tools/check_events.py holds
+# the table, EVAL_ACCESS_TIER): access_duty_* are `binding_access`,
+# reporting_duty_* `binding_reporting`, testing_pledged and
+# access_agreement_signed `voluntary`, duty_revoked and duty_delayed
+# `unbinds`, access_withdrawn `withdraws`, and
+# pre_release_evaluation_published `used`. The rubric's question is the gap
+# between the first tier and the voluntary one, so the tiers are printed
+# apart, never summed into one count.
+#
+# NOT COUNTED: a developer's own statement that a government tested its
+# model (system cards). The evaluator's own words are the rule; a lab saying
+# it was tested is the lab's account. Nor evaluations of models already
+# public (open-weight models evaluated after release need no access), nor
+# research partnerships that do not say the partner gets models to test.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — read it on
+# the primary source (the government, the legislature or the evaluator
+# concerned), quote that page's own words, record the date it was read.
+# Where the page that dates the act is not the page that shows what the act
+# does, `basis_quote` and `basis_url` carry the second. Nothing from memory,
+# news or a secondary list. Where only the month can be read on a primary
+# source, `date` is the first of that month and `date_precision: month`
+# says so.
+#
+# tools/check_events.py validates this file in CI and prints yearly counts
+# by tier.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-05"
+  statement: >
+    Nothing qualifying was found before July 2023. Read on the US federal
+    record (whitehouse.gov and its Biden archive, govinfo.gov, nist.gov), the
+    UK government and its AI Security Institute (gov.uk, aisi.gov.uk, every
+    post linked from the institute's blog, research and work pages), the
+    European Commission (commission.europa.eu, digital-strategy.ec.europa.eu,
+    and the AI Act Service Desk's consolidated text as at 27 July 2026), and
+    California's legislature (leginfo.legislature.ca.gov). EUR-Lex,
+    federalregister.gov, nysenate.gov and openai.com refuse automated
+    requests, so what lives only there is in `pending`. Other governments'
+    evaluators (Japan, Korea, Singapore, Canada, France) were not searched.
+    Believed complete for the US federal government, the UK and the EU, not
+    proven.
+
+events:
+  - id: uk-aisi-gpt-6-astra-pre-release-2026
+    date: "2026-09-28"
+    type: pre_release_evaluation_published
+    evaluator: [UK AI Security Institute]
+    developer: OpenAI
+    model: GPT-6 Astra
+    quote: >
+      Before its public release, AISI tested whether GPT-6 Astra would engage
+      in this type of unsanctioned cyber activity when prompted to complete a
+      cyber evaluation.
+    url: https://www.aisi.gov.uk/blog/gpt-6-astra-performs-unsanctioned-supply-chain-attacks-in-simulations
+    checked: "2026-10-05"
+
+  - id: eu-ai-act-gpai-evaluation-powers-apply-2026
+    date: "2026-08-02"
+    type: access_duty_applies
+    jurisdiction: European Union
+    instrument: Regulation (EU) 2024/1689 (AI Act), Article 92
+    quote: >
+      From 2 August 2026, the AI Office and authorities of the Member States
+      are responsible for implementing, supervising and enforcing the AI Act.
+      The AI Office holds enforcement powers over GPAI models. It can request
+      technical documentation, evaluate models, require corrective measures
+      and issue fines for non-compliance.
+    url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+    checked: "2026-10-05"
+    note: >
+      Article 92 sits in Chapter IX, which Article 113 does not except from
+      the general application date. The July 2026 AI Omnibus did not move it;
+      the Service Desk's consolidated text marks no amendment to Article 92.
+
+  - id: uk-aisi-claude-mythos-preview-pre-release-2026
+    date: "2026-04-13"
+    type: pre_release_evaluation_published
+    evaluator: [UK AI Security Institute]
+    developer: Anthropic
+    model: Claude Mythos Preview
+    quote: >
+      The AI Security Institute (AISI) conducted evaluations of Anthropic's
+      Claude Mythos Preview (announced on 7th April) to assess its
+      cybersecurity capabilities.
+    url: https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities
+    basis_quote: >
+      Since our blog post describing our pre-deployment testing of Mythos
+      Preview, we received access to a newer checkpoint.
+    basis_url: https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing
+    checked: "2026-10-05"
+    note: >
+      The evaluation post itself does not say "before release"; the
+      institute's post of 2026-05-13 calls it pre-deployment testing, which
+      is the basis.
+
+  - id: us-eo-14365-state-ai-laws-2025
+    date: "2025-12-11"
+    type: duty_challenged
+    jurisdiction: United States
+    instrument: Executive Order 14365
+    quote: >
+      Within 30 days of the date of this order, the Attorney General shall
+      establish an AI Litigation Task Force (Task Force) whose sole
+      responsibility shall be to challenge State AI laws inconsistent with
+      the policy set forth in section 2 of this order
+    url: https://www.whitehouse.gov/presidential-actions/2025/12/ensuring-a-national-policy-framework-for-artificial-intelligence/
+    checked: "2026-10-05"
+    note: >
+      Aimed at state laws such as California SB 53 (below). Recorded, not
+      counted: it repeals nothing itself.
+
+  - id: california-sb53-enacted-2025
+    date: "2025-09-29"
+    type: reporting_duty_enacted
+    jurisdiction: California
+    instrument: SB 53, Transparency in Frontier Artificial Intelligence Act (Chapter 138, Statutes of 2025)
+    quote: >
+      (d) A large frontier developer shall transmit to the Office of
+      Emergency Services a summary of any assessment of catastrophic risk
+      resulting from internal use of its frontier models every three months
+      or pursuant to another reasonable schedule specified by the large
+      frontier developer and communicated in writing to the Office of
+      Emergency Services
+    url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53
+    basis_quote: >
+      09/29/25 Chaptered by Secretary of State. Chapter 138, Statutes of 2025.
+      09/29/25 Approved by the Governor.
+    basis_url: https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202520260SB53
+    checked: "2026-10-05"
+    note: >
+      Its transparency reports must also summarise "The extent to which
+      third-party evaluators were involved" — a duty to say whether outside
+      testing happened, not a duty to allow it. No `reporting_duty_applies`
+      entry: the bill text read here gives no operative date, and none was
+      read on a primary page.
+
+  - id: eu-ai-act-gpai-obligations-apply-2025
+    date: "2025-08-02"
+    type: reporting_duty_applies
+    jurisdiction: European Union
+    instrument: Regulation (EU) 2024/1689 (AI Act), Chapter V (Articles 53-55)
+    quote: >
+      (b) Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and
+      Article 78 shall apply from 2 August 2025, with the exception of
+      Article 101
+    url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+    basis_quote: >
+      providers of general-purpose AI models with systemic risk shall: (a)
+      perform model evaluation in accordance with standardised protocols and
+      tools reflecting the state of the art, including conducting and
+      documenting adversarial testing of the model with a view to
+      identifying and mitigating systemic risks; [...] (c) keep track of,
+      document, and report, without undue delay, to the AI Office and, as
+      appropriate, to national competent authorities, relevant information
+      about serious incidents
+    basis_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55
+    checked: "2026-10-05"
+    note: >
+      Article 101 (fines on model providers) was held back to 2026-08-02, so
+      from here to then the duty applied without its penalty.
+
+  - id: us-aisi-reestablished-as-caisi-2025
+    date: "2025-06-01"
+    date_precision: month
+    type: evaluator_reconstituted
+    evaluator: [US AI Safety Institute]
+    quote: >
+      In June 2025, AISI was re-established as CAISI by Secretary of Commerce
+      Howard Lutnick.
+    url: https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research
+    checked: "2026-10-05"
+    note: >
+      NIST's page for the 2024 agreements carries this note and no statement
+      that the agreements lapsed. NIST's institute page now reads "Center for
+      Advancing Innovation and Standards for Super Intelligence (CAISSI)",
+      whose remit still includes to "Establish voluntary agreements with
+      private sector SI developers and evaluators". The second renaming is
+      in `pending` (no dated page found).
+
+  - id: uk-aisi-renamed-security-institute-2025
+    date: "2025-02-14"
+    type: evaluator_reconstituted
+    evaluator: [UK AI Safety Institute]
+    quote: >
+      UK's AI Safety Institute becomes 'UK AI Security Institute' -
+      strengthening protections against the risks AI poses to national
+      security and crime
+    url: https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change
+    checked: "2026-10-05"
+
+  - id: us-eo-14110-revoked-2025
+    date: "2025-01-20"
+    type: duty_revoked
+    jurisdiction: United States
+    instrument: Initial Rescissions of Harmful Executive Orders and Actions, revoking Executive Order 14110
+    revokes: us-eo-14110-reporting-2023
+    quote: >
+      The following executive actions are hereby revoked: [...] Executive
+      Order 14110 of October 30, 2023 (Safe, Secure, and Trustworthy
+      Development and Use of Artificial Intelligence).
+    url: https://www.whitehouse.gov/presidential-actions/2025/01/initial-rescissions-of-harmful-executive-orders-and-actions/
+    checked: "2026-10-05"
+
+  - id: us-uk-aisi-o1-pre-release-2024
+    date: "2024-12-18"
+    type: pre_release_evaluation_published
+    evaluator: [US AI Safety Institute, UK AI Safety Institute]
+    developer: OpenAI
+    model: o1
+    quote: >
+      US AISI and UK AISI conducted testing during a limited period of
+      pre-deployment access to the o1 model.
+    url: https://www.nist.gov/news-events/news/2024/12/pre-deployment-evaluation-openais-o1-model
+    checked: "2026-10-05"
+
+  - id: us-uk-aisi-claude-35-sonnet-pre-release-2024
+    date: "2024-11-19"
+    type: pre_release_evaluation_published
+    evaluator: [US AI Safety Institute, UK AI Safety Institute]
+    developer: Anthropic
+    model: Claude 3.5 Sonnet (upgraded, October 2024)
+    quote: >
+      The U.S. Artificial Intelligence Safety Institute (US AISI) and the UK
+      Artificial Intelligence Safety Institute (UK AISI) conducted a joint
+      pre-deployment evaluation of Anthropic's latest model – the upgraded
+      Claude 3.5 Sonnet (released October 22, 2024).
+    url: https://www.nist.gov/news-events/news/2024/11/pre-deployment-evaluation-anthropics-upgraded-claude-35-sonnet
+    checked: "2026-10-05"
+
+  - id: us-aisi-anthropic-openai-mous-2024
+    date: "2024-08-29"
+    type: access_agreement_signed
+    evaluator: [US AI Safety Institute]
+    developers: [Anthropic, OpenAI]
+    quote: >
+      Each company's Memorandum of Understanding establishes the framework
+      for the U.S. AI Safety Institute to receive access to major new models
+      from each company prior to and following their public release.
+    url: https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research
+    checked: "2026-10-05"
+
+  - id: eu-ai-act-in-force-2024
+    date: "2024-08-01"
+    type: access_duty_enacted
+    jurisdiction: European Union
+    instrument: Regulation (EU) 2024/1689 (AI Act)
+    quote: >
+      On 1 August 2024, the European Artificial Intelligence Act (AI Act)
+      enters into force.
+    url: https://commission.europa.eu/news-and-media/news/ai-act-enters-force-2024-08-01_en
+    basis_quote: >
+      3. For the purposes of paragraph 1, the Commission may request access
+      to the general-purpose AI model concerned through APIs or further
+      appropriate technical means and tools, including source code. 4. The
+      request for access shall state the legal basis, the purpose and
+      reasons of the request and set the period within which the access is
+      to be provided, and the fines provided for in Article 101 for failure
+      to provide access.
+    basis_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-92
+    checked: "2026-10-05"
+    note: >
+      One act, entered once, under its strongest type. Its reporting duties
+      (Chapter V) and its evaluation power (Article 92) have separate
+      `applies` entries above. The same act's labelling duty is in
+      data/events/ai_provenance_events.yml, which measures a different
+      indicator.
+
+  - id: seoul-frontier-ai-safety-commitments-2024
+    date: "2024-05-21"
+    type: testing_pledged
+    parties: [the AI developers listed on the page]
+    quote: >
+      They should also consider results from internal and external
+      evaluations as appropriate, such as by independent third-party
+      evaluators, their home governments, and other bodies their governments
+      deem appropriate.
+    url: https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024
+    checked: "2026-10-05"
+
+  - id: bletchley-safety-testing-statement-2023
+    date: "2023-11-02"
+    type: testing_pledged
+    parties: [governments and AI developers attending the AI Safety Summit]
+    quote: >
+      They also highlighted the mutual benefit of the international
+      collaboration that these initiatives will facilitate on external
+      evaluation of frontier AI systems against a range of national
+      security, safety and societal risks before they are deployed.
+    url: https://www.gov.uk/government/publications/ai-safety-summit-2023-chairs-statement-safety-testing-2-november/safety-testing-chairs-statement-of-session-outcomes-2-november-2023
+    checked: "2026-10-05"
+    note: >
+      A chair's statement of session outcomes, not a signed text. The UK
+      institute's 2024-05-20 progress report credits it ("Following the
+      testing agreement at Bletchley, we have seen real engagement from the
+      leading companies in the field on our pre-deployment testing").
+
+  - id: us-eo-14110-reporting-2023
+    date: "2023-10-30"
+    type: reporting_duty_enacted
+    jurisdiction: United States
+    instrument: Executive Order 14110, section 4.2(a)
+    quote: >
+      (C) the results of any developed dual-use foundation model's
+      performance in relevant AI red-team testing based on guidance developed
+      by NIST pursuant to subsection 4.1(a)(ii) of this section, and a
+      description of any associated measures the company has taken to meet
+      safety objectives
+    url: https://www.govinfo.gov/content/pkg/FR-2023-11-01/html/2023-24283.htm
+    checked: "2026-10-05"
+    note: >
+      Imposed under the Defense Production Act on "Companies developing or
+      demonstrating an intent to develop potential dual-use foundation
+      models". Revoked 2025-01-20 (us-eo-14110-revoked-2025).
+
+  - id: us-white-house-voluntary-commitments-2023
+    date: "2023-07-21"
+    type: testing_pledged
+    parties: [seven AI companies, as listed on the page]
+    quote: >
+      The companies commit to internal and external security testing of
+      their AI systems before their release. This testing, which will be
+      carried out in part by independent experts, guards against some of
+      the most significant sources of AI risks
+    url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/
+    checked: "2026-10-05"
+
+# In scope, but not read on a primary source from here. NOT counted. Each
+# needs a primary page before it moves to events.
+pending:
+  - what: New York RAISE Act (frontier model safety and incident reporting), signed December 2025
+    why_pending: >
+      nysenate.gov answers 403 and the Governor's news search is not usable
+      from here. Would be reporting_duty_enacted if its text reads that way.
+  - what: US CAISI renamed the Center for Advancing Innovation and Standards for Super Intelligence (CAISSI)
+    why_pending: >
+      NIST's institute page carries the new name; no dated page announcing
+      the change was found. Would be evaluator_reconstituted.
+  - what: UK AI Security Institute evaluation of OpenAI's GPT-5.5 (2026-04-30)
+    why_pending: >
+      The post says it tested "an early checkpoint of GPT-5.5", not that it
+      did so before release. Moves to events only if the institute says so.
+  - what: OpenAI's side of any evaluator agreement or withdrawal
+    why_pending: openai.com answers 403 from here.
+
+not_included:
+  - what: EU General-Purpose AI Code of Practice (published 2025-07-10) and who signed it
+    why: >
+      The Commission calls it "a voluntary tool" for showing compliance with
+      Chapter V, a duty already entered above. Signing it changes how a
+      provider proves compliance, not whether an outside party gets access.
+  - what: UK AI Security Institute research MOU with Google DeepMind (2025-12-11)
+    why: >
+      A research partnership ("shared access to data and ideas, joint
+      publications"). It says it "builds on our existing work together on
+      frontier model testing" but grants no model access in its own words.
+  - what: UK institute progress reports (2024-02-05, 2024-05-20) saying it ran pre-deployment tests
+    why: No model is named, so there is nothing to date access to.
+  - what: CAISI's evaluations of DeepSeek, Kimi and GLM models (2025-09 onward)
+    why: Evaluations of models already public; no developer granted access.
+  - what: America's AI Action Plan (July 2025); the Commission's July 2026 call to build EU pre-market evaluation capacity
+    why: Plans and announcements, not acts.

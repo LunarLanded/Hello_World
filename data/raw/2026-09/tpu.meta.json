@@ -1,0 +1,10 @@
+{
+  "source_id": "tpu",
+  "url": "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx",
+  "status": 200,
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "fetched_at": "2026-09-24T01:56:57+00:00",
+  "sha256": "5dc5d9406b1ce79540bc935f199c20e563e7060bed0c0fcf136c34b5c395da9f",
+  "bytes": 295189,
+  "handler_version": "1"
+}

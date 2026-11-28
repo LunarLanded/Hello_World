@@ -1,0 +1,11 @@
+{
+  "source_id": "indeed_postings",
+  "url": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/job_postings_by_sector_US.csv",
+  "status": 200,
+  "content_type": "text/plain; charset=utf-8",
+  "fetched_at": "2026-10-04T07:52:56+00:00",
+  "sha256": "8354b1b61ce4c2b23f0df97309a44a63179c1332a6bb4974e693aa32407f9208",
+  "bytes": 12033516,
+  "stored": "gzip; sha256 and bytes are of the uncompressed body",
+  "handler_version": "1"
+}

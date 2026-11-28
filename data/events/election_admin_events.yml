@@ -1,0 +1,358 @@
+# ---------------------------------------------------------------------------
+# Election administration events — hand-kept
+#
+# The rubric's democratic_integrity sub-index electoral_administration
+# (method/v0.1/rubric.yml): "results certified on statutory schedule;
+# certifications refused or delayed; election officials removed outside
+# normal turnover". sources.yml rates dem_electoral_administration tier C,
+# election-cycle cadence, manual. That stays true of the SCORE. This file is
+# not a score. It is the dated record a judgement should be made from.
+#
+# WHAT COUNTS, US only, formal acts only:
+#   * certification_refused — a body with a legal duty to certify or canvass
+#     results (a county board, a canvassing board, a state board) votes
+#     against certifying, deadlocks, or adjourns without certifying. A member
+#     who votes no while the body certifies is NOT a refusal: the body
+#     certified. Any election counts — primary, general, recount, recall.
+#   * official_removed — an election official removed from an election role,
+#     or the role abolished, by a legislature or an executive. Not by an
+#     election, the end of a term, a resignation, or a court.
+#   * official_removed_by_court — removed or barred by a court after a
+#     hearing. Recorded, not counted: a court removing a clerk for a breach is
+#     the check working, and the rubric's clause is about removals that bypass
+#     one.
+#   * refusal_penalised — a court sanction, conviction or plea against an
+#     official for a certification refusal. The check working.
+#   * certification_withheld_for_fraud — certification withheld, or a new
+#     election ordered, by a bipartisan board or a court after an
+#     evidentiary hearing finds fraud or irregularities that could have
+#     changed the result. Recorded, not counted: withholding a result found
+#     to be fraudulent is the duty working, but a hostile analyst should not
+#     have to take that on trust either, so it moves the count neither way.
+#     A refusal citing fraud without such a finding is a certification_refused.
+#   * federal_directive, federal_enforcement — a federal executive order on
+#     how states run elections, or a federal lawsuit, search or seizure aimed
+#     at state or county election records. RECORDED, NOT COUNTED. The rubric's
+#     hard list does not name federal action at all, and whether to admit it
+#     is an open method decision, the same as US force posture in
+#     alliance_events.yml. They are here because the 2026-09 reading leans on
+#     them and a reader should be able to check what it cites.
+#
+# DIRECTION is fixed by type (tools/check_events.py holds the table):
+# certification_refused and official_removed ERODE; refusal_penalised
+# UPHOLDS; the rest are recorded with no direction.
+#
+# A refusal carries `certified_by`: the date by which those results are known
+# to have been certified, quoted from `certified_by_url`, or null when that
+# has not been read on a primary source. It is "known by", not "on": a
+# statement issued days later only proves certification happened before it.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — a government
+# or court page, quoted, with the date it was read. Nothing from memory or
+# news. The searches that found these used news and advocacy trackers; each
+# entry was then confirmed on an official page.
+#
+# tools/check_events.py validates this file in CI and prints yearly counts.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-05"
+  statement: >
+    NOT complete, and the gaps are listed. Certification refusals were found
+    from advocacy trackers (CREW's "Election certification under threat",
+    Protect Democracy's 2024 white paper, ProPublica) and news, then each
+    confirmed on a state or county page; four found that way could not be
+    confirmed on one from here and are under `pending`. Searches for refusals
+    in the November 2024 general election and the 2026 primaries found none.
+    No list of election-official removals exists to check against, so that
+    half is what searching found. The 2026 general election is on November 3,
+    after this file's coverage.
+
+# Known events in scope that could not be read on a primary page from here.
+# NOT counted. Each needs an official page before it moves to events.
+pending:
+  - what: Coffee County, Georgia, board declined to certify the 2020 presidential recount, 2020-12-04
+    why_pending: The Georgia Secretary of State's site answers 403 to requests from here.
+  - what: Luzerne County, Pennsylvania, board deadlocked 2-2 with one abstention and missed the 2022-11-28 certification deadline; certified 3-2 on 2022-11-30
+    why_pending: No county or state page found; reported by WITF, WNEP and the Philadelphia Inquirer.
+  - what: Esmeralda County, Nevada, delayed its 2022 general election canvass for a hand count
+    why_pending: No county or state page found.
+  - what: Cochise County, Arizona, certified on 2022-12-01 under a Superior Court order
+    why_pending: >
+      The refusal and the plea are entered below; the order itself is not.
+      The Arizona Secretary of State's site answers 403, and the plea
+      agreement on the Attorney General's site is a scanned image.
+  - what: Otero County, New Mexico, certified 2-1 on 2022-06-17 under a New Mexico Supreme Court writ of mandamus issued 2022-06-15
+    why_pending: The writ and the vote have not been found on a court or state page; the petition is entered below.
+  - what: Tina Peters, Mesa County clerk, barred by a district court from overseeing the 2021 election, 2021-10-13
+    why_pending: >
+      Would be official_removed_by_court (recorded, not counted). The
+      Colorado Secretary of State's 2021 release index answers 403; the page
+      found is the 2021-08-30 filing, not the ruling.
+  - what: Couy Griffin removed as an Otero County commissioner under Section 3 of the Fourteenth Amendment, 2022-09-06
+    why_pending: >
+      Would be official_removed_by_court. The ruling was found only on news
+      sites and a plaintiff's copy. Griffin sat on the canvassing board that
+      refused in June 2022.
+  - what: Director of the Cybersecurity and Infrastructure Security Agency removed, 2020-11-17
+    why_pending: >
+      Removed by social-media post. Whether a federal security official is
+      an "election official" in the rubric's sense is also undecided; the
+      2026-09 reading mentions it as a removal for calling the election
+      secure, not for refusing an order.
+  - what: FBI search of Fulton County's election hub, seizing its 2020 ballots and records, 2026-01-28
+    why_pending: >
+      Would be federal_enforcement (recorded, not counted). No court or
+      Justice Department page found; the warrant and affidavit are reported
+      by the Washington Post, CNN, NPR and PBS.
+
+not_included:
+  - what: Berks, Fayette and Lancaster counties, Pennsylvania, 2022 primary
+    why: >
+      They certified, but without undated mail ballots, and Commonwealth Court
+      ordered them on 2022-08-19 to certify again including them. That is a
+      dispute over which ballots count, which courts have since decided both
+      ways, not a refusal to certify.
+  - what: Surry County, North Carolina, 2022 general; Fulton County, Georgia, 2024 presidential primary
+    why: Members voted no or refused to sign, and the board certified. A dissent is not a refusal.
+  - what: Georgia State Election Board certification rules, 2024-08
+    why: >
+      Rules that would have let county boards investigate before certifying,
+      struck down in state court before the election. A rule change is not an
+      act of certification or removal; the rubric names neither.
+
+events:
+
+  - id: eo-14399
+    date: 2026-03-31
+    type: federal_directive
+    jurisdiction: United States
+    quote: >
+      "the Postmaster General is hereby directed to initiate a proposed
+      rulemaking ... within 60 days of the date of this order. The notice of
+      proposed rulemaking shall include, at minimum ... Proposed provisions
+      specifying that all outbound ballot mail must be mailed in an envelope
+      that ..."
+    note: >
+      Executive Order 14399, "Ensuring Citizenship Verification and Integrity
+      in Federal Elections". The 2026-09 reading cites a nationwide
+      injunction against the mail-in voting order issued 2026-08-11, from a
+      secondary source; the ruling is not entered.
+    url: https://www.govinfo.gov/content/pkg/FR-2026-04-03/html/2026-06601.htm
+    checked: 2026-10-05
+
+  - id: doj-voter-roll-suits-2026-02
+    date: 2026-02-26
+    type: federal_enforcement
+    jurisdiction: Utah, Oklahoma, Kentucky, West Virginia, New Jersey
+    quote: >
+      "the Justice Department's Civil Rights Division announced it has filed
+      federal lawsuits against five states — Utah, Oklahoma, Kentucky, West
+      Virginia, and New Jersey — for failure to produce their full voter
+      registration lists upon request. This brings the Justice Department's
+      nationwide total to 29 states and the District of Columbia."
+    note: >
+      The 2026-09 reading says 30 states and DC, and that the department has
+      lost every case decided so far; neither is from this page. One entry
+      per release, not per state.
+    url: https://www.justice.gov/opa/pr/justice-department-sues-five-additional-states-failure-produce-voter-rolls
+    checked: 2026-10-05
+
+  - id: doj-voter-roll-suits-2025-09
+    date: 2025-09-25
+    type: federal_enforcement
+    jurisdiction: California, Michigan, Minnesota, New York, New Hampshire, Pennsylvania
+    quote: >
+      "the Justice Department's Civil Rights Division announced the filing of
+      federal lawsuits against six states — California, Michigan, Minnesota,
+      New York, New Hampshire, and Pennsylvania — for failure to produce their
+      statewide voter registration lists upon request."
+    note: The first of the voter-roll suits; the releases between this and 2026-02-26 are not entered one by one.
+    url: https://www.justice.gov/opa/pr/justice-department-sues-six-states-failure-provide-voter-registration-rolls
+    checked: 2026-10-05
+
+  - id: eo-14248
+    date: 2025-03-25
+    type: federal_directive
+    jurisdiction: United States
+    quote: >
+      "the Election Assistance Commission shall take appropriate action to
+      require, in its national mail voter registration form issued under 52
+      U.S.C. 20508: (A) documentary proof of United States citizenship"
+    note: >
+      Executive Order 14248, "Preserving and Protecting the Integrity of
+      American Elections". Parts were enjoined in federal court in 2025; the
+      rulings are not entered.
+    url: https://www.govinfo.gov/content/pkg/FR-2025-03-28/html/2025-05523.htm
+    checked: 2026-10-05
+
+  - id: cochise-judd-plea-2024
+    date: 2024-10-21
+    type: refusal_penalised
+    jurisdiction: Cochise County, Arizona
+    refers_to: cochise-2022-general
+    quote: >
+      "Mrs. Judd acknowledged that she failed to canvass the election as
+      required by law and agreed to plead guilty to Failure or Refusal to
+      Perform Duty by an Election Officer, a Class 3 misdemeanor."
+    note: Ninety days' unsupervised probation and a fine of up to $500. The second supervisor, Crosby, is not entered.
+    url: https://www.azag.gov/press-release/attorney-general-mayes-announces-plea-deal-cochise-county-election-interference-case
+    checked: 2026-10-05
+
+  - id: washoe-2024-recount
+    date: 2024-07-09
+    type: certification_refused
+    jurisdiction: Washoe County, Nevada
+    body: Washoe County Board of County Commissioners
+    election: 2024 primary, recount of two races
+    quote: >
+      "three Washoe County Commissioners failed to canvass the recount of two
+      vote totals for the June Primary Election: 'This week, three county
+      commissioners refused to canvass accurate election results as required
+      by law.'"
+    certified_by: 2024-07-16
+    certified_by_url: https://washoelife.washoecounty.gov/washoe-county/top-headlines-from-the-board-of-county-commissioners-meeting-157/
+    certified_by_quote: >
+      "Upon reconsideration, the Board voted 4-1 to certify the results of
+      the election recount with Commissioner Jeanne Herman dissenting."
+    note: The Secretary of State and Attorney General petitioned the Nevada Supreme Court the next day.
+    url: https://ag.nv.gov/News/PR/2024/Secretary_of_State_Francisco_V__Aguilar_and_Attorney_General_Aaron_D__Ford_issue_a_joint_statement_on_Washoe_County_vote,_file_petition_with_Nevada_Supreme_Court/
+    checked: 2026-10-05
+
+  - id: delta-mi-2024-recall
+    date: 2024-05-14
+    type: certification_refused
+    jurisdiction: Delta County, Michigan
+    body: Delta County Board of Canvassers
+    election: 2024-05-07 recall election
+    quote: >
+      "In the meeting that evening, the Board deadlocked 2-2 on certifying
+      the election."
+    certified_by: 2024-05-24
+    certified_by_url: https://www.michigan.gov/ag/news/press-releases/2024/05/24/ag-nessel-secretary-benson-on-duty-of-canvassers-to-certify-election-results
+    certified_by_quote: >
+      "The Delta County Board of Canvassers voted to certify the county's May
+      7, 2024, election after an initial delay, heeding the advice of the
+      Department of State and Department of Attorney General."
+    note: Certified on 2024-05-17 by news reports; the date here is the release that confirms it.
+    url: https://www.michigan.gov/ag/news/press-releases/2024/05/24/ag-nessel-secretary-benson-on-duty-of-canvassers-to-certify-election-results
+    checked: 2026-10-05
+
+  - id: tx-sb1750-harris-ea
+    date: 2023-09-01
+    type: official_removed
+    jurisdiction: Harris County, Texas
+    body: Texas Legislature
+    quote: >
+      "On September 1, 2023, all powers and duties of the county elections
+      administrator of a county with a population of more than 3.5 million
+      under this subchapter are transferred to the county tax
+      assessor-collector and county clerk."
+    note: >
+      Dated when the office was abolished, not when the bill passed. Harris
+      County is the only Texas county over 3.5 million, so the act abolished
+      one office.
+    url: https://capitol.texas.gov/tlodocs/88R/billtext/html/SB01750F.htm
+    checked: 2026-10-05
+
+  - id: cochise-2022-general
+    date: 2022-11-28
+    type: certification_refused
+    jurisdiction: Cochise County, Arizona
+    body: Cochise County Board of Supervisors
+    election: 2022 general election
+    quote: >
+      "Judd and Crosby conspired to delay the canvass of votes cast in
+      Cochise County in the November 2022 General Election ... by preventing
+      the canvass of votes from Cochise County from occurring during the time
+      period required by Arizona law."
+    certified_by: null
+    note: >
+      The quote is the indictment's allegation; Judd's plea
+      (cochise-judd-plea-2024) admits the failure to canvass. The 2022-11-28
+      date is the statutory deadline the board let pass; the court-ordered
+      certification on 2022-12-01 is pending.
+    url: https://www.azag.gov/press-release/attorney-general-mayes-announces-grand-jury-indictment
+    checked: 2026-10-05
+
+  - id: otero-2022-primary
+    date: 2022-06-13
+    type: certification_refused
+    jurisdiction: Otero County, New Mexico
+    body: Otero County Commission, as county canvassing board
+    election: 2022 primary
+    quote: >
+      "the Canvassing Board met on June 13 and voted not to certify the
+      election results. At the meeting they identified no deficiency in the
+      election results, but rather made unsubstantiated claims about the
+      voting systems in use throughout the state."
+    certified_by: null
+    note: The Secretary of State's emergency petition to the New Mexico Supreme Court, filed 2022-06-14. The writ and the certification are pending.
+    url: https://www.sos.nm.gov/wp-content/uploads/2022/06/2022-06-14-EMERGENCY-SC-Writ-of-Mandamus-Compelling-the-Certification-of-Election-Results-2.pdf
+    checked: 2026-10-05
+
+  - id: ga-sb202-sos-seb
+    date: 2021-03-25
+    type: official_removed
+    jurisdiction: Georgia
+    body: Georgia General Assembly
+    quote: >
+      "to provide that the Secretary of State shall be a nonvoting ex officio
+      member of the State Election Board; to provide for the appointment,
+      confirmation, term, and removal of the chairperson of the State
+      Election Board"
+    note: >
+      SB 202, the Election Integrity Act of 2021. Removed the state's chief
+      election official from the board's chair and vote. The bill takes
+      effect on the Governor's approval; the approval date (2021-03-25) is
+      from news reports, because the legislature's status page is a script
+      application that does not render here.
+    url: https://www.legis.ga.gov/api/legislation/document/20212022/201498
+    checked: 2026-10-05
+
+  - id: wayne-2020-general
+    date: 2020-11-17
+    type: certification_refused
+    jurisdiction: Wayne County, Michigan
+    body: Wayne County Board of Canvassers
+    election: 2020 general election
+    quote: >
+      "In refusing to approve the results of the election in Wayne County,
+      the two Republican members of the Wayne County Board of Canvassers have
+      placed partisan politics above their legal duty to certify the election
+      results."
+    certified_by: 2020-11-23
+    certified_by_url: https://www.michigan.gov/sos/resources/news/2020/11/23/statement-from-secretary-of-state-jocelyn-benson-on-the-board-of-state-canvassers-certification-of-
+    certified_by_quote: >
+      "Today's vote of the State Board of Canvassers to certify Michigan's
+      November election confirms the truth: the election was fair and
+      secure"
+    note: >
+      The Governor's statement, the evening of the deadlock. The board
+      certified later the same night (news reports). The date here is the
+      state certification, which proves the county's results were certified
+      but not by whom: Michigan law (MCL 168.822(2)) has the state board
+      canvass a county that fails to.
+    url: https://www.michigan.gov/whitmer/news/press-releases/2020/11/17/governor-whitmer-statement-on-wayne-county-board-of-canvassers
+    checked: 2026-10-05
+
+  - id: nc09-2018-new-election
+    date: 2019-02-21
+    type: certification_withheld_for_fraud
+    jurisdiction: North Carolina, 9th congressional district
+    body: North Carolina State Board of Elections
+    election: 2018 general election, US House
+    quote: >
+      "The State Board of Elections on Thursday unanimously ordered a new
+      election in North Carolina's 9th Congressional District ... Witnesses
+      corroborated what State Board investigators deemed a 'coordinated,
+      unlawful and substantially resourced absentee ballot scheme' that
+      operated during the 2018 general election in Bladen and Robeson
+      counties."
+    note: >
+      Dated at the order, after a four-day evidentiary hearing; the board had
+      declined to certify since late November 2018. The leading candidate
+      told the hearing a new election was warranted.
+    url: https://www.ncsbe.gov/news/press-releases/2019/02/25/state-board-unanimously-orders-new-election-9th-congressional-district
+    checked: 2026-10-05

@@ -1,0 +1,25 @@
+{
+  "source_id": "owid_co2",
+  "metric": "global_co2_emissions",
+  "unit": "tonnes",
+  "dial": "climate",
+  "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv",
+  "sha256": "14eaa272941c02599f0b682f44c8f325a9ae34f78113c1e389e0aa5341baad7d",
+  "fetched_at": "2026-11-19T08:35:20+00:00",
+  "points": 11,
+  "provisional_points": 0,
+  "provisional_note": null,
+  "series": {
+    "2015": 35485730000.0,
+    "2016": 35487797000.0,
+    "2017": 36074033000.0,
+    "2018": 36863242000.0,
+    "2019": 37060624000.0,
+    "2020": 35095286000.0,
+    "2021": 36889070000.0,
+    "2022": 37471130000.0,
+    "2023": 38138913000.0,
+    "2024": 38647415000.0,
+    "2025": 38995104000.0
+  }
+}

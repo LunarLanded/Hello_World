@@ -1,0 +1,10 @@
+{
+  "source_id": "bls_labour",
+  "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-11-19T08:35:08+00:00",
+  "sha256": "1ae1b6116b9314e28c7dd38cfcd1d33da56589a4009554a25c1bbb9078e0fce7",
+  "bytes": 56048,
+  "handler_version": "1"
+}

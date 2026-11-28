@@ -1,0 +1,10 @@
+{
+  "source_id": "gpr",
+  "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls",
+  "status": 200,
+  "content_type": "application/vnd.ms-excel",
+  "fetched_at": "2026-09-23T07:30:52+00:00",
+  "sha256": "6ff388db4aa34eb66433d4c13c9f82d88316714889a1fc9e6a8c0ce1158d5eae",
+  "bytes": 2714112,
+  "handler_version": "1"
+}

@@ -1,0 +1,1015 @@
+{
+  "source_id": "unsc_votes",
+  "metric": "unsc_split_share_12mo",
+  "unit": "share of adopted resolutions not unanimous, trailing 12 months",
+  "dial": "coordination",
+  "url": "https://data.humdata.org/dataset/247debe6-dba4-49ea-bb42-85f9a84ea5c7/resource/1ee0af24-709d-45ce-b638-444ba902c36e/download/dppa-scvotes.csv",
+  "sha256": "7d64b7eebe1129f2979d609a9e63235f5c69e8f8756e790b6c26ba8eff375654",
+  "fetched_at": "2026-11-19T08:39:40+00:00",
+  "points": 143,
+  "provisional_points": 1,
+  "provisional_note": "the month the file was fetched in is not over, so its trailing window is short by the days remaining",
+  "series": {
+    "2015-01": {
+      "adopted": 62,
+      "not_unanimous": 3,
+      "split_share": 0.0484,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2015-02": {
+      "adopted": 65,
+      "not_unanimous": 3,
+      "split_share": 0.0462,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2015-03": {
+      "adopted": 67,
+      "not_unanimous": 4,
+      "split_share": 0.0597,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2015-04": {
+      "adopted": 66,
+      "not_unanimous": 5,
+      "split_share": 0.0758,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2015-05": {
+      "adopted": 65,
+      "not_unanimous": 6,
+      "split_share": 0.0923,
+      "failed_drafts": 1,
+      "provisional": false
+    },
+    "2015-06": {
+      "adopted": 65,
+      "not_unanimous": 6,
+      "split_share": 0.0923,
+      "failed_drafts": 1,
+      "provisional": false
+    },
+    "2015-07": {
+      "adopted": 65,
+      "not_unanimous": 6,
+      "split_share": 0.0923,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2015-08": {
+      "adopted": 61,
+      "not_unanimous": 6,
+      "split_share": 0.0984,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2015-09": {
+      "adopted": 61,
+      "not_unanimous": 6,
+      "split_share": 0.0984,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2015-10": {
+      "adopted": 62,
+      "not_unanimous": 8,
+      "split_share": 0.129,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2015-11": {
+      "adopted": 62,
+      "not_unanimous": 7,
+      "split_share": 0.1129,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2015-12": {
+      "adopted": 64,
+      "not_unanimous": 8,
+      "split_share": 0.125,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2016-01": {
+      "adopted": 65,
+      "not_unanimous": 8,
+      "split_share": 0.1231,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2016-02": {
+      "adopted": 64,
+      "not_unanimous": 9,
+      "split_share": 0.1406,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2016-03": {
+      "adopted": 64,
+      "not_unanimous": 9,
+      "split_share": 0.1406,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2016-04": {
+      "adopted": 66,
+      "not_unanimous": 9,
+      "split_share": 0.1364,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2016-05": {
+      "adopted": 67,
+      "not_unanimous": 8,
+      "split_share": 0.1194,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2016-06": {
+      "adopted": 67,
+      "not_unanimous": 8,
+      "split_share": 0.1194,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2016-07": {
+      "adopted": 69,
+      "not_unanimous": 9,
+      "split_share": 0.1304,
+      "failed_drafts": 0,
+      "provisional": false
+    },
+    "2016-08": {
+      "adopted": 69,
+      "not_unanimous": 10,
+      "split_share": 0.1449,
+      "failed_drafts": 0,
+      "provisional": false
+    },
+    "2016-09": {
+      "adopted": 71,
+      "not_unanimous": 11,
+      "split_share": 0.1549,
+      "failed_drafts": 0,
+      "provisional": false
+    },
+    "2016-10": {
+      "adopted": 70,
+      "not_unanimous": 9,
+      "split_share": 0.1286,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2016-11": {
+      "adopted": 72,
+      "not_unanimous": 10,
+      "split_share": 0.1389,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2016-12": {
+      "adopted": 77,
+      "not_unanimous": 10,
+      "split_share": 0.1299,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2017-01": {
+      "adopted": 76,
+      "not_unanimous": 10,
+      "split_share": 0.1316,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2017-02": {
+      "adopted": 74,
+      "not_unanimous": 9,
+      "split_share": 0.1216,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2017-03": {
+      "adopted": 71,
+      "not_unanimous": 8,
+      "split_share": 0.1127,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2017-04": {
+      "adopted": 66,
+      "not_unanimous": 7,
+      "split_share": 0.1061,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2017-05": {
+      "adopted": 65,
+      "not_unanimous": 7,
+      "split_share": 0.1077,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2017-06": {
+      "adopted": 69,
+      "not_unanimous": 7,
+      "split_share": 0.1014,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2017-07": {
+      "adopted": 66,
+      "not_unanimous": 6,
+      "split_share": 0.0909,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2017-08": {
+      "adopted": 68,
+      "not_unanimous": 5,
+      "split_share": 0.0735,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2017-09": {
+      "adopted": 69,
+      "not_unanimous": 4,
+      "split_share": 0.058,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2017-10": {
+      "adopted": 67,
+      "not_unanimous": 3,
+      "split_share": 0.0448,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2017-11": {
+      "adopted": 67,
+      "not_unanimous": 3,
+      "split_share": 0.0448,
+      "failed_drafts": 8,
+      "provisional": false
+    },
+    "2017-12": {
+      "adopted": 61,
+      "not_unanimous": 2,
+      "split_share": 0.0328,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2018-01": {
+      "adopted": 60,
+      "not_unanimous": 2,
+      "split_share": 0.0333,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2018-02": {
+      "adopted": 61,
+      "not_unanimous": 2,
+      "split_share": 0.0328,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2018-03": {
+      "adopted": 60,
+      "not_unanimous": 2,
+      "split_share": 0.0333,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2018-04": {
+      "adopted": 63,
+      "not_unanimous": 4,
+      "split_share": 0.0635,
+      "failed_drafts": 10,
+      "provisional": false
+    },
+    "2018-05": {
+      "adopted": 63,
+      "not_unanimous": 5,
+      "split_share": 0.0794,
+      "failed_drafts": 10,
+      "provisional": false
+    },
+    "2018-06": {
+      "adopted": 61,
+      "not_unanimous": 6,
+      "split_share": 0.0984,
+      "failed_drafts": 12,
+      "provisional": false
+    },
+    "2018-07": {
+      "adopted": 62,
+      "not_unanimous": 7,
+      "split_share": 0.1129,
+      "failed_drafts": 12,
+      "provisional": false
+    },
+    "2018-08": {
+      "adopted": 60,
+      "not_unanimous": 7,
+      "split_share": 0.1167,
+      "failed_drafts": 12,
+      "provisional": false
+    },
+    "2018-09": {
+      "adopted": 57,
+      "not_unanimous": 7,
+      "split_share": 0.1228,
+      "failed_drafts": 12,
+      "provisional": false
+    },
+    "2018-10": {
+      "adopted": 59,
+      "not_unanimous": 8,
+      "split_share": 0.1356,
+      "failed_drafts": 11,
+      "provisional": false
+    },
+    "2018-11": {
+      "adopted": 58,
+      "not_unanimous": 8,
+      "split_share": 0.1379,
+      "failed_drafts": 8,
+      "provisional": false
+    },
+    "2018-12": {
+      "adopted": 54,
+      "not_unanimous": 9,
+      "split_share": 0.1667,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2019-01": {
+      "adopted": 55,
+      "not_unanimous": 9,
+      "split_share": 0.1636,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2019-02": {
+      "adopted": 54,
+      "not_unanimous": 9,
+      "split_share": 0.1667,
+      "failed_drafts": 8,
+      "provisional": false
+    },
+    "2019-03": {
+      "adopted": 54,
+      "not_unanimous": 10,
+      "split_share": 0.1852,
+      "failed_drafts": 8,
+      "provisional": false
+    },
+    "2019-04": {
+      "adopted": 54,
+      "not_unanimous": 11,
+      "split_share": 0.2037,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2019-05": {
+      "adopted": 54,
+      "not_unanimous": 11,
+      "split_share": 0.2037,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2019-06": {
+      "adopted": 54,
+      "not_unanimous": 11,
+      "split_share": 0.2037,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2019-07": {
+      "adopted": 52,
+      "not_unanimous": 10,
+      "split_share": 0.1923,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2019-08": {
+      "adopted": 52,
+      "not_unanimous": 10,
+      "split_share": 0.1923,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2019-09": {
+      "adopted": 54,
+      "not_unanimous": 10,
+      "split_share": 0.1852,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2019-10": {
+      "adopted": 55,
+      "not_unanimous": 10,
+      "split_share": 0.1818,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2019-11": {
+      "adopted": 53,
+      "not_unanimous": 10,
+      "split_share": 0.1887,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2019-12": {
+      "adopted": 52,
+      "not_unanimous": 8,
+      "split_share": 0.1538,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2020-01": {
+      "adopted": 53,
+      "not_unanimous": 10,
+      "split_share": 0.1887,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2020-02": {
+      "adopted": 54,
+      "not_unanimous": 13,
+      "split_share": 0.2407,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2020-03": {
+      "adopted": 55,
+      "not_unanimous": 12,
+      "split_share": 0.2182,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2020-04": {
+      "adopted": 50,
+      "not_unanimous": 9,
+      "split_share": 0.18,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2020-05": {
+      "adopted": 51,
+      "not_unanimous": 9,
+      "split_share": 0.1765,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2020-06": {
+      "adopted": 51,
+      "not_unanimous": 9,
+      "split_share": 0.1765,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2020-07": {
+      "adopted": 54,
+      "not_unanimous": 10,
+      "split_share": 0.1852,
+      "failed_drafts": 8,
+      "provisional": false
+    },
+    "2020-08": {
+      "adopted": 56,
+      "not_unanimous": 10,
+      "split_share": 0.1786,
+      "failed_drafts": 10,
+      "provisional": false
+    },
+    "2020-09": {
+      "adopted": 55,
+      "not_unanimous": 11,
+      "split_share": 0.2,
+      "failed_drafts": 8,
+      "provisional": false
+    },
+    "2020-10": {
+      "adopted": 53,
+      "not_unanimous": 12,
+      "split_share": 0.2264,
+      "failed_drafts": 9,
+      "provisional": false
+    },
+    "2020-11": {
+      "adopted": 53,
+      "not_unanimous": 12,
+      "split_share": 0.2264,
+      "failed_drafts": 9,
+      "provisional": false
+    },
+    "2020-12": {
+      "adopted": 57,
+      "not_unanimous": 13,
+      "split_share": 0.2281,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2021-01": {
+      "adopted": 54,
+      "not_unanimous": 11,
+      "split_share": 0.2037,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2021-02": {
+      "adopted": 53,
+      "not_unanimous": 9,
+      "split_share": 0.1698,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2021-03": {
+      "adopted": 51,
+      "not_unanimous": 10,
+      "split_share": 0.1961,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2021-04": {
+      "adopted": 55,
+      "not_unanimous": 10,
+      "split_share": 0.1818,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2021-05": {
+      "adopted": 54,
+      "not_unanimous": 10,
+      "split_share": 0.1852,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2021-06": {
+      "adopted": 53,
+      "not_unanimous": 9,
+      "split_share": 0.1698,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2021-07": {
+      "adopted": 51,
+      "not_unanimous": 9,
+      "split_share": 0.1765,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2021-08": {
+      "adopted": 52,
+      "not_unanimous": 10,
+      "split_share": 0.1923,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2021-09": {
+      "adopted": 54,
+      "not_unanimous": 9,
+      "split_share": 0.1667,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2021-10": {
+      "adopted": 55,
+      "not_unanimous": 8,
+      "split_share": 0.1455,
+      "failed_drafts": 1,
+      "provisional": false
+    },
+    "2021-11": {
+      "adopted": 55,
+      "not_unanimous": 9,
+      "split_share": 0.1636,
+      "failed_drafts": 1,
+      "provisional": false
+    },
+    "2021-12": {
+      "adopted": 57,
+      "not_unanimous": 9,
+      "split_share": 0.1579,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2022-01": {
+      "adopted": 58,
+      "not_unanimous": 9,
+      "split_share": 0.1552,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2022-02": {
+      "adopted": 59,
+      "not_unanimous": 10,
+      "split_share": 0.1695,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2022-03": {
+      "adopted": 59,
+      "not_unanimous": 11,
+      "split_share": 0.1864,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2022-04": {
+      "adopted": 56,
+      "not_unanimous": 11,
+      "split_share": 0.1964,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2022-05": {
+      "adopted": 57,
+      "not_unanimous": 11,
+      "split_share": 0.193,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2022-06": {
+      "adopted": 57,
+      "not_unanimous": 15,
+      "split_share": 0.2632,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2022-07": {
+      "adopted": 60,
+      "not_unanimous": 17,
+      "split_share": 0.2833,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2022-08": {
+      "adopted": 57,
+      "not_unanimous": 16,
+      "split_share": 0.2807,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2022-09": {
+      "adopted": 53,
+      "not_unanimous": 16,
+      "split_share": 0.3019,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2022-10": {
+      "adopted": 54,
+      "not_unanimous": 17,
+      "split_share": 0.3148,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2022-11": {
+      "adopted": 56,
+      "not_unanimous": 17,
+      "split_share": 0.3036,
+      "failed_drafts": 8,
+      "provisional": false
+    },
+    "2022-12": {
+      "adopted": 54,
+      "not_unanimous": 18,
+      "split_share": 0.3333,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2023-01": {
+      "adopted": 55,
+      "not_unanimous": 18,
+      "split_share": 0.3273,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2023-02": {
+      "adopted": 51,
+      "not_unanimous": 16,
+      "split_share": 0.3137,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2023-03": {
+      "adopted": 52,
+      "not_unanimous": 16,
+      "split_share": 0.3077,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2023-04": {
+      "adopted": 52,
+      "not_unanimous": 16,
+      "split_share": 0.3077,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2023-05": {
+      "adopted": 49,
+      "not_unanimous": 16,
+      "split_share": 0.3265,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2023-06": {
+      "adopted": 49,
+      "not_unanimous": 13,
+      "split_share": 0.2653,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2023-07": {
+      "adopted": 45,
+      "not_unanimous": 11,
+      "split_share": 0.2444,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2023-08": {
+      "adopted": 45,
+      "not_unanimous": 12,
+      "split_share": 0.2667,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2023-09": {
+      "adopted": 46,
+      "not_unanimous": 13,
+      "split_share": 0.2826,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2023-10": {
+      "adopted": 48,
+      "not_unanimous": 13,
+      "split_share": 0.2708,
+      "failed_drafts": 10,
+      "provisional": false
+    },
+    "2023-11": {
+      "adopted": 49,
+      "not_unanimous": 13,
+      "split_share": 0.2653,
+      "failed_drafts": 9,
+      "provisional": false
+    },
+    "2023-12": {
+      "adopted": 50,
+      "not_unanimous": 15,
+      "split_share": 0.3,
+      "failed_drafts": 10,
+      "provisional": false
+    },
+    "2024-01": {
+      "adopted": 49,
+      "not_unanimous": 16,
+      "split_share": 0.3265,
+      "failed_drafts": 10,
+      "provisional": false
+    },
+    "2024-02": {
+      "adopted": 48,
+      "not_unanimous": 16,
+      "split_share": 0.3333,
+      "failed_drafts": 11,
+      "provisional": false
+    },
+    "2024-03": {
+      "adopted": 48,
+      "not_unanimous": 17,
+      "split_share": 0.3542,
+      "failed_drafts": 12,
+      "provisional": false
+    },
+    "2024-04": {
+      "adopted": 48,
+      "not_unanimous": 18,
+      "split_share": 0.375,
+      "failed_drafts": 13,
+      "provisional": false
+    },
+    "2024-05": {
+      "adopted": 50,
+      "not_unanimous": 20,
+      "split_share": 0.4,
+      "failed_drafts": 14,
+      "provisional": false
+    },
+    "2024-06": {
+      "adopted": 51,
+      "not_unanimous": 24,
+      "split_share": 0.4706,
+      "failed_drafts": 14,
+      "provisional": false
+    },
+    "2024-07": {
+      "adopted": 52,
+      "not_unanimous": 23,
+      "split_share": 0.4423,
+      "failed_drafts": 12,
+      "provisional": false
+    },
+    "2024-08": {
+      "adopted": 54,
+      "not_unanimous": 22,
+      "split_share": 0.4074,
+      "failed_drafts": 10,
+      "provisional": false
+    },
+    "2024-09": {
+      "adopted": 53,
+      "not_unanimous": 21,
+      "split_share": 0.3962,
+      "failed_drafts": 10,
+      "provisional": false
+    },
+    "2024-10": {
+      "adopted": 51,
+      "not_unanimous": 20,
+      "split_share": 0.3922,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2024-11": {
+      "adopted": 48,
+      "not_unanimous": 19,
+      "split_share": 0.3958,
+      "failed_drafts": 8,
+      "provisional": false
+    },
+    "2024-12": {
+      "adopted": 46,
+      "not_unanimous": 16,
+      "split_share": 0.3478,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2025-01": {
+      "adopted": 48,
+      "not_unanimous": 17,
+      "split_share": 0.3542,
+      "failed_drafts": 7,
+      "provisional": false
+    },
+    "2025-02": {
+      "adopted": 52,
+      "not_unanimous": 19,
+      "split_share": 0.3654,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2025-03": {
+      "adopted": 49,
+      "not_unanimous": 16,
+      "split_share": 0.3265,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2025-04": {
+      "adopted": 49,
+      "not_unanimous": 15,
+      "split_share": 0.3061,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2025-05": {
+      "adopted": 48,
+      "not_unanimous": 15,
+      "split_share": 0.3125,
+      "failed_drafts": 2,
+      "provisional": false
+    },
+    "2025-06": {
+      "adopted": 42,
+      "not_unanimous": 10,
+      "split_share": 0.2381,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2025-07": {
+      "adopted": 44,
+      "not_unanimous": 11,
+      "split_share": 0.25,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2025-08": {
+      "adopted": 41,
+      "not_unanimous": 11,
+      "split_share": 0.2683,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2025-09": {
+      "adopted": 42,
+      "not_unanimous": 12,
+      "split_share": 0.2857,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2025-10": {
+      "adopted": 42,
+      "not_unanimous": 13,
+      "split_share": 0.3095,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2025-11": {
+      "adopted": 45,
+      "not_unanimous": 18,
+      "split_share": 0.4,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2025-12": {
+      "adopted": 44,
+      "not_unanimous": 17,
+      "split_share": 0.3864,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2026-01": {
+      "adopted": 44,
+      "not_unanimous": 18,
+      "split_share": 0.4091,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2026-02": {
+      "adopted": 41,
+      "not_unanimous": 16,
+      "split_share": 0.3902,
+      "failed_drafts": 4,
+      "provisional": false
+    },
+    "2026-03": {
+      "adopted": 41,
+      "not_unanimous": 17,
+      "split_share": 0.4146,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2026-04": {
+      "adopted": 42,
+      "not_unanimous": 18,
+      "split_share": 0.4286,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2026-05": {
+      "adopted": 40,
+      "not_unanimous": 16,
+      "split_share": 0.4,
+      "failed_drafts": 6,
+      "provisional": false
+    },
+    "2026-06": {
+      "adopted": 42,
+      "not_unanimous": 16,
+      "split_share": 0.381,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2026-07": {
+      "adopted": 38,
+      "not_unanimous": 16,
+      "split_share": 0.4211,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2026-08": {
+      "adopted": 38,
+      "not_unanimous": 16,
+      "split_share": 0.4211,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2026-09": {
+      "adopted": 37,
+      "not_unanimous": 16,
+      "split_share": 0.4324,
+      "failed_drafts": 3,
+      "provisional": false
+    },
+    "2026-10": {
+      "adopted": 37,
+      "not_unanimous": 16,
+      "split_share": 0.4324,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2026-11": {
+      "adopted": 33,
+      "not_unanimous": 11,
+      "split_share": 0.3333,
+      "failed_drafts": 5,
+      "provisional": true
+    }
+  }
+}

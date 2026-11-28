@@ -1,0 +1,582 @@
+{
+  "source_id": "tpu",
+  "metric": "trade_policy_uncertainty",
+  "unit": "TPU index (100 = 1% of articles); tpu_articles = count",
+  "dial": "coordination",
+  "url": "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx",
+  "sha256": "ab52969a38d6728e693f00a3d966908178fed1f2ce39e8c04b0632deea51a99c",
+  "fetched_at": "2026-11-19T09:06:26+00:00",
+  "points": 142,
+  "provisional_points": 0,
+  "provisional_note": null,
+  "series": {
+    "2015-01": {
+      "tpu": 26.61,
+      "tpu_articles": 79
+    },
+    "2015-02": {
+      "tpu": 25.19,
+      "tpu_articles": 67
+    },
+    "2015-03": {
+      "tpu": 20.87,
+      "tpu_articles": 59
+    },
+    "2015-04": {
+      "tpu": 21.37,
+      "tpu_articles": 58
+    },
+    "2015-05": {
+      "tpu": 43.44,
+      "tpu_articles": 118
+    },
+    "2015-06": {
+      "tpu": 44.5,
+      "tpu_articles": 118
+    },
+    "2015-07": {
+      "tpu": 26.48,
+      "tpu_articles": 71
+    },
+    "2015-08": {
+      "tpu": 35.42,
+      "tpu_articles": 91
+    },
+    "2015-09": {
+      "tpu": 29.25,
+      "tpu_articles": 80
+    },
+    "2015-10": {
+      "tpu": 53.25,
+      "tpu_articles": 154
+    },
+    "2015-11": {
+      "tpu": 30.72,
+      "tpu_articles": 80
+    },
+    "2015-12": {
+      "tpu": 31.82,
+      "tpu_articles": 83
+    },
+    "2016-01": {
+      "tpu": 36.03,
+      "tpu_articles": 100
+    },
+    "2016-02": {
+      "tpu": 32.21,
+      "tpu_articles": 85
+    },
+    "2016-03": {
+      "tpu": 54.33,
+      "tpu_articles": 154
+    },
+    "2016-04": {
+      "tpu": 46.85,
+      "tpu_articles": 128
+    },
+    "2016-05": {
+      "tpu": 57.42,
+      "tpu_articles": 152
+    },
+    "2016-06": {
+      "tpu": 74.69,
+      "tpu_articles": 173
+    },
+    "2016-07": {
+      "tpu": 46.11,
+      "tpu_articles": 102
+    },
+    "2016-08": {
+      "tpu": 43.67,
+      "tpu_articles": 92
+    },
+    "2016-09": {
+      "tpu": 44.25,
+      "tpu_articles": 108
+    },
+    "2016-10": {
+      "tpu": 50.46,
+      "tpu_articles": 125
+    },
+    "2016-11": {
+      "tpu": 111.3,
+      "tpu_articles": 233
+    },
+    "2016-12": {
+      "tpu": 105.84,
+      "tpu_articles": 215
+    },
+    "2017-01": {
+      "tpu": 166.42,
+      "tpu_articles": 350
+    },
+    "2017-02": {
+      "tpu": 122.7,
+      "tpu_articles": 233
+    },
+    "2017-03": {
+      "tpu": 90.58,
+      "tpu_articles": 199
+    },
+    "2017-04": {
+      "tpu": 97.09,
+      "tpu_articles": 195
+    },
+    "2017-05": {
+      "tpu": 54.46,
+      "tpu_articles": 115
+    },
+    "2017-06": {
+      "tpu": 60.12,
+      "tpu_articles": 127
+    },
+    "2017-07": {
+      "tpu": 65.98,
+      "tpu_articles": 134
+    },
+    "2017-08": {
+      "tpu": 54.83,
+      "tpu_articles": 111
+    },
+    "2017-09": {
+      "tpu": 51.3,
+      "tpu_articles": 107
+    },
+    "2017-10": {
+      "tpu": 47.74,
+      "tpu_articles": 96
+    },
+    "2017-11": {
+      "tpu": 44.03,
+      "tpu_articles": 83
+    },
+    "2017-12": {
+      "tpu": 46.75,
+      "tpu_articles": 85
+    },
+    "2018-01": {
+      "tpu": 73.21,
+      "tpu_articles": 130
+    },
+    "2018-02": {
+      "tpu": 57.03,
+      "tpu_articles": 95
+    },
+    "2018-03": {
+      "tpu": 260.56,
+      "tpu_articles": 498
+    },
+    "2018-04": {
+      "tpu": 174.21,
+      "tpu_articles": 308
+    },
+    "2018-05": {
+      "tpu": 152.25,
+      "tpu_articles": 270
+    },
+    "2018-06": {
+      "tpu": 228.62,
+      "tpu_articles": 404
+    },
+    "2018-07": {
+      "tpu": 246.38,
+      "tpu_articles": 429
+    },
+    "2018-08": {
+      "tpu": 225.83,
+      "tpu_articles": 391
+    },
+    "2018-09": {
+      "tpu": 150.11,
+      "tpu_articles": 262
+    },
+    "2018-10": {
+      "tpu": 155.21,
+      "tpu_articles": 286
+    },
+    "2018-11": {
+      "tpu": 144.83,
+      "tpu_articles": 261
+    },
+    "2018-12": {
+      "tpu": 164.65,
+      "tpu_articles": 277
+    },
+    "2019-01": {
+      "tpu": 141.71,
+      "tpu_articles": 249
+    },
+    "2019-02": {
+      "tpu": 127.47,
+      "tpu_articles": 205
+    },
+    "2019-03": {
+      "tpu": 94.1,
+      "tpu_articles": 202
+    },
+    "2019-04": {
+      "tpu": 91.16,
+      "tpu_articles": 189
+    },
+    "2019-05": {
+      "tpu": 189.79,
+      "tpu_articles": 405
+    },
+    "2019-06": {
+      "tpu": 266.0,
+      "tpu_articles": 541
+    },
+    "2019-07": {
+      "tpu": 145.11,
+      "tpu_articles": 281
+    },
+    "2019-08": {
+      "tpu": 254.22,
+      "tpu_articles": 503
+    },
+    "2019-09": {
+      "tpu": 136.93,
+      "tpu_articles": 275
+    },
+    "2019-10": {
+      "tpu": 139.27,
+      "tpu_articles": 287
+    },
+    "2019-11": {
+      "tpu": 119.84,
+      "tpu_articles": 230
+    },
+    "2019-12": {
+      "tpu": 146.32,
+      "tpu_articles": 272
+    },
+    "2020-01": {
+      "tpu": 139.64,
+      "tpu_articles": 271
+    },
+    "2020-02": {
+      "tpu": 95.74,
+      "tpu_articles": 177
+    },
+    "2020-03": {
+      "tpu": 61.23,
+      "tpu_articles": 117
+    },
+    "2020-04": {
+      "tpu": 55.48,
+      "tpu_articles": 96
+    },
+    "2020-05": {
+      "tpu": 66.5,
+      "tpu_articles": 118
+    },
+    "2020-06": {
+      "tpu": 59.9,
+      "tpu_articles": 100
+    },
+    "2020-07": {
+      "tpu": 57.4,
+      "tpu_articles": 104
+    },
+    "2020-08": {
+      "tpu": 67.2,
+      "tpu_articles": 127
+    },
+    "2020-09": {
+      "tpu": 67.8,
+      "tpu_articles": 124
+    },
+    "2020-10": {
+      "tpu": 70.25,
+      "tpu_articles": 134
+    },
+    "2020-11": {
+      "tpu": 69.88,
+      "tpu_articles": 125
+    },
+    "2020-12": {
+      "tpu": 98.01,
+      "tpu_articles": 174
+    },
+    "2021-01": {
+      "tpu": 75.44,
+      "tpu_articles": 138
+    },
+    "2021-02": {
+      "tpu": 36.86,
+      "tpu_articles": 63
+    },
+    "2021-03": {
+      "tpu": 46.82,
+      "tpu_articles": 87
+    },
+    "2021-04": {
+      "tpu": 47.95,
+      "tpu_articles": 84
+    },
+    "2021-05": {
+      "tpu": 49.26,
+      "tpu_articles": 89
+    },
+    "2021-06": {
+      "tpu": 49.35,
+      "tpu_articles": 86
+    },
+    "2021-07": {
+      "tpu": 57.22,
+      "tpu_articles": 102
+    },
+    "2021-08": {
+      "tpu": 39.46,
+      "tpu_articles": 69
+    },
+    "2021-09": {
+      "tpu": 51.54,
+      "tpu_articles": 86
+    },
+    "2021-10": {
+      "tpu": 56.06,
+      "tpu_articles": 91
+    },
+    "2021-11": {
+      "tpu": 48.49,
+      "tpu_articles": 75
+    },
+    "2021-12": {
+      "tpu": 37.12,
+      "tpu_articles": 57
+    },
+    "2022-01": {
+      "tpu": 46.61,
+      "tpu_articles": 71
+    },
+    "2022-02": {
+      "tpu": 54.3,
+      "tpu_articles": 81
+    },
+    "2022-03": {
+      "tpu": 53.63,
+      "tpu_articles": 87
+    },
+    "2022-04": {
+      "tpu": 41.19,
+      "tpu_articles": 63
+    },
+    "2022-05": {
+      "tpu": 63.29,
+      "tpu_articles": 102
+    },
+    "2022-06": {
+      "tpu": 74.51,
+      "tpu_articles": 115
+    },
+    "2022-07": {
+      "tpu": 67.04,
+      "tpu_articles": 104
+    },
+    "2022-08": {
+      "tpu": 65.86,
+      "tpu_articles": 102
+    },
+    "2022-09": {
+      "tpu": 48.51,
+      "tpu_articles": 75
+    },
+    "2022-10": {
+      "tpu": 46.55,
+      "tpu_articles": 74
+    },
+    "2022-11": {
+      "tpu": 49.3,
+      "tpu_articles": 78
+    },
+    "2022-12": {
+      "tpu": 48.77,
+      "tpu_articles": 71
+    },
+    "2023-01": {
+      "tpu": 52.74,
+      "tpu_articles": 73
+    },
+    "2023-02": {
+      "tpu": 43.68,
+      "tpu_articles": 56
+    },
+    "2023-03": {
+      "tpu": 65.44,
+      "tpu_articles": 94
+    },
+    "2023-04": {
+      "tpu": 33.89,
+      "tpu_articles": 46
+    },
+    "2023-05": {
+      "tpu": 59.66,
+      "tpu_articles": 86
+    },
+    "2023-06": {
+      "tpu": 52.33,
+      "tpu_articles": 75
+    },
+    "2023-07": {
+      "tpu": 63.3,
+      "tpu_articles": 91
+    },
+    "2023-08": {
+      "tpu": 59.97,
+      "tpu_articles": 88
+    },
+    "2023-09": {
+      "tpu": 63.6,
+      "tpu_articles": 90
+    },
+    "2023-10": {
+      "tpu": 44.46,
+      "tpu_articles": 66
+    },
+    "2023-11": {
+      "tpu": 40.95,
+      "tpu_articles": 57
+    },
+    "2023-12": {
+      "tpu": 65.31,
+      "tpu_articles": 90
+    },
+    "2024-01": {
+      "tpu": 69.6,
+      "tpu_articles": 97
+    },
+    "2024-02": {
+      "tpu": 62.58,
+      "tpu_articles": 82
+    },
+    "2024-03": {
+      "tpu": 82.19,
+      "tpu_articles": 118
+    },
+    "2024-04": {
+      "tpu": 90.97,
+      "tpu_articles": 127
+    },
+    "2024-05": {
+      "tpu": 94.48,
+      "tpu_articles": 136
+    },
+    "2024-06": {
+      "tpu": 89.06,
+      "tpu_articles": 121
+    },
+    "2024-07": {
+      "tpu": 101.37,
+      "tpu_articles": 138
+    },
+    "2024-08": {
+      "tpu": 98.14,
+      "tpu_articles": 133
+    },
+    "2024-09": {
+      "tpu": 128.64,
+      "tpu_articles": 178
+    },
+    "2024-10": {
+      "tpu": 147.93,
+      "tpu_articles": 208
+    },
+    "2024-11": {
+      "tpu": 373.31,
+      "tpu_articles": 517
+    },
+    "2024-12": {
+      "tpu": 247.68,
+      "tpu_articles": 317
+    },
+    "2025-01": {
+      "tpu": 360.89,
+      "tpu_articles": 502
+    },
+    "2025-02": {
+      "tpu": 469.77,
+      "tpu_articles": 582
+    },
+    "2025-03": {
+      "tpu": 603.08,
+      "tpu_articles": 870
+    },
+    "2025-04": {
+      "tpu": 1151.36,
+      "tpu_articles": 1618
+    },
+    "2025-05": {
+      "tpu": 723.13,
+      "tpu_articles": 1086
+    },
+    "2025-06": {
+      "tpu": 472.51,
+      "tpu_articles": 679
+    },
+    "2025-07": {
+      "tpu": 554.85,
+      "tpu_articles": 784
+    },
+    "2025-08": {
+      "tpu": 575.84,
+      "tpu_articles": 686
+    },
+    "2025-09": {
+      "tpu": 465.31,
+      "tpu_articles": 556
+    },
+    "2025-10": {
+      "tpu": 426.21,
+      "tpu_articles": 532
+    },
+    "2025-11": {
+      "tpu": 342.79,
+      "tpu_articles": 487
+    },
+    "2025-12": {
+      "tpu": 308.28,
+      "tpu_articles": 427
+    },
+    "2026-01": {
+      "tpu": 410.76,
+      "tpu_articles": 588
+    },
+    "2026-02": {
+      "tpu": 383.97,
+      "tpu_articles": 502
+    },
+    "2026-03": {
+      "tpu": 269.08,
+      "tpu_articles": 408
+    },
+    "2026-04": {
+      "tpu": 197.29,
+      "tpu_articles": 285
+    },
+    "2026-05": {
+      "tpu": 200.03,
+      "tpu_articles": 285
+    },
+    "2026-06": {
+      "tpu": 187.33,
+      "tpu_articles": 259
+    },
+    "2026-07": {
+      "tpu": 194.91,
+      "tpu_articles": 274
+    },
+    "2026-08": {
+      "tpu": 209.96,
+      "tpu_articles": 295
+    },
+    "2026-09": {
+      "tpu": 260.76,
+      "tpu_articles": 363
+    },
+    "2026-10": {
+      "tpu": 217.94,
+      "tpu_articles": 319
+    }
+  }
+}

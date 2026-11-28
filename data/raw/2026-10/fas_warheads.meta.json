@@ -1,0 +1,10 @@
+{
+  "source_id": "fas_warheads",
+  "url": "https://ourworldindata.org/grapher/nuclear-warhead-stockpiles",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-10-05T08:13:58+00:00",
+  "sha256": "67f32bb69dece870a2ab1b4675af68c7118d08ff2b305aaeeca0b850ece73a63",
+  "bytes": 23061,
+  "handler_version": "1"
+}

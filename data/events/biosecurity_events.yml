@@ -1,0 +1,447 @@
+# ---------------------------------------------------------------------------
+# Biosecurity governance events — hand-kept
+#
+# The biological dial names `biosecurity_governance` (method/v0.1/
+# rubric.yml): "BWC verification status; GoF oversight; DNA synthesis
+# screening", annual. method/v0.1/sources.yml tiers it C: "BWC status,
+# synthesis-screening adoption — annual, manual". The bands use it three
+# times: 0-19 "Verified biosecurity regime with inspection authority [...]
+# Synthesis screening universal and enforced"; 20-39 "Biosecurity
+# governance advancing"; 40-59 "Biosecurity governance stalled — BWC
+# without verification, gain-of-function oversight contested". This file
+# is the dated record those sentences should be read against. It is not a
+# score.
+#
+# The note names three things, and this file keeps them apart:
+#
+# 1. BWC — whether the Biological Weapons Convention has, or is building,
+#    a way to verify compliance. A STAGE, set by the type of the latest
+#    decision that sets one, and read only from the decision's own text:
+#      mandate_without_verification       a Review Conference or Meeting of
+#                                         States Parties sets the work
+#                                         programme and no part of its
+#                                         mandate names compliance or
+#                                         verification        -> none
+#      verification_discussion_mandated   a body is mandated to examine
+#                                         compliance and verification
+#                                         measures, and to recommend, not
+#                                         to negotiate        -> under discussion
+#      verification_negotiation_mandated  a body is mandated to negotiate a
+#                                         verification instrument
+#                                                             -> in negotiation
+#      verification_agreed                such an instrument is adopted
+#                                                             -> agreed
+#      verification_in_force              it binds            -> in force
+#    The 1994 Ad Hoc Group's negotiating mandate still stands in the
+#    Ninth Review Conference's words ("without prejudice to the mandate of
+#    the Ad Hoc Group"), but the Group has held no session in the coverage
+#    period, so it is not read as a negotiation.
+#    Recorded, not staged:
+#      no_consensus                  a BWC meeting closes without adopting
+#                                    the substantive outcome before it
+#      compliance_procedure_invoked  a State Party uses the Convention's
+#                                    own complaint procedures: Article V
+#                                    (consultation) or Article VI (a
+#                                    complaint to the Security Council)
+#
+# 2. RESEARCH OVERSIGHT — government rules on funding research that could
+#    make a pathogen more dangerous ("gain-of-function"). A STATUS per
+#    jurisdiction, set by type:
+#      funding_paused       new or ongoing funding of a named class of
+#                           this research is stopped pending a policy
+#                                                       -> paused
+#      pause_lifted         funding resumes under a review policy
+#                                                       -> review
+#      funding_prohibited   a policy bars funding of the class outright
+#                                                       -> prohibited
+#    Recorded, not a status change:
+#      oversight_policy_issued  a review policy is published (with its
+#                               `effective` date)
+#      revision_ordered         a government orders an existing policy
+#                               revised or replaced; `revises` names it
+#    No direction is fixed here: a ban is tighter than a review on the
+#    research it covers and silent on the rest, and every status above
+#    reaches federally funded work only. The band's word is "contested";
+#    the checker prints the status at each anchor, and how often it has
+#    changed is the visible fact.
+#
+# 3. SYNTHESIS SCREENING — rules on who may buy synthetic DNA. NOT entered
+#    here: they are in data/events/ai_bio_events.yml (screening_* types),
+#    because band 60-79 asks about them too. The checker reads them from
+#    there and prints them beside the two strands above, so they are never
+#    entered twice.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — primary
+# source only (the BWC's own documents on the UN's document system; the
+# government's own page), its own words, the date it was read. A BWC
+# document is cited by its UN symbol and read at documents.un.org, because
+# meetings.unoda.org and docs-library.unoda.org refuse automated requests.
+# `basis_quote`/`basis_url` carry a second page where needed.
+#
+# tools/check_events.py validates this file in CI.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-05"
+  state_at_start:
+    bwc_verification: none
+    research_oversight:
+      United States: paused
+    quote: >
+      During this pause, the U.S. Government will not fund any new projects
+      involving these experiments and encourages those currently conducting
+      this type of work – whether federally funded or not – to voluntarily
+      pause their research while risks and benefits are being reassessed.
+    url: https://obamawhitehouse.archives.gov/blog/2014/10/17/doing-diligence-assess-risks-and-benefits-life-sciences-gain-function-research
+    checked: "2026-10-05"
+  statement: >
+    BWC: every Review Conference and the decisions that set its work
+    programme since 2015, the Working Group's procedural reports for 2025
+    and 2026, the Meeting of States Parties reports for 2024 and 2025, and
+    the two uses of the complaint procedures (2022), read on the UN's
+    document system. Research oversight: the United States only — the
+    White House (current and archived), NIH's Guide notices, HHS ASPR and
+    the Federal Register's API for "gain-of-function", "dual use research
+    of concern" and "pathogens with enhanced pandemic potential". Other
+    governments' research oversight was not searched; see `pending`.
+
+events:
+  - id: us-high-risk-life-sciences-policy-2026
+    date: "2026-07-28"
+    strand: research_oversight
+    type: funding_prohibited
+    jurisdiction: United States
+    instrument: United States Government Policy for Stopping High-Risk Life Sciences Research
+    quote: >
+      The new Policy explicitly prohibits any federal support for DGOF
+      research, as defined therein, as well as research conducted in or
+      involving countries or entities of concern.
+    url: https://grants.nih.gov/grants/guide/notice-files/NOT-OD-26-101.html
+    basis_quote: >
+      On July 20, 2026, the White House Office of Science and Technology
+      Policy (OSTP) approved the United States Government Policy for
+      Stopping High-Risk Life Sciences Research (High-Risk Life Sciences
+      Policy). This policy was developed in response to EO 14292 ,
+      "Improving the Safety and Security of Biological Research," and it
+      replaces the 2024 United States Government Policy for Oversight of
+      Dual Use Research of Concern and Pathogens with Enhanced Pandemic
+      Potential.
+    basis_url: https://www.aspr.gov/readiness-response/medical-countermeasures-biodefense/s3/high-consequence-research-oversight/USG-Policy-For-Stopping-High-Risk-Life-Sciences-Research
+    checked: "2026-10-05"
+    note: >
+      Dated by NIH's release (NOT-OD-26-101, 28 July 2026); HHS dates
+      OSTP's approval 20 July. Released about 11 months after EO 14292's
+      120-day deadline. The 2025 suspension continues: "All research activities
+      identified as potential dangerous gain-of-function research per
+      NOT-OD-25-127 and NOT-OD-25-112 remain paused until NIH specific
+      implementation requirements are established", and agencies "have 120
+      days to develop and publish implementation guidance". Federal funding
+      only; the order's strategy for research without federal funding is
+      in `pending`.
+
+  - id: bwc-wg8-no-final-report-2026
+    date: "2026-02-13"
+    strand: bwc
+    type: no_consensus
+    body: Working Group on the Strengthening of the Convention, eighth session
+    document: BWC/WG/8/1
+    quote: >
+      At the Group's tenth meeting on 13 February 2026, the Chairperson
+      issued a further revised version based on the discussions that took
+      place at the eighth session of the Working Group (document
+      BWC/WG/8/CRP.1/Rev.3) without prejudice to future discussions.
+    url: https://documents.un.org/api/symbol/access?s=BWC/WG/8/1&l=en&t=pdf
+    checked: "2026-10-05"
+    note: >
+      The session adopted only its procedural report; the final report
+      stayed a chair's draft. Ninth session 17-21 August 2026 and tenth
+      7-11 December 2026, set by the 2025 Meeting of States Parties
+      (BWC/MSP/2025/6); the ninth session's report is in `pending`.
+
+  - id: bwc-msp-2025-no-programme
+    date: "2025-12-17"
+    strand: bwc
+    type: no_consensus
+    body: Meeting of the States Parties, 2025
+    document: BWC/MSP/2025/6
+    quote: >
+      The Meeting of States Parties was not able to adopt its programme of
+      work (BWC/MSP/2025/2), as no consensus on this matter was reached.
+    url: https://documents.un.org/api/symbol/access?s=BWC/MSP/2025/6&l=en&t=pdf
+    checked: "2026-10-05"
+    note: >
+      Dated by the meeting's last day (15-17 December 2025). The same
+      report: "The Meeting of States Parties was also not able to adopt its
+      rules of procedure as contained in document BWC/CONF.IX/2, as no
+      consensus on this matter was reached." The year before, no regional
+      group nominated a chair (BWC/MSP/2024/6).
+
+  - id: bwc-wg7-no-final-report-2025
+    date: "2025-12-12"
+    strand: bwc
+    type: no_consensus
+    body: Working Group on the Strengthening of the Convention, seventh session
+    document: BWC/WG/7/1
+    quote: >
+      The Chairperson of the Working Group introduced a draft of the final
+      report of the Working Group (document BWC/WG/7/CRP.1) which was
+      considered by delegations. The Chairperson issued a revised version
+      based on the discussions that took place at the seventh session of
+      the Working Group (document BWC/WG/7/CRP.1/Rev.1) without prejudice
+      to future discussions.
+    url: https://documents.un.org/api/symbol/access?s=BWC/WG/7/1&l=en&t=pdf
+    checked: "2026-10-05"
+    note: >
+      The Ninth Review Conference "urges the Working Group to complete its
+      work as soon as possible, preferably before the end of 2025"
+      (BWC/CONF.IX/9). This was the last session of 2025, and it adopted
+      only its procedural report.
+
+  - id: us-nih-gof-suspension-2025
+    date: "2025-06-18"
+    strand: research_oversight
+    type: funding_paused
+    jurisdiction: United States
+    instrument: NIH implementation of Executive Order 14292 (NOT-OD-25-127)
+    quote: >
+      Suspend all other funding and other support for projects, including
+      unfunded collaborations/projects, meeting the definition of dangerous
+      gain-of-function research at least until implementation of the new
+      policy described in Section 4(a) of the Executive Order.
+    url: https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-127.html
+    checked: "2026-10-05"
+    note: >
+      Ongoing awards; new applications had been stopped on 2025-05-07
+      (below). The same notice terminates such research "conducted by
+      foreign entities in countries of concern or foreign countries where
+      there is not adequate oversight".
+
+  - id: us-nih-gof-applications-stopped-2025
+    date: "2025-05-07"
+    strand: research_oversight
+    type: funding_paused
+    jurisdiction: United States
+    instrument: NIH implementation of Executive Order 14292 (NOT-OD-25-112)
+    quote: >
+      NIH will not accept competitive applications for grants and
+      cooperative agreements submitted for due dates after today and/or R&D
+      contract proposals submitted to solicitations issued after today for
+      dangerous gain-of-function research, as defined in Section 8 of the
+      Executive Order.
+    url: https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-112.html
+    checked: "2026-10-05"
+    note: >
+      The same notice: "Policies, actions, and definitions defined in this
+      Executive Order supersede NIH's implementation of the White House
+      Office of Science and Technology Policy (OSTP) May 2024 U.S.
+      Government Policy for Oversight of Dual Use Research of Concern and
+      Pathogens with Enhanced Pandemic Potential (DURC/PEPP Policy).
+      Accordingly, NIH is rescinding NOT-OD-25-061." The 2024 policy's
+      effective date was the day before.
+
+  - id: us-eo-14292-oversight-revision-2025
+    date: "2025-05-05"
+    strand: research_oversight
+    type: revision_ordered
+    jurisdiction: United States
+    instrument: Executive Order 14292, section 4(a)
+    revises: us-durc-pepp-policy-2024
+    quote: >
+      Within 120 days of the date of this order, the Director of OSTP,
+      pursuant to 42 U.S.C. 6627 and in coordination with the APNSA and the
+      heads of relevant agencies, shall revise or replace the 2024 "United
+      States Government Policy for Oversight of Dual Use Research of
+      Concern and Pathogens with Enhanced Pandemic Potential"
+    url: https://www.whitehouse.gov/presidential-actions/2025/05/improving-the-safety-and-security-of-biological-research/
+    checked: "2026-10-05"
+    note: >
+      Section 3(b) of the same order directs guidance on "suspension of
+      federally funded dangerous gain-of-function research [...] at least
+      until the completion of the policy called for in section 4(a)"; the
+      suspension itself is dated by NIH's notices above. Section 4(b)
+      orders the synthesis-screening framework revised: that is
+      us-eo-14292-screening-revision-2025 in data/events/ai_bio_events.yml.
+
+  - id: us-durc-pepp-policy-2024
+    date: "2024-05-06"
+    strand: research_oversight
+    type: oversight_policy_issued
+    jurisdiction: United States
+    instrument: United States Government Policy for Oversight of Dual Use Research of Concern and Pathogens with Enhanced Pandemic Potential
+    effective: "2025-05-06"
+    quote: >
+      This Policy will take effect one year after its release date to
+      provide a transition period for implementation.
+    url: https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/05/USG-Policy-for-Oversight-of-DURC-and-PEPP.pdf
+    checked: "2026-10-05"
+    note: >
+      "It supersedes [...] the Recommended Policy Guidance for Departmental
+      Development of Review Mechanisms for Potential Pandemic Pathogen Care
+      and Oversight (P3CO Framework)." Its effective date, 2025-05-06, fell
+      the day after EO 14292 ordered it revised or replaced, and NIH
+      rescinded its implementation the day after that. The status stays
+      `review` until then: the 2017 framework applied until this one took
+      effect.
+
+  - id: bwc-ninth-revcon-working-group-2022
+    date: "2022-12-16"
+    strand: bwc
+    type: verification_discussion_mandated
+    body: Ninth Review Conference
+    document: BWC/CONF.IX/9
+    quote: >
+      The aim of the Working Group is to identify, examine and develop
+      specific and effective measures, including possible legally-binding
+      measures, and to make recommendations to strengthen and
+      institutionalise the Convention in all its aspects, to be submitted
+      to States Parties for consideration and any further action. [...]
+      (d) Measures on compliance and verification;
+    url: https://documents.un.org/api/symbol/access?s=BWC/CONF.IX/9&l=en&t=pdf
+    checked: "2026-10-05"
+    note: >
+      Examine and recommend, by consensus ("The Working Group will conduct
+      its work by consensus"); not a mandate to negotiate. Its report goes
+      "to States Parties for their consideration at the Tenth Review
+      Conference, or earlier at a Special Conference". Dated by the
+      Conference's final plenary, 16 December 2022.
+
+  - id: bwc-article-vi-unsc-2022
+    date: "2022-11-02"
+    strand: bwc
+    type: compliance_procedure_invoked
+    article: VI
+    body: United Nations Security Council
+    document: S/PV.9180
+    outcome: >
+      Russia's draft resolution (S/2022/821), which would have set up a
+      commission "to investigate into the claims against the US and
+      Ukraine", was not adopted.
+    quote: >
+      The draft resolution received 2 votes in favour, 3 against and 10
+      abstentions. The draft resolution has not been adopted, having
+      failed to obtain the required number of votes.
+    url: https://documents.un.org/api/symbol/access?s=S/PV.9180&l=en&t=pdf
+    checked: "2026-10-05"
+    note: >
+      In favour China and Russia; against France, the UK and the US; ten
+      abstentions. Recorded, not staged: a complaint is a use of the
+      Convention's procedures, not verification.
+
+  - id: bwc-article-v-consultation-2022
+    date: "2022-09-09"
+    strand: bwc
+    type: compliance_procedure_invoked
+    article: V
+    body: Formal Consultative Meeting of the States Parties
+    document: BWC/CONS/2022/3
+    outcome: >
+      The meeting requested by the Russian Federation closed without an
+      agreed outcome. It met in private; the report does not state the
+      subject, which is in the requesting State's working papers.
+    quote: >
+      No consensus was reached regarding the outcome of the Formal
+      Consultative Meeting.
+    url: https://documents.un.org/api/symbol/access?s=BWC/CONS/2022/3&l=en&t=pdf
+    checked: "2026-10-05"
+    note: Convened 26 August 2022, reconvened 5-9 September; dated by its close.
+
+  - id: us-nih-gof-pause-lifted-2017
+    date: "2017-12-19"
+    strand: research_oversight
+    type: pause_lifted
+    jurisdiction: United States
+    instrument: HHS Framework for Guiding Funding Decisions about Proposed Research Involving Enhanced Potential Pandemic Pathogens (HHS P3CO Framework)
+    quote: >
+      Today, the National Institutes of Health announced that it is lifting
+      a funding pause dating back to October 2014 on gain-of-function (GOF)
+      experiments involving influenza, SARS, and MERS viruses.
+    url: https://web.archive.org/web/2018/https://www.nih.gov/about-nih/who-we-are/nih-director/statements/nih-lifts-funding-pause-gain-function-research
+    checked: "2026-10-05"
+    note: >
+      Read through the Internet Archive: nih.gov refuses automated
+      requests. "The funding pause was lifted in response to today's
+      release of the Department of Health and Human Services Framework for
+      Guiding Funding Decisions about Proposed Research Involving Enhanced
+      Potential Pandemic Pathogens (HHS P3CO Framework)."
+
+  - id: bwc-msp-2017-intersessional
+    date: "2017-12-08"
+    strand: bwc
+    type: mandate_without_verification
+    body: Meeting of the States Parties, 2017
+    document: BWC/MSP/2017/6
+    quote: >
+      MX.5 (1 day): Institutional strengthening of the Convention:
+      Consideration of the full range of approaches and options to further
+      strengthen the Convention and its functioning through possible
+      additional legal measures or other measures in the framework of the
+      Convention.
+    url: https://documents.un.org/api/symbol/access?s=BWC/MSP/2017/6&l=en&t=pdf
+    checked: "2026-10-05"
+    note: >
+      The 2018-2020 programme: five Meetings of Experts, on cooperation and
+      assistance, science and technology, national implementation,
+      assistance and preparedness, and institutional strengthening. None
+      names compliance or verification; the fifth, quoted, is the nearest.
+      Dated by the meeting's last day (4-8 December 2017).
+
+  - id: us-ostp-p3co-guidance-2017
+    date: "2017-01-09"
+    strand: research_oversight
+    type: oversight_policy_issued
+    jurisdiction: United States
+    instrument: Recommended Policy Guidance for Departmental Development of Review Mechanisms for Potential Pandemic Pathogen Care and Oversight (P3CO)
+    effective: "2017-12-19"
+    quote: >
+      Adoption of these recommendations will satisfy the requirements for
+      lifting the current moratorium on certain life sciences research that
+      could enhance a pathogen's virulence and/or transmissibility to
+      produce a potential pandemic pathogen (an enhanced PPP).
+    url: https://obamawhitehouse.archives.gov/blog/2017/01/09/recommended-policy-guidance-potential-pandemic-pathogen-care-and-oversight
+    checked: "2026-10-05"
+    note: >
+      Guidance to departments; `effective` is the date HHS adopted it as
+      its framework and NIH lifted the pause (above).
+
+  - id: bwc-eighth-revcon-2016
+    date: "2016-11-25"
+    strand: bwc
+    type: mandate_without_verification
+    body: Eighth Review Conference
+    document: BWC/CONF.VIII/4
+    quote: >
+      At its final plenary meeting, on 25 November 2016, the Conference
+      decided that States Parties will hold annual meetings. The first such
+      meeting, to be held in Geneva in 2017 starting on 4 December 2017,
+      and having a duration of up to five days, will seek to make progress
+      on issues of substance and process for the period before the next
+      Review Conference, with a view to reaching consensus on an
+      intersessional process.
+    url: https://documents.un.org/api/symbol/access?s=BWC/CONF.VIII/4&l=en&t=pdf
+    checked: "2026-10-05"
+    note: >
+      No work programme was set; the Conference left it to the 2017
+      meeting (above).
+
+pending:
+  - what: Procedural report of the Working Group's ninth session, 17-21 August 2026 (BWC/WG/9/1)
+    why_pending: >
+      Not yet on the UN's document system on 2026-10-05. A news report
+      written during the session (globalbiodefense.com, 2026-08-19) says
+      the draft final report was not agreed, with disagreement over
+      verification and financing; it is not a primary source.
+  - what: Agency implementation guidance for the 2026 high-risk research policy, and the lifting of the 2025 suspension
+    why_pending: Due about 2026-11-25 (120 days from 2026-07-28); not yet issued.
+  - what: The strategy for research without federal funding ordered by EO 14292 section 5 (due about 2025-11-01)
+    why_pending: Not found on whitehouse.gov, NIH's Guide or in the Federal Register.
+  - what: Research oversight outside the United States (other governments; WHO's 2022 global guidance framework)
+    why_pending: Not searched. Until it is, the research-oversight strand describes one government.
+  - what: Confidence-building measure returns per year
+    why_pending: >
+      The Implementation Support Unit's annual report gives how many States
+      Parties submitted (111 by 2025-10-20, "the highest ever number of CBMs
+      received from 113 States Parties" in 2024; BWC/MSP/2025/4). Each
+      report counts to a different date, so a year-end series needs the
+      CBM platform's own figures. Transparency, not verification: context
+      for this file, not one of its strands.

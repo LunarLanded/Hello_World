@@ -1,0 +1,402 @@
+# ---------------------------------------------------------------------------
+# AI content provenance events — hand-kept
+#
+# The ai_shock dial's epistemic_integrity sub-index names
+# `provenance_adoption` ("C2PA and successors", method/v0.1/rubric.yml).
+# Band 0-19 says "Provenance standards near-universal". method/v0.1/
+# sources.yml tiers it C, no feed: "C2PA adoption is announcement-driven; no
+# register", annual. This file is the dated record a judgement on it should
+# be made from. It is not a score.
+#
+# TWO KINDS OF EVENT, kept apart because they answer different questions.
+#
+# 1. MANDATES — a law or binding rule requiring AI-generated content to
+#    carry machine-readable provenance (a watermark, metadata, a C2PA
+#    manifest) or platforms to read and show it:
+#      mandate_enacted     the act is adopted
+#      mandate_applies     the date the duty starts to bind
+#      mandate_delayed     the start is pushed back before it binds
+#      mandate_repealed    the duty is removed
+#
+# 2. ADOPTION by a FIXED WATCHLIST of organisations, chosen before any
+#    adoption was searched for (`watchlist` below): the largest makers of
+#    AI images and video, the largest platforms people see them on, and the
+#    largest phone makers. "C2PA adoption" with no denominator is a
+#    press-release count — any member can announce — so this file asks a
+#    bounded question instead: of these
+#    fifteen (organisation, role) cells, how many have adopted? Each cell
+#    has one role:
+#      generator    marks its AI output with machine-readable provenance
+#      distributor  reads provenance on uploads and shows users a label
+#      capture      signs photos at capture so real ones can be told apart
+#    and these event types:
+#      adoption_announced  the organisation's own page says a named product
+#                          does, or will, mark, read or sign. The date is
+#                          that page's, which can be before shipping; this
+#                          log dates announcements, not coverage.
+#      display_narrowed    a distributor stops showing the label for some
+#                          content it used to label, or moves it out of view
+#      adoption_ended      the organisation stops altogether
+#
+# DIRECTION is fixed by type (tools/check_events.py, PROVENANCE_DIRECTION):
+# mandate_enacted and mandate_applies bind, mandate_delayed and
+# mandate_repealed unbind, adoption_announced adopts, display_narrowed and
+# adoption_ended narrow.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — read it on
+# the primary source (the legislature, the regulator, or the organisation's
+# own site), quote that page's own words, record the date it was read.
+# Where the page that dates the act is not the page that shows what it does,
+# `basis_quote` and `basis_url` carry the second. Nothing from memory, news,
+# or another company's list (Meta's February 2024 post names six companies
+# "as they implement their plans" — that is Meta's account, not theirs). A
+# cell with no event is not proof the organisation never adopted; `pending`
+# says which cells could not be read.
+#
+# tools/check_events.py validates this file in CI and prints yearly counts
+# and the watchlist cells adopted.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-05"
+  statement: >
+    Mandates: the European Union (Commission pages and the AI Act Service
+    Desk's consolidated text as at 27 July 2026), China (gov.cn and
+    cac.gov.cn) and California (leginfo.legislature.ca.gov) were read.
+    India's 2026 amendment to its IT Rules is in `pending`; other
+    jurisdictions (Spain's draft, Korea's AI Basic Act) were not searched.
+    Watchlist: each organisation's own newsroom, blog or documentation;
+    openai.com, help.openai.com, LinkedIn and parts of Google's and
+    YouTube's blogs refuse automated requests or render only in a browser,
+    so those cells are in `pending`. Nothing qualifying was found before
+    2023.
+
+# Fixed 2026-10-05, before adoption was searched for. Change only by adding
+# a dated version below this one, never by editing it in place.
+watchlist:
+  version: "2026-10-05"
+  cells:
+    - {org: OpenAI, role: generator}
+    - {org: Google, role: generator}
+    - {org: Meta, role: generator}
+    - {org: Microsoft, role: generator}
+    - {org: Adobe, role: generator}
+    - {org: Midjourney, role: generator}
+    - {org: xAI, role: generator}
+    - {org: Meta, role: distributor}     # Facebook, Instagram, Threads
+    - {org: YouTube, role: distributor}
+    - {org: TikTok, role: distributor}
+    - {org: X, role: distributor}
+    - {org: LinkedIn, role: distributor}
+    - {org: Apple, role: capture}
+    - {org: Samsung, role: capture}
+    - {org: Google, role: capture}       # Pixel
+
+events:
+  - id: eu-ai-act-art50-applies-2026
+    date: "2026-08-02"
+    type: mandate_applies
+    jurisdiction: European Union
+    instrument: Regulation (EU) 2024/1689 (AI Act), Article 50(2)
+    quote: >
+      It shall apply from 2 August 2026.
+    url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+    basis_quote: >
+      2. Providers of AI systems, including general-purpose AI systems,
+      generating synthetic audio, image, video or text content, shall ensure
+      that the outputs of the AI system are marked in a machine-readable
+      format and detectable as artificially generated or manipulated.
+    basis_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+    checked: "2026-10-05"
+    note: >
+      Article 50 is in Chapter IV, which Article 113 does not except, so it
+      takes the general date. For systems already on the market before this
+      date, the AI Omnibus moved it to 2026-12-02 (eu-ai-omnibus-art50-delay-2026).
+
+  - id: california-ai-transparency-act-applies-2026
+    date: "2026-08-02"
+    type: mandate_applies
+    jurisdiction: California
+    instrument: SB 942, California AI Transparency Act, as amended by AB 853
+    quote: >
+      Existing law makes the California AI Transparency Act operative on
+      January 1, 2026. This bill would delay the operation of the California
+      AI Transparency Act until August 2, 2026.
+    url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB853
+    checked: "2026-10-05"
+
+  - id: eu-ai-omnibus-art50-delay-2026
+    date: "2026-07-27"
+    type: mandate_delayed
+    jurisdiction: European Union
+    instrument: AI Omnibus amending Regulation (EU) 2024/1689, Article 111(4)
+    quote: >
+      4. Providers of AI systems, including general-purpose AI systems,
+      generating synthetic audio, image, video or text content, that have
+      been placed on the market before 2 August 2026 shall take the necessary
+      steps in order to comply with Article 50(2) by 2 December 2026.
+    url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+    basis_quote: >
+      This legislative proposal (dubbed as the 'AI Omnibus') was adopted on
+      19 November 2025, a political agreement was reached on 7 May 2026 and
+      entered into force on 27 July 2026.
+    basis_url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+    checked: "2026-10-05"
+    note: >
+      The Service Desk marks Article 111(4) NEW. Every AI image and video
+      system already on sale gets four more months; new ones are not delayed.
+
+  - id: california-ab853-delay-2025
+    date: "2025-10-13"
+    type: mandate_delayed
+    jurisdiction: California
+    instrument: AB 853 (Chapter 674, Statutes of 2025)
+    quote: >
+      This bill would delay the operation of the California AI Transparency
+      Act until August 2, 2026.
+    url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB853
+    basis_quote: >
+      10/13/25 Chaptered by Secretary of State - Chapter 674, Statutes of
+      2025. 10/13/25 Approved by the Governor.
+    basis_url: https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202520260AB853
+    checked: "2026-10-05"
+    note: >
+      The same act adds platform duties from 2027 (california-ab853-platforms-2025).
+      Two legal effects in opposite directions, entered as two events so
+      neither hides the other.
+
+  - id: california-ab853-platforms-2025
+    date: "2025-10-13"
+    type: mandate_enacted
+    jurisdiction: California
+    instrument: AB 853 (Chapter 674, Statutes of 2025)
+    quote: >
+      This bill would, beginning January 1, 2027, additionally require a
+      large online platform, as defined, to, among other things related to
+      the provenance of content on the platform, detect whether any
+      provenance data that is compliant with widely adopted specifications
+      adopted by an established standards-setting body is embedded into or
+      attached to
+    url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB853
+    checked: "2026-10-05"
+
+  - id: google-pixel-10-content-credentials-2025
+    date: "2025-09-10"
+    type: adoption_announced
+    org: Google
+    role: capture
+    product: Pixel 10, Pixel Camera
+    quote: >
+      At Made by Google 2025, we announced that the new Google Pixel 10
+      phones will support C2PA Content Credentials in Pixel Camera and Google
+      Photos. [...] The Pixel 10 lineup is the first to have Content
+      Credentials built in across every photo created by Pixel Camera.
+    url: https://security.googleblog.com/2025/09/pixel-android-trusted-images-c2pa-content-credentials.html
+    checked: "2026-10-05"
+    note: Dated to this post; the Made by Google launch event it refers to was earlier and not read.
+
+  - id: china-labelling-measures-apply-2025
+    date: "2025-09-01"
+    type: mandate_applies
+    jurisdiction: China
+    instrument: 人工智能生成合成内容标识办法 (Measures for Labelling AI-Generated Synthetic Content)
+    quote: >
+      第十四条 本办法自2025年9月1日起施行。
+    url: https://www.gov.cn/zhengce/zhengceku/202503/content_7014286.htm
+    checked: "2026-10-05"
+    note: Article 14 — "These Measures take effect from 1 September 2025."
+
+  - id: china-labelling-measures-issued-2025
+    date: "2025-03-07"
+    type: mandate_enacted
+    jurisdiction: China
+    instrument: 人工智能生成合成内容标识办法, 国信办通字〔2025〕2号
+    quote: >
+      国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局制定了《人工智能生成合成内容标识办法》，现印发给你们，请认真遵照执行。
+      国家互联网信息办公室 工业和信息化部 公安部 国家广播电视总局 2025年3月7日
+    url: https://www.gov.cn/zhengce/zhengceku/202503/content_7014286.htm
+    checked: "2026-10-05"
+    note: >
+      Issued jointly by the Cyberspace Administration, the industry ministry,
+      public security and the broadcasting administration, dated 7 March
+      2025; the CAC published it on 2025-03-14.
+
+  - id: california-sb942-enacted-2024
+    date: "2024-09-19"
+    type: mandate_enacted
+    jurisdiction: California
+    instrument: SB 942, California AI Transparency Act (Chapter 291, Statutes of 2024)
+    quote: >
+      09/19/24 Chaptered by Secretary of State. Chapter 291, Statutes of
+      2024. 09/19/24 Approved by the Governor.
+    url: https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202320240SB942
+    basis_quote: >
+      (b) A covered provider shall include a latent disclosure in
+      AI-generated image, video, or audio content, or content that is any
+      combination thereof, created by the covered provider's GenAI system
+    basis_url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB942
+    checked: "2026-10-05"
+
+  - id: meta-ai-info-label-to-menu-2024
+    date: "2024-09-12"
+    type: display_narrowed
+    org: Meta
+    role: distributor
+    product: Facebook, Instagram, Threads "AI info" label
+    quote: >
+      For content that we detect was only modified or edited by AI tools, we
+      are moving the "AI info" label to the post's menu.
+    url: https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/
+    checked: "2026-10-05"
+    note: >
+      An update appended to the April 2024 post. An earlier update
+      (2024-07-01) renamed "Made with AI" to "AI info" because retouched
+      photos were being labelled; a renaming is not counted.
+
+  - id: eu-ai-act-in-force-art50-2024
+    date: "2024-08-01"
+    type: mandate_enacted
+    jurisdiction: European Union
+    instrument: Regulation (EU) 2024/1689 (AI Act), Article 50(2)
+    quote: >
+      On 1 August 2024, the European Artificial Intelligence Act (AI Act)
+      enters into force.
+    url: https://commission.europa.eu/news-and-media/news/ai-act-enters-force-2024-08-01_en
+    basis_quote: >
+      Providers of AI systems, including general-purpose AI systems,
+      generating synthetic audio, image, video or text content, shall ensure
+      that the outputs of the AI system are marked in a machine-readable
+      format and detectable as artificially generated or manipulated.
+    basis_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+    checked: "2026-10-05"
+    note: >
+      The same act's evaluation powers are in
+      data/events/ai_evaluation_access_events.yml, which measures a different
+      indicator.
+
+  - id: tiktok-reads-content-credentials-2024
+    date: "2024-05-09"
+    type: adoption_announced
+    org: TikTok
+    role: distributor
+    product: TikTok auto-labelling of AI-generated uploads
+    quote: >
+      TikTok is starting to automatically label AI-generated content (AIGC)
+      when it's uploaded from certain other platforms. To do this, we're
+      partnering with the Coalition for Content Provenance and Authenticity
+      (C2PA) and becoming the first video sharing platform to implement their
+      Content Credentials technology.
+    url: https://newsroom.tiktok.com/en-us/partnering-with-our-industry-to-advance-ai-transparency-and-literacy
+    checked: "2026-10-05"
+
+  - id: meta-labels-industry-signals-2024
+    date: "2024-04-05"
+    type: adoption_announced
+    org: Meta
+    role: distributor
+    product: Facebook, Instagram, Threads labels
+    quote: >
+      Our "Made with AI" labels on AI-generated video, audio and images will
+      be based on our detection of industry-shared signals of AI images or
+      people self-disclosing that they're uploading AI-generated content.
+      [...] We plan to start labeling organic AI-generated content in May
+      2024
+    url: https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/
+    checked: "2026-10-05"
+
+  - id: meta-ai-images-marked-2024
+    date: "2024-02-06"
+    type: adoption_announced
+    org: Meta
+    role: generator
+    product: Meta AI image generator
+    quote: >
+      When photorealistic images are created using our Meta AI feature, we
+      do several things to make sure people know AI is involved, including
+      putting visible markers that you can see on the images, and both
+      invisible watermarks and metadata embedded within image files.
+    url: https://about.fb.com/news/2024/02/labeling-ai-generated-images-on-facebook-instagram-and-threads/
+    checked: "2026-10-05"
+    note: IPTC metadata and Meta's own watermark, not a C2PA manifest.
+
+  - id: google-synthid-imagen-2023
+    date: "2023-08-29"
+    type: adoption_announced
+    org: Google
+    role: generator
+    product: SynthID on Imagen (Vertex AI)
+    quote: >
+      New tool helps watermark and identify synthetic images created by
+      Imagen
+    url: https://deepmind.google/discover/blog/identifying-ai-generated-images-with-synthid/
+    checked: "2026-10-05"
+    note: Google's own watermark, not a C2PA manifest.
+
+  - id: microsoft-designer-bing-provenance-2023
+    date: "2023-05-23"
+    type: adoption_announced
+    org: Microsoft
+    role: generator
+    product: Microsoft Designer, Bing Image Creator
+    quote: >
+      Microsoft announced new media provenance capabilities coming to
+      Microsoft Designer and Bing Image Creator that will enable users to
+      verify whether an image or video was generated by AI. The technology
+      uses cryptographic methods to mark and sign AI-generated content with
+      metadata about its origin.
+    url: https://news.microsoft.com/source/2023/05/23/microsoft-outlines-framework-for-building-ai-apps-and-copilots-expands-ai-plugin-ecosystem/
+    checked: "2026-10-05"
+
+  - id: adobe-firefly-content-credentials-2023
+    date: "2023-03-21"
+    type: adoption_announced
+    org: Adobe
+    role: generator
+    product: Adobe Firefly
+    quote: >
+      These goals include a universal "Do Not Train" Content Credentials tag
+      in the image's Content Credential for creators to request that their
+      content isn't used to train models. [...] In addition, AI generated
+      content will be tagged accordingly.
+    url: https://news.adobe.com/news/news-details/2023/adobe-unveils-firefly-a-family-of-new-creative-generative-ai
+    checked: "2026-10-05"
+
+# In scope, but not read on a primary source from here. NOT counted.
+pending:
+  - what: OpenAI, generator — C2PA metadata on DALL-E 3 and ChatGPT images
+    why_pending: openai.com and help.openai.com answer 403 from here.
+  - what: YouTube, distributor — "captured with a camera" label from C2PA
+    why_pending: The blog.youtube post could not be found at a readable address.
+  - what: LinkedIn, distributor — Content Credentials label
+    why_pending: linkedin.com refuses automated requests.
+  - what: Samsung, capture — Content Credentials on Galaxy S25 AI-edited images
+    why_pending: >
+      No Samsung Newsroom page saying so was found. Note this would be AI
+      edits marked on the phone, which is a generator role on a capture
+      device; the cell asks whether real photos are signed at capture.
+  - what: Google, distributor — C2PA in Search "About this image" and Google Ads
+    why_pending: >
+      The blog.google post renders only in a browser. Google is a generator
+      and capture cell here; YouTube is its distributor cell, so this would
+      be context, not a cell.
+  - what: India — amendment to the IT Rules on synthetically generated information (2026)
+    why_pending: meity.gov.in renders only in a browser; the PIB release was not located.
+
+# Cells with nothing found on the organisation's own pages, as of the
+# coverage date. Not proof of absence.
+not_found:
+  - {org: Midjourney, role: generator}
+  - {org: xAI, role: generator}
+  - {org: X, role: distributor}
+  - {org: Apple, role: capture}
+
+not_included:
+  - what: C2PA specification releases and membership
+    why: >
+      A standard existing is not anyone adopting it. Membership is a
+      register of intent with no denominator.
+  - what: Cloudflare preserving Content Credentials in Cloudflare Images (2025-02-03), Leica, Sony and Nikon cameras
+    why: Not on the watchlist. Adding them needs a new dated watchlist version, not an edit.
+  - what: Microsoft's Azure OpenAI Content Credentials documentation
+    why: Undated documentation; Microsoft's generator cell is already dated by the 2023 announcement.

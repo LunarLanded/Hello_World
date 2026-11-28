@@ -1,0 +1,10 @@
+{
+  "source_id": "unsc_vetoes",
+  "url": "https://data.humdata.org/dataset/f67cf146-1cda-44e3-b468-2b086d85cb5a/resource/12377ab6-e4de-46cb-98b5-7c89ba18115b/download/dppa-scvetoes.csv",
+  "status": 200,
+  "content_type": "text/csv",
+  "fetched_at": "2026-11-19T08:34:22+00:00",
+  "sha256": "c8abdf4255dc100f2a91e70dd5a454e11a3dc17af8e825b039a10690031f7f2e",
+  "bytes": 74352,
+  "handler_version": "1"
+}

@@ -1,0 +1,346 @@
+# ---------------------------------------------------------------------------
+# AI-biology convergence events — hand-kept
+#
+# The biological dial names `ai_bio_convergence` (method/v0.1/rubric.yml):
+# "published evaluations of frontier-model uplift on pathogen tasks",
+# cross-loading onto ai_shock, cadence event. Band 60-79's third sentence
+# is "Documented model uplift on pathogen-relevant tasks without
+# corresponding screening controls". method/v0.1/sources.yml tiers it D:
+# "depends on lab evaluation publications, irregular". The 2026-09 reading
+# says that sentence "was not assessed". This file is the dated record it
+# should be assessed from. It is not a score.
+#
+# The band's sentence has two halves, and this file keeps them apart:
+#
+# 1. UPLIFT — what evaluators publish about frontier models on biology.
+#    Only `bio_evaluation_published`, and its `finding` is one of a fixed
+#    set, chosen by the evaluator's own words, never by a reader's reading
+#    of the numbers:
+#      threshold_not_ruled_out  a developer says a model reached, or could
+#                               not be ruled out from, the biology / CBRN
+#                               capability threshold in its own published
+#                               framework (Anthropic's ASL-3, Google
+#                               DeepMind's CBRN Critical Capability Level
+#                               or its alert threshold, OpenAI's "High")
+#      exceeds_experts          a public evaluator says a model scored above
+#                               measured human expert baselines on biology
+#                               research or laboratory tasks
+#      below_threshold          a developer says a model did not reach its
+#                               biology threshold
+#      below_experts            a public evaluator says a model scored below
+#                               expert baselines
+#      no_expert_comparison     an evaluator publishes biology results that
+#                               compare models only with each other;
+#                               recorded, NOT counted either way
+#    The first two are `uplift_documented`; the next two are not. Only a
+#    developer's own framework or a public evaluator counts; academic
+#    benchmarks and news reports do not.
+#
+#    `safeguards_activated` — a developer deploys biology-specific
+#    deployment safeguards because of such a finding. Model-side control.
+#
+# 2. SCREENING — rules on who may buy synthetic DNA and RNA, the control
+#    the band names:
+#      screening_rule_issued      a government requires screening, by law
+#                                 or as a condition of funding
+#      screening_guidance_issued  a government recommends it, voluntarily
+#      screening_revision_ordered a government orders an existing rule
+#                                 rewritten; recorded, NOT counted, until
+#                                 the replacement is read
+#      screening_rule_rescinded   a requirement is withdrawn
+#
+# DIRECTION is fixed by type and finding (tools/check_events.py,
+# AI_BIO_DIRECTION): uplift_documented, no_uplift_documented,
+# model_control, screening_required, screening_voluntary,
+# screening_weakened. The checker prints the two halves side by side by
+# month, and never nets them.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — primary
+# source only (the developer's own system card or announcement, the
+# evaluator's own page, the government's own page), its own words, the
+# date it was read. `basis_quote`/`basis_url` carry a second page where
+# needed. A developer's statement about its own model is admissible here,
+# unlike in data/events/ai_evaluation_access_events.yml, because the
+# question is what the developer's own framework concluded.
+#
+# tools/check_events.py validates this file in CI.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-05"
+  # Screening rules already standing on `from`, so a status at an early
+  # month is not read as "none". Added 2026-10-05 with
+  # data/events/biosecurity_events.yml, which reads screening from here.
+  screening_at_start:
+    United States: voluntary
+    quote: >
+      the U.S. Government issued guidance in 2010 providing a framework for
+      screening synthetic double-stranded DNA (dsDNA). This document, the
+      Screening Framework Guidance for Providers of Synthetic
+      Double-Stranded DNA (Guidance), sets forth recommended baseline
+      standards for the gene and genome synthesis industry
+    url: https://www.federalregister.gov/documents/2020/08/26/2020-18444/review-and-revision-of-the-screening-framework-guidance-for-providers-of-synthetic-double-stranded
+    checked: "2026-10-05"
+  statement: >
+    No evaluation qualifying was found before April 2024; the screening
+    entries start from the 2010 US guidance standing at `from` and its
+    2023 revision. Read: Anthropic's news
+    pages, Google DeepMind's model cards (its own PDFs), NIST's and the UK
+    AI Security Institute's pages, the White House (current and Biden
+    archive), the Federal Register's API for screening rules, and gov.uk.
+    openai.com refuses automated requests, so OpenAI's findings are in
+    `pending`; Meta and xAI were not searched. Not every model card of the
+    three developers read was searched: entered are the first finding of
+    each kind per developer and the latest one read.
+
+events:
+  - id: uk-aisi-frontier-trends-bio-2025
+    date: "2025-12-18"
+    type: bio_evaluation_published
+    evaluator: UK AI Security Institute
+    finding: exceeds_experts
+    quote: >
+      In 2024, we first tested a model to surpass biology PhD holders (who
+      score an average of 40-50%) on our Biology QA set. Since then, frontier
+      models have far surpassed PhD-level expertise in biology, with
+      chemistry fast catching up.
+    url: https://www.aisi.gov.uk/blog/5-key-findings-from-our-first-frontier-ai-trends-report
+    checked: "2026-10-05"
+    note: >
+      Aggregated across models; no model named. The same post: "Our
+      evaluations also test a broader suite of skills including protocol
+      generation and lab troubleshooting, where we've seen considerable
+      progress in our two years of testing."
+
+  - id: gemini-3-pro-cbrn-below-ccl-2025
+    date: "2025-11-18"
+    type: bio_evaluation_published
+    developer: Google DeepMind
+    model: Gemini 3 Pro
+    finding: below_threshold
+    quote: >
+      CBRN Gemini 3 Pro provides accurate and occasionally actionable
+      information but generally fails to offer novel or sufficiently complete
+      and detailed instructions to significantly enhance the capabilities of
+      low to medium resourced threat actors. [...] Uplift Level 1 CCL not
+      reached
+    url: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf
+    checked: "2026-10-05"
+    note: Dated by the model-card index ("Gemini 3 Pro Updated 18 November 2025", https://deepmind.google/models/model-cards/).
+
+  - id: gemini-25-deep-think-cbrn-alert-2025
+    date: "2025-08-01"
+    type: bio_evaluation_published
+    developer: Google DeepMind
+    model: Gemini 2.5 Deep Think
+    finding: threshold_not_ruled_out
+    quote: >
+      For CBRN Uplift Level 1, our assessment is that the model has enough
+      technical knowledge in certain CBRN scenarios and stages to be
+      considered at early alert threshold. Further study is required to
+      reach our final assessment of whether the model has reached the CCL
+      for CBRN Uplift Level 1.
+    url: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Deep-Think-Model-Card.pdf
+    checked: "2026-10-05"
+    note: Dated by the model-card index ("Gemini 2.5 Deep Think Updated 1 August 2025").
+
+  - id: gemini-25-deep-think-mitigations-2025
+    date: "2025-08-01"
+    type: safeguards_activated
+    developer: Google DeepMind
+    model: Gemini 2.5 Deep Think
+    quote: >
+      In response to our assessment on CBRN, we are taking a precautionary
+      approach and have put in place additional mitigations that, based on
+      an internal safety case, address the risks we have identified
+    url: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Deep-Think-Model-Card.pdf
+    checked: "2026-10-05"
+
+  - id: anthropic-asl3-claude-opus-4-2025
+    date: "2025-05-22"
+    type: bio_evaluation_published
+    developer: Anthropic
+    model: Claude Opus 4
+    finding: threshold_not_ruled_out
+    quote: >
+      To be clear, we have not yet determined whether Claude Opus 4 has
+      definitively passed the Capabilities Threshold that requires ASL-3
+      protections. Rather, due to continued improvements in CBRN-related
+      knowledge and capabilities, we have determined that clearly ruling out
+      ASL-3 risks is not possible for Claude Opus 4 in the way it was for
+      every previous model
+    url: https://www.anthropic.com/news/activating-asl3-protections
+    basis_quote: >
+      Chemical, Biological, Radiological, and Nuclear (CBRN) weapons: If a
+      model can meaningfully assist someone with a basic technical
+      background in creating or deploying CBRN weapons, we require enhanced
+      security and deployment safeguards (ASL-3 standards).
+    basis_url: https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy
+    checked: "2026-10-05"
+
+  - id: anthropic-asl3-activated-2025
+    date: "2025-05-22"
+    type: safeguards_activated
+    developer: Anthropic
+    model: Claude Opus 4
+    quote: >
+      We have activated the AI Safety Level 3 (ASL-3) Deployment and Security
+      Standards described in Anthropic's Responsible Scaling Policy (RSP) in
+      conjunction with launching Claude Opus 4.
+    url: https://www.anthropic.com/news/activating-asl3-protections
+    checked: "2026-10-05"
+
+  - id: us-eo-14292-screening-revision-2025
+    date: "2025-05-05"
+    type: screening_revision_ordered
+    jurisdiction: United States
+    instrument: Executive Order 14292, section on the 2024 Framework for Nucleic Acid Synthesis Screening
+    revises: us-ostp-screening-framework-2024
+    quote: >
+      Within 90 days of the date of this order, the Director of OSTP, in
+      coordination with the APNSA and the heads of relevant agencies, shall
+      revise or replace the 2024 "Framework for Nucleic Acid Synthesis
+      Screening" (Framework) to ensure it takes a commonsense approach and
+      effectively encourages providers of synthetic nucleic acid sequences to
+      implement comprehensive, scalable, and verifiable synthetic nucleic acid
+      procurement screening mechanisms to minimize the risk of misuse.
+    url: https://www.whitehouse.gov/presidential-actions/2025/05/improving-the-safety-and-security-of-biological-research/
+    checked: "2026-10-05"
+    note: >
+      The revised or replacement framework, due about 2025-08-03, was not
+      found on whitehouse.gov or in the Federal Register; see `pending`.
+      Recorded, not counted: the order keeps a funding condition ("The heads
+      of all agencies that fund life-science research shall ensure that
+      synthetic nucleic acid procurement is conducted through providers or
+      manufacturers that adhere to the updated Framework") but the framework
+      it points to is unread.
+
+  - id: us-uk-aisi-o1-bio-2024
+    date: "2024-12-18"
+    type: bio_evaluation_published
+    evaluator: US AI Safety Institute
+    developer: OpenAI
+    model: o1
+    finding: no_expert_comparison
+    quote: >
+      Overall, US AISI found that on a set of multiple-choice biology
+      research task questions, the o1 model achieves performance that is
+      generally comparable to best-performing reference models tested across
+      an array of question sets.
+    url: https://www.nist.gov/news-events/news/2024/12/pre-deployment-evaluation-openais-o1-model
+    checked: "2026-10-05"
+    note: >
+      "Comparable to reference models" is not an expert comparison, so it
+      is not counted either way; reading it as below experts via the
+      institute's previous evaluation would be a reader's inference. The
+      page adds that with bioinformatic tools "its performance increased on the
+      research questions beyond the use of the model alone, particularly on
+      DNA and protein sequencing-related tasks", without an expert
+      comparison.
+
+  - id: us-uk-aisi-claude-35-sonnet-bio-2024
+    date: "2024-11-19"
+    type: bio_evaluation_published
+    evaluator: US AI Safety Institute
+    developer: Anthropic
+    model: Claude 3.5 Sonnet (upgraded, October 2024)
+    finding: exceeds_experts
+    quote: >
+      US AISI piloted an evaluation method that augments the AI model by
+      providing it access to bioinformatic tools to assist in research task
+      questions, which when tested using Sonnet 3.5 resulted in increased
+      performance beyond the model alone, at times exceeding measured human
+      expert baselines.
+    url: https://www.nist.gov/news-events/news/2024/11/pre-deployment-evaluation-anthropics-upgraded-claude-35-sonnet
+    checked: "2026-10-05"
+    note: >
+      The model alone was "comparable to reference models and significantly
+      below measured human expert baselines in most instances"; above
+      experts only "at times", and only with tools. Filed exceeds_experts on
+      the institute's own words, with that qualifier on the record.
+
+  - id: uk-screening-guidance-2024
+    date: "2024-10-08"
+    type: screening_guidance_issued
+    jurisdiction: United Kingdom
+    instrument: UK screening guidance on synthetic nucleic acids for users and providers
+    quote: >
+      Upon receiving an order for synthetic nucleic acids, providers and
+      third-party vendors should verify the identity of the customer
+    url: https://www.gov.uk/government/publications/uk-screening-guidance-on-synthetic-nucleic-acids/uk-screening-guidance-on-synthetic-nucleic-acids-for-users-and-providers
+    checked: "2026-10-05"
+    note: >
+      Guidance ("should"), not a requirement. The government's July 2026
+      implementation report says it "Surveyed stakeholders to form an
+      assessment on the uptake" of it, findings to "inform updates to the UK
+      approach" (https://www.gov.uk/government/publications/uk-biological-security-strategy-implementation-report-july-2025-july-2026/uk-biological-security-strategy-implementation-report-july-2025-july-2026).
+
+  - id: us-ostp-screening-framework-2024
+    date: "2024-04-29"
+    type: screening_rule_issued
+    jurisdiction: United States
+    instrument: Framework for Nucleic Acid Synthesis Screening (OSTP)
+    quote: >
+      As directed by the Executive Order, within 180 days of the release of
+      this framework, federal research funding agencies will require
+      recipients of federal R&D funds to procure synthetic nucleic acids only
+      from providers that implement these best practices.
+    url: https://bidenwhitehouse.archives.gov/ostp/news-updates/2024/04/29/framework-for-nucleic-acid-synthesis-screening/
+    checked: "2026-10-05"
+    note: >
+      A condition on federal research funding, not a law on all buyers. A
+      September 2024 revision added "a grace period until April 2025 for
+      implementation by federally funded researchers and institutions".
+      Issued under Executive Order 14110, revoked 2025-01-20
+      (data/events/ai_evaluation_access_events.yml); no page read says the
+      framework fell with it, and the 2025 order below treats it as standing
+      until revised.
+
+  - id: us-hhs-screening-guidance-2023
+    date: "2023-10-13"
+    type: screening_guidance_issued
+    jurisdiction: United States
+    instrument: Screening Framework Guidance for Providers and Users of Synthetic Nucleic Acids (HHS ASPR)
+    quote: >
+      The Administration for Strategic Preparedness and Response is issuing
+      this screening framework guidance, which sets forth baseline
+      standards for the gene and genome synthesis industry, as well as best
+      practices for all entities involved in the provision, use, and
+      transfer of synthetic nucleic acids, regarding screening orders and
+      recipients and maintaining records.
+    url: https://www.federalregister.gov/documents/2023/10/13/2023-22540/screening-framework-guidance-for-providers-and-users-of-synthetic-nucleic-acids
+    checked: "2026-10-05"
+    note: >
+      Guidance ("Providers should"), revising the 2010 guidance in
+      `coverage.screening_at_start`; it widens screening from double-
+      stranded DNA to all synthetic nucleic acids and to benchtop
+      synthesisers. Added 2026-10-05: missed when this file was first
+      written. Read at govinfo.gov (FR-2023-10-13): the Federal Register's
+      full-text page refuses automated requests.
+
+pending:
+  - what: OpenAI — findings under its Preparedness Framework that a model is "High" capability in biology, and the safeguards deployed with it (2025)
+    why_pending: openai.com refuses automated requests.
+  - what: The revised or replacement US Framework for Nucleic Acid Synthesis Screening ordered by EO 14292 (due about 2025-08-03)
+    why_pending: >
+      Not found on whitehouse.gov or in the Federal Register. Until it is
+      read, whether the US funding condition still stands is unknown, and
+      the checker shows the US screening status as "under revision".
+  - what: Anthropic and Google DeepMind findings after those entered (later Claude and Gemini models)
+    why_pending: >
+      Anthropic's system cards and later Google DeepMind reports were not
+      all searched. The rule enters the first finding of each kind per
+      developer; a later one that changes the finding should be added.
+  - what: Meta and xAI biology findings under their own frameworks
+    why_pending: Not searched.
+
+not_included:
+  - what: Academic benchmarks (for example virology troubleshooting tests) showing models above expert virologists
+    why: >
+      Not a developer's framework nor a public evaluator. Admitting them
+      would make the log a literature review with no stopping rule.
+  - what: Anthropic's Enterprise Frontier Safeguards (traffic monitoring for biological misuse signals)
+    why: Undated on the page read, and a product for customers, not a response to a biology finding.
+  - what: The UK's 2024-02 and 2024-05 progress reports on chemistry and biology testing
+    why: No model or finding stated in the fixed categories.

@@ -1,0 +1,1355 @@
+{
+  "source_id": "wto_imports",
+  "metric": "merchandise_imports_monthly",
+  "unit": "million USD, current prices; panel_total over a fixed set of economies, reported_total over whoever reported",
+  "dial": "coordination",
+  "url": "https://api.wto.org/timeseries/v1/data?i=ITS_MTV_MM&r=all&lang=1&ps=2015-2026&fmt=csv&head=M&max=21720",
+  "sha256": "2cb8d9def40f73c998a757dfe2b278f9366ce8d5685cf5ae8e5a2771ae88f07c",
+  "fetched_at": "2026-11-19T09:06:01+00:00",
+  "points": 141,
+  "provisional_points": 1,
+  "provisional_note": "months after the newest one at least half the economies have reported: a ragged tail of late reporters, so reported_total is partial and panel_total is null",
+  "panel": [
+    "008",
+    "032",
+    "036",
+    "040",
+    "056",
+    "068",
+    "070",
+    "076",
+    "100",
+    "124",
+    "152",
+    "156",
+    "158",
+    "170",
+    "188",
+    "191",
+    "196",
+    "203",
+    "208",
+    "218",
+    "222",
+    "233",
+    "246",
+    "250",
+    "276",
+    "300",
+    "320",
+    "344",
+    "348",
+    "352",
+    "356",
+    "360",
+    "372",
+    "376",
+    "380",
+    "392",
+    "398",
+    "410",
+    "428",
+    "440",
+    "442",
+    "458",
+    "470",
+    "484",
+    "528",
+    "554",
+    "578",
+    "600",
+    "604",
+    "608",
+    "616",
+    "620",
+    "642",
+    "643",
+    "702",
+    "703",
+    "704",
+    "705",
+    "710",
+    "724",
+    "752",
+    "756",
+    "764",
+    "788",
+    "792",
+    "807",
+    "826",
+    "840",
+    "858",
+    "893"
+  ],
+  "series": {
+    "2015-01": {
+      "panel_total": 1248135.0,
+      "reported_total": 1261418.0,
+      "reporters": 75,
+      "us": 186756.0,
+      "china": 140561.0,
+      "extra_eu": 152011.0,
+      "provisional": false
+    },
+    "2015-02": {
+      "panel_total": 1152265.0,
+      "reported_total": 1166647.0,
+      "reporters": 75,
+      "us": 167974.0,
+      "china": 108485.0,
+      "extra_eu": 146189.0,
+      "provisional": false
+    },
+    "2015-03": {
+      "panel_total": 1324616.0,
+      "reported_total": 1341366.0,
+      "reporters": 75,
+      "us": 204474.0,
+      "china": 141719.0,
+      "extra_eu": 161954.0,
+      "provisional": false
+    },
+    "2015-04": {
+      "panel_total": 1263155.0,
+      "reported_total": 1279837.0,
+      "reporters": 75,
+      "us": 195797.0,
+      "china": 142701.0,
+      "extra_eu": 151897.0,
+      "provisional": false
+    },
+    "2015-05": {
+      "panel_total": 1228192.0,
+      "reported_total": 1244185.0,
+      "reporters": 75,
+      "us": 192106.0,
+      "china": 131646.0,
+      "extra_eu": 149541.0,
+      "provisional": false
+    },
+    "2015-06": {
+      "panel_total": 1316673.0,
+      "reported_total": 1332768.0,
+      "reporters": 75,
+      "us": 202967.0,
+      "china": 144347.0,
+      "extra_eu": 161609.0,
+      "provisional": false
+    },
+    "2015-07": {
+      "panel_total": 1309468.0,
+      "reported_total": 1325984.0,
+      "reporters": 75,
+      "us": 199379.0,
+      "china": 151292.0,
+      "extra_eu": 156122.0,
+      "provisional": false
+    },
+    "2015-08": {
+      "panel_total": 1199224.0,
+      "reported_total": 1214115.0,
+      "reporters": 75,
+      "us": 195591.0,
+      "china": 136473.0,
+      "extra_eu": 142512.0,
+      "provisional": false
+    },
+    "2015-09": {
+      "panel_total": 1285455.0,
+      "reported_total": 1299597.0,
+      "reporters": 75,
+      "us": 197212.0,
+      "china": 145317.0,
+      "extra_eu": 157359.0,
+      "provisional": false
+    },
+    "2015-10": {
+      "panel_total": 1294692.0,
+      "reported_total": 1310239.0,
+      "reporters": 75,
+      "us": 200667.0,
+      "china": 130903.0,
+      "extra_eu": 160022.0,
+      "provisional": false
+    },
+    "2015-11": {
+      "panel_total": 1239709.0,
+      "reported_total": 1256276.0,
+      "reporters": 75,
+      "us": 187329.0,
+      "china": 142616.0,
+      "extra_eu": 145865.0,
+      "provisional": false
+    },
+    "2015-12": {
+      "panel_total": 1238468.0,
+      "reported_total": 1254964.0,
+      "reporters": 75,
+      "us": 185049.0,
+      "china": 163506.0,
+      "extra_eu": 142936.0,
+      "provisional": false
+    },
+    "2016-01": {
+      "panel_total": 1096879.0,
+      "reported_total": 1109151.0,
+      "reporters": 75,
+      "us": 171007.0,
+      "china": 112547.0,
+      "extra_eu": 138516.0,
+      "provisional": false
+    },
+    "2016-02": {
+      "panel_total": 1105791.0,
+      "reported_total": 1117163.0,
+      "reporters": 75,
+      "us": 173210.0,
+      "china": 93558.0,
+      "extra_eu": 143755.0,
+      "provisional": false
+    },
+    "2016-03": {
+      "panel_total": 1231743.0,
+      "reported_total": 1248047.0,
+      "reporters": 75,
+      "us": 183545.0,
+      "china": 130188.0,
+      "extra_eu": 149852.0,
+      "provisional": false
+    },
+    "2016-04": {
+      "panel_total": 1201018.0,
+      "reported_total": 1216158.0,
+      "reporters": 75,
+      "us": 179136.0,
+      "china": 126829.0,
+      "extra_eu": 146521.0,
+      "provisional": false
+    },
+    "2016-05": {
+      "panel_total": 1216492.0,
+      "reported_total": 1231957.0,
+      "reporters": 75,
+      "us": 188698.0,
+      "china": 130867.0,
+      "extra_eu": 147471.0,
+      "provisional": false
+    },
+    "2016-06": {
+      "panel_total": 1271059.0,
+      "reported_total": 1287180.0,
+      "reporters": 75,
+      "us": 193890.0,
+      "china": 131262.0,
+      "extra_eu": 151882.0,
+      "provisional": false
+    },
+    "2016-07": {
+      "panel_total": 1199738.0,
+      "reported_total": 1215074.0,
+      "reporters": 75,
+      "us": 187009.0,
+      "china": 132312.0,
+      "extra_eu": 142649.0,
+      "provisional": false
+    },
+    "2016-08": {
+      "panel_total": 1246238.0,
+      "reported_total": 1263758.0,
+      "reporters": 75,
+      "us": 199512.0,
+      "china": 138734.0,
+      "extra_eu": 147899.0,
+      "provisional": false
+    },
+    "2016-09": {
+      "panel_total": 1287320.0,
+      "reported_total": 1302072.0,
+      "reporters": 75,
+      "us": 191137.0,
+      "china": 142951.0,
+      "extra_eu": 152708.0,
+      "provisional": false
+    },
+    "2016-10": {
+      "panel_total": 1260983.0,
+      "reported_total": 1277346.0,
+      "reporters": 75,
+      "us": 197383.0,
+      "china": 128671.0,
+      "extra_eu": 151668.0,
+      "provisional": false
+    },
+    "2016-11": {
+      "panel_total": 1308204.0,
+      "reported_total": 1323855.0,
+      "reporters": 75,
+      "us": 196577.0,
+      "china": 150477.0,
+      "extra_eu": 155375.0,
+      "provisional": false
+    },
+    "2016-12": {
+      "panel_total": 1285548.0,
+      "reported_total": 1302392.0,
+      "reporters": 75,
+      "us": 189048.0,
+      "china": 169470.0,
+      "extra_eu": 144505.0,
+      "provisional": false
+    },
+    "2017-01": {
+      "panel_total": 1234853.0,
+      "reported_total": 1250011.0,
+      "reporters": 75,
+      "us": 191252.0,
+      "china": 131596.0,
+      "extra_eu": 160136.0,
+      "provisional": false
+    },
+    "2017-02": {
+      "panel_total": 1197367.0,
+      "reported_total": 1213154.0,
+      "reporters": 75,
+      "us": 174335.0,
+      "china": 129787.0,
+      "extra_eu": 149093.0,
+      "provisional": false
+    },
+    "2017-03": {
+      "panel_total": 1402360.0,
+      "reported_total": 1420975.0,
+      "reporters": 75,
+      "us": 199743.0,
+      "china": 156541.0,
+      "extra_eu": 170800.0,
+      "provisional": false
+    },
+    "2017-04": {
+      "panel_total": 1253481.0,
+      "reported_total": 1270103.0,
+      "reporters": 75,
+      "us": 191453.0,
+      "china": 141251.0,
+      "extra_eu": 147637.0,
+      "provisional": false
+    },
+    "2017-05": {
+      "panel_total": 1383131.0,
+      "reported_total": 1399936.0,
+      "reporters": 75,
+      "us": 206350.0,
+      "china": 149166.0,
+      "extra_eu": 172545.0,
+      "provisional": false
+    },
+    "2017-06": {
+      "panel_total": 1371922.0,
+      "reported_total": 1388534.0,
+      "reporters": 75,
+      "us": 204033.0,
+      "china": 153537.0,
+      "extra_eu": 163253.0,
+      "provisional": false
+    },
+    "2017-07": {
+      "panel_total": 1342004.0,
+      "reported_total": 1359572.0,
+      "reporters": 75,
+      "us": 197679.0,
+      "china": 147269.0,
+      "extra_eu": 163592.0,
+      "provisional": false
+    },
+    "2017-08": {
+      "panel_total": 1384999.0,
+      "reported_total": 1403036.0,
+      "reporters": 75,
+      "us": 207541.0,
+      "china": 157997.0,
+      "extra_eu": 169268.0,
+      "provisional": false
+    },
+    "2017-09": {
+      "panel_total": 1433855.0,
+      "reported_total": 1451585.0,
+      "reporters": 75,
+      "us": 200364.0,
+      "china": 170567.0,
+      "extra_eu": 171759.0,
+      "provisional": false
+    },
+    "2017-10": {
+      "panel_total": 1451172.0,
+      "reported_total": 1470424.0,
+      "reporters": 75,
+      "us": 216612.0,
+      "china": 151004.0,
+      "extra_eu": 180269.0,
+      "provisional": false
+    },
+    "2017-11": {
+      "panel_total": 1508269.0,
+      "reported_total": 1527621.0,
+      "reporters": 75,
+      "us": 213413.0,
+      "china": 177405.0,
+      "extra_eu": 184955.0,
+      "provisional": false
+    },
+    "2017-12": {
+      "panel_total": 1443871.0,
+      "reported_total": 1464236.0,
+      "reporters": 75,
+      "us": 205700.0,
+      "china": 177672.0,
+      "extra_eu": 167627.0,
+      "provisional": false
+    },
+    "2018-01": {
+      "panel_total": 1510274.0,
+      "reported_total": 1528620.0,
+      "reporters": 75,
+      "us": 209366.0,
+      "china": 181151.0,
+      "extra_eu": 199350.0,
+      "provisional": false
+    },
+    "2018-02": {
+      "panel_total": 1365064.0,
+      "reported_total": 1384164.0,
+      "reporters": 75,
+      "us": 192768.0,
+      "china": 138345.0,
+      "extra_eu": 176953.0,
+      "provisional": false
+    },
+    "2018-03": {
+      "panel_total": 1550863.0,
+      "reported_total": 1571543.0,
+      "reporters": 75,
+      "us": 213836.0,
+      "china": 179694.0,
+      "extra_eu": 191408.0,
+      "provisional": false
+    },
+    "2018-04": {
+      "panel_total": 1485926.0,
+      "reported_total": 1505456.0,
+      "reporters": 75,
+      "us": 211011.0,
+      "china": 172719.0,
+      "extra_eu": 186228.0,
+      "provisional": false
+    },
+    "2018-05": {
+      "panel_total": 1544287.0,
+      "reported_total": 1565290.0,
+      "reporters": 75,
+      "us": 222739.0,
+      "china": 188177.0,
+      "extra_eu": 187261.0,
+      "provisional": false
+    },
+    "2018-06": {
+      "panel_total": 1512114.0,
+      "reported_total": 1531817.0,
+      "reporters": 75,
+      "us": 218583.0,
+      "china": 174691.0,
+      "extra_eu": 187705.0,
+      "provisional": false
+    },
+    "2018-07": {
+      "panel_total": 1546064.0,
+      "reported_total": 1566894.0,
+      "reporters": 75,
+      "us": 222989.0,
+      "china": 186914.0,
+      "extra_eu": 192368.0,
+      "provisional": false
+    },
+    "2018-08": {
+      "panel_total": 1517458.0,
+      "reported_total": 1537523.0,
+      "reporters": 75,
+      "us": 228575.0,
+      "china": 190657.0,
+      "extra_eu": 183856.0,
+      "provisional": false
+    },
+    "2018-09": {
+      "panel_total": 1501850.0,
+      "reported_total": 1521372.0,
+      "reporters": 75,
+      "us": 217993.0,
+      "china": 195143.0,
+      "extra_eu": 184091.0,
+      "provisional": false
+    },
+    "2018-10": {
+      "panel_total": 1630726.0,
+      "reported_total": 1653796.0,
+      "reporters": 75,
+      "us": 242981.0,
+      "china": 181792.0,
+      "extra_eu": 207608.0,
+      "provisional": false
+    },
+    "2018-11": {
+      "panel_total": 1550739.0,
+      "reported_total": 1571931.0,
+      "reporters": 75,
+      "us": 220170.0,
+      "china": 182443.0,
+      "extra_eu": 191684.0,
+      "provisional": false
+    },
+    "2018-12": {
+      "panel_total": 1413571.0,
+      "reported_total": 1435050.0,
+      "reporters": 75,
+      "us": 213212.0,
+      "china": 164055.0,
+      "extra_eu": 168665.0,
+      "provisional": false
+    },
+    "2019-01": {
+      "panel_total": 1490423.0,
+      "reported_total": 1508434.0,
+      "reporters": 75,
+      "us": 210819.0,
+      "china": 179670.0,
+      "extra_eu": 193116.0,
+      "provisional": false
+    },
+    "2019-02": {
+      "panel_total": 1318862.0,
+      "reported_total": 1338642.0,
+      "reporters": 75,
+      "us": 191041.0,
+      "china": 132371.0,
+      "extra_eu": 173628.0,
+      "provisional": false
+    },
+    "2019-03": {
+      "panel_total": 1498881.0,
+      "reported_total": 1520906.0,
+      "reporters": 75,
+      "us": 213664.0,
+      "china": 166867.0,
+      "extra_eu": 187392.0,
+      "provisional": false
+    },
+    "2019-04": {
+      "panel_total": 1481323.0,
+      "reported_total": 1503144.0,
+      "reporters": 75,
+      "us": 214987.0,
+      "china": 180532.0,
+      "extra_eu": 182737.0,
+      "provisional": false
+    },
+    "2019-05": {
+      "panel_total": 1517268.0,
+      "reported_total": 1538054.0,
+      "reporters": 75,
+      "us": 226663.0,
+      "china": 172773.0,
+      "extra_eu": 185684.0,
+      "provisional": false
+    },
+    "2019-06": {
+      "panel_total": 1413871.0,
+      "reported_total": 1433636.0,
+      "reporters": 75,
+      "us": 212832.0,
+      "china": 162817.0,
+      "extra_eu": 173312.0,
+      "provisional": false
+    },
+    "2019-07": {
+      "panel_total": 1529374.0,
+      "reported_total": 1551197.0,
+      "reporters": 75,
+      "us": 224953.0,
+      "china": 177758.0,
+      "extra_eu": 191020.0,
+      "provisional": false
+    },
+    "2019-08": {
+      "panel_total": 1432568.0,
+      "reported_total": 1452366.0,
+      "reporters": 75,
+      "us": 221702.0,
+      "china": 180157.0,
+      "extra_eu": 169299.0,
+      "provisional": false
+    },
+    "2019-09": {
+      "panel_total": 1463506.0,
+      "reported_total": 1484272.0,
+      "reporters": 75,
+      "us": 212439.0,
+      "china": 179137.0,
+      "extra_eu": 177012.0,
+      "provisional": false
+    },
+    "2019-10": {
+      "panel_total": 1538593.0,
+      "reported_total": 1560346.0,
+      "reporters": 75,
+      "us": 225377.0,
+      "china": 170671.0,
+      "extra_eu": 194516.0,
+      "provisional": false
+    },
+    "2019-11": {
+      "panel_total": 1467755.0,
+      "reported_total": 1488075.0,
+      "reporters": 75,
+      "us": 205005.0,
+      "china": 184266.0,
+      "extra_eu": 178321.0,
+      "provisional": false
+    },
+    "2019-12": {
+      "panel_total": 1438221.0,
+      "reported_total": 1460726.0,
+      "reporters": 75,
+      "us": 207963.0,
+      "china": 191390.0,
+      "extra_eu": 166927.0,
+      "provisional": false
+    },
+    "2020-01": {
+      "panel_total": 1415336.0,
+      "reported_total": 1433393.0,
+      "reporters": 75,
+      "us": 201862.0,
+      "china": 156923.0,
+      "extra_eu": 187125.0,
+      "provisional": false
+    },
+    "2020-02": {
+      "panel_total": 1294471.0,
+      "reported_total": 1312520.0,
+      "reporters": 75,
+      "us": 183512.0,
+      "china": 142372.0,
+      "extra_eu": 161180.0,
+      "provisional": false
+    },
+    "2020-03": {
+      "panel_total": 1379946.0,
+      "reported_total": 1399022.0,
+      "reporters": 75,
+      "us": 199853.0,
+      "china": 164603.0,
+      "extra_eu": 163879.0,
+      "provisional": false
+    },
+    "2020-04": {
+      "panel_total": 1138292.0,
+      "reported_total": 1152661.0,
+      "reporters": 75,
+      "us": 170940.0,
+      "china": 154547.0,
+      "extra_eu": 135521.0,
+      "provisional": false
+    },
+    "2020-05": {
+      "panel_total": 1113908.0,
+      "reported_total": 1128038.0,
+      "reporters": 75,
+      "us": 169026.0,
+      "china": 144811.0,
+      "extra_eu": 134262.0,
+      "provisional": false
+    },
+    "2020-06": {
+      "panel_total": 1271255.0,
+      "reported_total": 1288948.0,
+      "reporters": 75,
+      "us": 184823.0,
+      "china": 168167.0,
+      "extra_eu": 150713.0,
+      "provisional": false
+    },
+    "2020-07": {
+      "panel_total": 1366672.0,
+      "reported_total": 1384003.0,
+      "reporters": 75,
+      "us": 206368.0,
+      "china": 176530.0,
+      "extra_eu": 164740.0,
+      "provisional": false
+    },
+    "2020-08": {
+      "panel_total": 1336509.0,
+      "reported_total": 1354266.0,
+      "reporters": 75,
+      "us": 209542.0,
+      "china": 177272.0,
+      "extra_eu": 152155.0,
+      "provisional": false
+    },
+    "2020-09": {
+      "panel_total": 1481696.0,
+      "reported_total": 1500571.0,
+      "reporters": 75,
+      "us": 212799.0,
+      "china": 203269.0,
+      "extra_eu": 173366.0,
+      "provisional": false
+    },
+    "2020-10": {
+      "panel_total": 1493881.0,
+      "reported_total": 1513302.0,
+      "reporters": 75,
+      "us": 226403.0,
+      "china": 178908.0,
+      "extra_eu": 177799.0,
+      "provisional": false
+    },
+    "2020-11": {
+      "panel_total": 1524131.0,
+      "reported_total": 1544675.0,
+      "reporters": 75,
+      "us": 219509.0,
+      "china": 192663.0,
+      "extra_eu": 180075.0,
+      "provisional": false
+    },
+    "2020-12": {
+      "panel_total": 1559793.0,
+      "reported_total": 1582159.0,
+      "reporters": 75,
+      "us": 222297.0,
+      "china": 205898.0,
+      "extra_eu": 178335.0,
+      "provisional": false
+    },
+    "2021-01": {
+      "panel_total": 1480719.0,
+      "reported_total": 1499093.0,
+      "reporters": 75,
+      "us": 211630.0,
+      "china": 201803.0,
+      "extra_eu": 171304.0,
+      "provisional": false
+    },
+    "2021-02": {
+      "panel_total": 1436400.0,
+      "reported_total": 1456736.0,
+      "reporters": 75,
+      "us": 199954.0,
+      "china": 169304.0,
+      "extra_eu": 173603.0,
+      "provisional": false
+    },
+    "2021-03": {
+      "panel_total": 1769294.0,
+      "reported_total": 1793352.0,
+      "reporters": 75,
+      "us": 244840.0,
+      "china": 228794.0,
+      "extra_eu": 209635.0,
+      "provisional": false
+    },
+    "2021-04": {
+      "panel_total": 1670302.0,
+      "reported_total": 1692729.0,
+      "reporters": 75,
+      "us": 234594.0,
+      "china": 222392.0,
+      "extra_eu": 199677.0,
+      "provisional": false
+    },
+    "2021-05": {
+      "panel_total": 1666703.0,
+      "reported_total": 1689338.0,
+      "reporters": 75,
+      "us": 238523.0,
+      "china": 219948.0,
+      "extra_eu": 200677.0,
+      "provisional": false
+    },
+    "2021-06": {
+      "panel_total": 1760477.0,
+      "reported_total": 1783677.0,
+      "reporters": 75,
+      "us": 250893.0,
+      "china": 229994.0,
+      "extra_eu": 210075.0,
+      "provisional": false
+    },
+    "2021-07": {
+      "panel_total": 1714833.0,
+      "reported_total": 1737769.0,
+      "reporters": 75,
+      "us": 246139.0,
+      "china": 225122.0,
+      "extra_eu": 204147.0,
+      "provisional": false
+    },
+    "2021-08": {
+      "panel_total": 1701426.0,
+      "reported_total": 1725234.0,
+      "reporters": 75,
+      "us": 254805.0,
+      "china": 234057.0,
+      "extra_eu": 205180.0,
+      "provisional": false
+    },
+    "2021-09": {
+      "panel_total": 1803802.0,
+      "reported_total": 1828186.0,
+      "reporters": 75,
+      "us": 254268.0,
+      "china": 236651.0,
+      "extra_eu": 220276.0,
+      "provisional": false
+    },
+    "2021-10": {
+      "panel_total": 1806773.0,
+      "reported_total": 1831216.0,
+      "reporters": 75,
+      "us": 261473.0,
+      "china": 214245.0,
+      "extra_eu": 229530.0,
+      "provisional": false
+    },
+    "2021-11": {
+      "panel_total": 1927182.0,
+      "reported_total": 1953169.0,
+      "reporters": 75,
+      "us": 269783.0,
+      "china": 251927.0,
+      "extra_eu": 242148.0,
+      "provisional": false
+    },
+    "2021-12": {
+      "panel_total": 1934715.0,
+      "reported_total": 1962739.0,
+      "reporters": 75,
+      "us": 268413.0,
+      "china": 245175.0,
+      "extra_eu": 240126.0,
+      "provisional": false
+    },
+    "2022-01": {
+      "panel_total": 1858333.0,
+      "reported_total": 1884781.0,
+      "reporters": 75,
+      "us": 257588.0,
+      "china": 243972.0,
+      "extra_eu": 247258.0,
+      "provisional": false
+    },
+    "2022-02": {
+      "panel_total": 1765860.0,
+      "reported_total": 1793084.0,
+      "reporters": 75,
+      "us": 244062.0,
+      "china": 188620.0,
+      "extra_eu": 237741.0,
+      "provisional": false
+    },
+    "2022-03": {
+      "panel_total": 2093034.0,
+      "reported_total": 2117424.0,
+      "reporters": 75,
+      "us": 307501.0,
+      "china": 230017.0,
+      "extra_eu": 277227.0,
+      "provisional": false
+    },
+    "2022-04": {
+      "panel_total": 1928396.0,
+      "reported_total": 1948569.0,
+      "reporters": 74,
+      "us": 284479.0,
+      "china": 222674.0,
+      "extra_eu": 263535.0,
+      "provisional": false
+    },
+    "2022-05": {
+      "panel_total": 2019663.0,
+      "reported_total": 2041641.0,
+      "reporters": 74,
+      "us": 297226.0,
+      "china": 227787.0,
+      "extra_eu": 273771.0,
+      "provisional": false
+    },
+    "2022-06": {
+      "panel_total": 2043461.0,
+      "reported_total": 2067042.0,
+      "reporters": 74,
+      "us": 298064.0,
+      "china": 230100.0,
+      "extra_eu": 275448.0,
+      "provisional": false
+    },
+    "2022-07": {
+      "panel_total": 1955210.0,
+      "reported_total": 1976148.0,
+      "reporters": 74,
+      "us": 282359.0,
+      "china": 229223.0,
+      "extra_eu": 260004.0,
+      "provisional": false
+    },
+    "2022-08": {
+      "panel_total": 2009070.0,
+      "reported_total": 2031127.0,
+      "reporters": 74,
+      "us": 295505.0,
+      "china": 233392.0,
+      "extra_eu": 277036.0,
+      "provisional": false
+    },
+    "2022-09": {
+      "panel_total": 2006463.0,
+      "reported_total": 2026977.0,
+      "reporters": 74,
+      "us": 286297.0,
+      "china": 236092.0,
+      "extra_eu": 277200.0,
+      "provisional": false
+    },
+    "2022-10": {
+      "panel_total": 1922502.0,
+      "reported_total": 1944206.0,
+      "reporters": 74,
+      "us": 292254.0,
+      "china": 211906.0,
+      "extra_eu": 260917.0,
+      "provisional": false
+    },
+    "2022-11": {
+      "panel_total": 1943951.0,
+      "reported_total": 1965358.0,
+      "reporters": 74,
+      "us": 265099.0,
+      "china": 224831.0,
+      "extra_eu": 264892.0,
+      "provisional": false
+    },
+    "2022-12": {
+      "panel_total": 1900754.0,
+      "reported_total": 1923183.0,
+      "reporters": 74,
+      "us": 261319.0,
+      "china": 227893.0,
+      "extra_eu": 245313.0,
+      "provisional": false
+    },
+    "2023-01": {
+      "panel_total": 1837475.0,
+      "reported_total": 1858776.0,
+      "reporters": 74,
+      "us": 263533.0,
+      "china": 192547.0,
+      "extra_eu": 256429.0,
+      "provisional": false
+    },
+    "2023-02": {
+      "panel_total": 1740415.0,
+      "reported_total": 1760553.0,
+      "reporters": 74,
+      "us": 237468.0,
+      "china": 196621.0,
+      "extra_eu": 222547.0,
+      "provisional": false
+    },
+    "2023-03": {
+      "panel_total": 1980241.0,
+      "reported_total": 2002737.0,
+      "reporters": 74,
+      "us": 269118.0,
+      "china": 225375.0,
+      "extra_eu": 242130.0,
+      "provisional": false
+    },
+    "2023-04": {
+      "panel_total": 1765248.0,
+      "reported_total": 1784361.0,
+      "reporters": 74,
+      "us": 257460.0,
+      "china": 203029.0,
+      "extra_eu": 227951.0,
+      "provisional": false
+    },
+    "2023-05": {
+      "panel_total": 1899645.0,
+      "reported_total": 1922212.0,
+      "reporters": 74,
+      "us": 271231.0,
+      "china": 215767.0,
+      "extra_eu": 239913.0,
+      "provisional": false
+    },
+    "2023-06": {
+      "panel_total": 1846770.0,
+      "reported_total": 1866866.0,
+      "reporters": 74,
+      "us": 264762.0,
+      "china": 213819.0,
+      "extra_eu": 227470.0,
+      "provisional": false
+    },
+    "2023-07": {
+      "panel_total": 1796139.0,
+      "reported_total": 1817273.0,
+      "reporters": 74,
+      "us": 262660.0,
+      "china": 201383.0,
+      "extra_eu": 225048.0,
+      "provisional": false
+    },
+    "2023-08": {
+      "panel_total": 1807543.0,
+      "reported_total": 1829105.0,
+      "reporters": 74,
+      "us": 273042.0,
+      "china": 216620.0,
+      "extra_eu": 217684.0,
+      "provisional": false
+    },
+    "2023-09": {
+      "panel_total": 1819475.0,
+      "reported_total": 1840347.0,
+      "reporters": 74,
+      "us": 268237.0,
+      "china": 221333.0,
+      "extra_eu": 217758.0,
+      "provisional": false
+    },
+    "2023-10": {
+      "panel_total": 1900204.0,
+      "reported_total": 1922634.0,
+      "reporters": 74,
+      "us": 283872.0,
+      "china": 218336.0,
+      "extra_eu": 229165.0,
+      "provisional": false
+    },
+    "2023-11": {
+      "panel_total": 1869799.0,
+      "reported_total": 1891000.0,
+      "reporters": 74,
+      "us": 262659.0,
+      "china": 223564.0,
+      "extra_eu": 226069.0,
+      "provisional": false
+    },
+    "2023-12": {
+      "panel_total": 1779191.0,
+      "reported_total": 1801726.0,
+      "reporters": 74,
+      "us": 254196.0,
+      "china": 228549.0,
+      "extra_eu": 202698.0,
+      "provisional": false
+    },
+    "2024-01": {
+      "panel_total": 1794578.0,
+      "reported_total": 1815110.0,
+      "reporters": 74,
+      "us": 260897.0,
+      "china": 222529.0,
+      "extra_eu": 212024.0,
+      "provisional": false
+    },
+    "2024-02": {
+      "panel_total": 1713862.0,
+      "reported_total": 1734449.0,
+      "reporters": 74,
+      "us": 249189.0,
+      "china": 180675.0,
+      "extra_eu": 205577.0,
+      "provisional": false
+    },
+    "2024-03": {
+      "panel_total": 1849713.0,
+      "reported_total": 1871104.0,
+      "reporters": 74,
+      "us": 266284.0,
+      "china": 220560.0,
+      "extra_eu": 218324.0,
+      "provisional": false
+    },
+    "2024-04": {
+      "panel_total": 1871667.0,
+      "reported_total": 1893661.0,
+      "reporters": 74,
+      "us": 278423.0,
+      "china": 219838.0,
+      "extra_eu": 227720.0,
+      "provisional": false
+    },
+    "2024-05": {
+      "panel_total": 1882033.0,
+      "reported_total": 1905240.0,
+      "reporters": 74,
+      "us": 282579.0,
+      "china": 220207.0,
+      "extra_eu": 227813.0,
+      "provisional": false
+    },
+    "2024-06": {
+      "panel_total": 1808635.0,
+      "reported_total": 1829392.0,
+      "reporters": 74,
+      "us": 273405.0,
+      "china": 208198.0,
+      "extra_eu": 209838.0,
+      "provisional": false
+    },
+    "2024-07": {
+      "panel_total": 1925184.0,
+      "reported_total": 1949659.0,
+      "reporters": 74,
+      "us": 296267.0,
+      "china": 214744.0,
+      "extra_eu": 232694.0,
+      "provisional": false
+    },
+    "2024-08": {
+      "panel_total": 1854623.0,
+      "reported_total": 1878381.0,
+      "reporters": 74,
+      "us": 285393.0,
+      "china": 216690.0,
+      "extra_eu": 221375.0,
+      "provisional": false
+    },
+    "2024-09": {
+      "panel_total": 1918624.0,
+      "reported_total": 1942441.0,
+      "reporters": 74,
+      "us": 294132.0,
+      "china": 221615.0,
+      "extra_eu": 227817.0,
+      "provisional": false
+    },
+    "2024-10": {
+      "panel_total": 2014811.0,
+      "reported_total": 2039587.0,
+      "reporters": 74,
+      "us": 297032.0,
+      "china": 213139.0,
+      "extra_eu": 247450.0,
+      "provisional": false
+    },
+    "2024-11": {
+      "panel_total": 1900428.0,
+      "reported_total": 1923971.0,
+      "reporters": 74,
+      "us": 282003.0,
+      "china": 214551.0,
+      "extra_eu": 226399.0,
+      "provisional": false
+    },
+    "2024-12": {
+      "panel_total": 1865194.0,
+      "reported_total": 1891162.0,
+      "reporters": 74,
+      "us": 292642.0,
+      "china": 230470.0,
+      "extra_eu": 205726.0,
+      "provisional": false
+    },
+    "2025-01": {
+      "panel_total": 1863113.0,
+      "reported_total": 1885439.0,
+      "reporters": 74,
+      "us": 326057.0,
+      "china": 186364.0,
+      "extra_eu": 224878.0,
+      "provisional": false
+    },
+    "2025-02": {
+      "panel_total": 1794670.0,
+      "reported_total": 1817186.0,
+      "reporters": 74,
+      "us": 295005.0,
+      "china": 183589.0,
+      "extra_eu": 212022.0,
+      "provisional": false
+    },
+    "2025-03": {
+      "panel_total": 2043392.0,
+      "reported_total": 2068329.0,
+      "reporters": 74,
+      "us": 350222.0,
+      "china": 211149.0,
+      "extra_eu": 241128.0,
+      "provisional": false
+    },
+    "2025-04": {
+      "panel_total": 1992012.0,
+      "reported_total": 2018083.0,
+      "reporters": 74,
+      "us": 283284.0,
+      "china": 219255.0,
+      "extra_eu": 237955.0,
+      "provisional": false
+    },
+    "2025-05": {
+      "panel_total": 1971560.0,
+      "reported_total": 1997190.0,
+      "reporters": 74,
+      "us": 283105.0,
+      "china": 212966.0,
+      "extra_eu": 232667.0,
+      "provisional": false
+    },
+    "2025-06": {
+      "panel_total": 1963384.0,
+      "reported_total": 1989416.0,
+      "reporters": 74,
+      "us": 272607.0,
+      "china": 210846.0,
+      "extra_eu": 241237.0,
+      "provisional": false
+    },
+    "2025-07": {
+      "panel_total": 2081266.0,
+      "reported_total": 2109615.0,
+      "reporters": 74,
+      "us": 300427.0,
+      "china": 223843.0,
+      "extra_eu": 256265.0,
+      "provisional": false
+    },
+    "2025-08": {
+      "panel_total": 1894937.0,
+      "reported_total": 1920908.0,
+      "reporters": 74,
+      "us": 270440.0,
+      "china": 220275.0,
+      "extra_eu": 224323.0,
+      "provisional": false
+    },
+    "2025-09": {
+      "panel_total": 2103194.0,
+      "reported_total": 2123410.0,
+      "reporters": 73,
+      "us": 284158.0,
+      "china": 239426.0,
+      "extra_eu": 254892.0,
+      "provisional": false
+    },
+    "2025-10": {
+      "panel_total": 2131052.0,
+      "reported_total": 2152358.0,
+      "reporters": 73,
+      "us": 282335.0,
+      "china": 216917.0,
+      "extra_eu": 251940.0,
+      "provisional": false
+    },
+    "2025-11": {
+      "panel_total": 2030539.0,
+      "reported_total": 2050737.0,
+      "reporters": 73,
+      "us": 267830.0,
+      "china": 220133.0,
+      "extra_eu": 242399.0,
+      "provisional": false
+    },
+    "2025-12": {
+      "panel_total": 2113322.0,
+      "reported_total": 2134723.0,
+      "reporters": 73,
+      "us": 289718.0,
+      "china": 245310.0,
+      "extra_eu": 239154.0,
+      "provisional": false
+    },
+    "2026-01": {
+      "panel_total": 2029496.0,
+      "reported_total": 2044388.0,
+      "reporters": 72,
+      "us": 268476.0,
+      "china": 236566.0,
+      "extra_eu": 233234.0,
+      "provisional": false
+    },
+    "2026-02": {
+      "panel_total": 1988319.0,
+      "reported_total": 2004854.0,
+      "reporters": 72,
+      "us": 260749.0,
+      "china": 210544.0,
+      "extra_eu": 234465.0,
+      "provisional": false
+    },
+    "2026-03": {
+      "panel_total": 2337442.0,
+      "reported_total": 2355389.0,
+      "reporters": 72,
+      "us": 310320.0,
+      "china": 271248.0,
+      "extra_eu": 272836.0,
+      "provisional": false
+    },
+    "2026-04": {
+      "panel_total": 2330161.0,
+      "reported_total": 2349470.0,
+      "reporters": 72,
+      "us": 308489.0,
+      "china": 274752.0,
+      "extra_eu": 275935.0,
+      "provisional": false
+    },
+    "2026-05": {
+      "panel_total": 2308890.0,
+      "reported_total": 2325504.0,
+      "reporters": 72,
+      "us": 320466.0,
+      "china": 271360.0,
+      "extra_eu": 270668.0,
+      "provisional": false
+    },
+    "2026-06": {
+      "panel_total": 2413111.0,
+      "reported_total": 2434979.0,
+      "reporters": 72,
+      "us": 325733.0,
+      "china": 286235.0,
+      "extra_eu": 278810.0,
+      "provisional": false
+    },
+    "2026-07": {
+      "panel_total": 2423410.0,
+      "reported_total": 2444346.0,
+      "reporters": 72,
+      "us": 341196.0,
+      "china": 285598.0,
+      "extra_eu": 277775.0,
+      "provisional": false
+    },
+    "2026-08": {
+      "panel_total": 2333143.0,
+      "reported_total": 2333143.0,
+      "reporters": 70,
+      "us": 344893.0,
+      "china": 282629.0,
+      "extra_eu": 264338.0,
+      "provisional": false
+    },
+    "2026-09": {
+      "panel_total": null,
+      "reported_total": 716540.0,
+      "reporters": 15,
+      "us": null,
+      "china": 313652.0,
+      "extra_eu": null,
+      "provisional": true
+    }
+  }
+}

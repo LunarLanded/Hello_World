@@ -1,0 +1,10 @@
+{
+  "source_id": "owid_h5n1",
+  "url": "https://ourworldindata.org/grapher/h5n1-flu-reported-cases.csv",
+  "status": 200,
+  "content_type": "text/csv",
+  "fetched_at": "2026-09-23T07:54:17+00:00",
+  "sha256": "08288d7d38af32714507723ad4e0055f417c4d58821fcf700ad748d707fedf93",
+  "bytes": 266414,
+  "handler_version": "1"
+}

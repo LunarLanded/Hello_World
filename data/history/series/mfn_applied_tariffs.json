@@ -1,0 +1,91 @@
+{
+  "source_id": "wto_tariffs",
+  "metric": "mfn_applied_tariffs",
+  "unit": "% trade-weighted MFN applied tariff, all products",
+  "dial": "coordination",
+  "url": "https://api.wto.org/timeseries/v1/data?i=TP_A_0030&r=all&lang=1&ps=2015-2026&fmt=csv&head=M&max=2330",
+  "sha256": "8d311283115978a727eb1bc2da001a98508b45a3644efe516fe2e471cc1fc072",
+  "fetched_at": "2026-11-19T09:06:03+00:00",
+  "points": 11,
+  "provisional_points": 0,
+  "provisional_note": null,
+  "series": {
+    "2015": {
+      "mfn_tariff_median": 7.0,
+      "reporters": 113,
+      "mfn_tariff_us": 2.2,
+      "mfn_tariff_china": 4.5,
+      "mfn_tariff_eu": 2.7
+    },
+    "2016": {
+      "mfn_tariff_median": 7.0,
+      "reporters": 107,
+      "mfn_tariff_us": 2.4,
+      "mfn_tariff_china": 4.4,
+      "mfn_tariff_eu": 3.0
+    },
+    "2017": {
+      "mfn_tariff_median": 6.6,
+      "reporters": 106,
+      "mfn_tariff_us": 2.4,
+      "mfn_tariff_china": 5.2,
+      "mfn_tariff_eu": 3.2
+    },
+    "2018": {
+      "mfn_tariff_median": 6.9,
+      "reporters": 107,
+      "mfn_tariff_us": 2.3,
+      "mfn_tariff_china": 4.8,
+      "mfn_tariff_eu": 3.0
+    },
+    "2019": {
+      "mfn_tariff_median": 7.1,
+      "reporters": 117,
+      "mfn_tariff_us": 2.3,
+      "mfn_tariff_china": 4.4,
+      "mfn_tariff_eu": 3.0
+    },
+    "2020": {
+      "mfn_tariff_median": 6.4,
+      "reporters": 80,
+      "mfn_tariff_us": 2.4,
+      "mfn_tariff_china": 3.4,
+      "mfn_tariff_eu": 2.9
+    },
+    "2021": {
+      "mfn_tariff_median": 7.0,
+      "reporters": 117,
+      "mfn_tariff_us": 2.3,
+      "mfn_tariff_china": 3.2,
+      "mfn_tariff_eu": 3.2
+    },
+    "2022": {
+      "mfn_tariff_median": 6.3,
+      "reporters": 93,
+      "mfn_tariff_us": 2.2,
+      "mfn_tariff_china": 3.2,
+      "mfn_tariff_eu": 2.9
+    },
+    "2023": {
+      "mfn_tariff_median": 6.4,
+      "reporters": 120,
+      "mfn_tariff_us": 2.2,
+      "mfn_tariff_china": 3.0,
+      "mfn_tariff_eu": 2.7
+    },
+    "2024": {
+      "mfn_tariff_median": 6.8,
+      "reporters": 104,
+      "mfn_tariff_us": 2.2,
+      "mfn_tariff_china": 3.3,
+      "mfn_tariff_eu": 2.8
+    },
+    "2025": {
+      "mfn_tariff_median": 6.5,
+      "reporters": 101,
+      "mfn_tariff_us": 2.2,
+      "mfn_tariff_china": 3.0,
+      "mfn_tariff_eu": 2.9
+    }
+  }
+}

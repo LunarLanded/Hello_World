@@ -1,0 +1,10 @@
+{
+  "source_id": "owid_co2",
+  "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv",
+  "status": 200,
+  "content_type": "text/csv",
+  "fetched_at": "2026-11-19T08:31:07+00:00",
+  "sha256": "14eaa272941c02599f0b682f44c8f325a9ae34f78113c1e389e0aa5341baad7d",
+  "bytes": 856579,
+  "handler_version": "1"
+}

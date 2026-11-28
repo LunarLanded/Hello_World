@@ -1,0 +1,10 @@
+{
+  "source_id": "epoch_models",
+  "url": "https://epoch.ai/data/notable_ai_models.csv",
+  "status": 200,
+  "content_type": "text/csv",
+  "fetched_at": "2026-11-19T08:31:07+00:00",
+  "sha256": "0c411dbaafd96eb1166545cfe13f760131e4860f18a1d41d222ba77697341107",
+  "bytes": 2294691,
+  "handler_version": "1"
+}

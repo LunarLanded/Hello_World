@@ -1,0 +1,887 @@
+# ---------------------------------------------------------------------------
+# Treaty events — hand-kept
+#
+# The rubric's coordination indicator treaty_events: "major agreements entered
+# vs. abandoned per year" (method/v0.1/rubric.yml). There is no feed
+# (method/v0.1/sources.yml, treaty_events: tier C), so this list is kept by
+# hand, the same way as data/events/gao_ica_decisions.yml.
+#
+# WHAT COUNTS — a fixed rule, so a hostile analyst gets the same list:
+#   * Only the instruments in `watchlist` below. Adding one is allowed; it is
+#     a dated change to this file, never a quiet one.
+#   * Treaty-level events (adopted, entered into force, extended, expired,
+#     terminated) for every watchlisted instrument.
+#   * Party-level events only for the five permanent members of the UN Security
+#     Council (China, France, Russia, United Kingdom, United States): signed,
+#     joined (ratification, acceptance, approval, accession), withdrawal,
+#     withdrawal_effective, withdrawal_retracted, suspended,
+#     signature_withdrawn, ratification_revoked, rejected.
+#     The P5 are chosen because the Council, the arms-control regime and the
+#     big climate and health regimes all turn on them. The cost is real and
+#     stated: 2025's Ottawa Convention withdrawals by five NATO states are
+#     not here.
+#   * Date = the formal notice where one is published (a depositary
+#     notification, a letter to the other party); otherwise the signed
+#     domestic instrument (law, decree, executive order).
+#
+# DIRECTION is fixed by event type, not judged per entry (tools/check_events.py
+# holds the table): adopted, entered_into_force, extended, signed, joined and
+# withdrawal_retracted BIND; withdrawal, suspended, signature_withdrawn,
+# ratification_revoked, rejected, expired and terminated UNBIND.
+# withdrawal_effective is recorded but not counted — it is the consequence of
+# a withdrawal already counted, and names it in `effect_of`.
+#
+# Rules for adding an entry (as for the GAO list):
+#   * Read it on the primary source: the UN Treaty Collection depositary record
+#     for UN-deposited treaties, otherwise an official page of a government or
+#     of the organisation concerned. Nothing from memory, news or a secondary
+#     list. `quote` is that page's own words.
+#   * `checked` is the date you read it.
+#   * Update coverage.complete_as_of only after re-reading every watchlisted
+#     record in full, not after adding one entry.
+#
+# tools/check_events.py validates this file in CI and prints yearly counts.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-04"
+  statement: >
+    For the eight UN-deposited instruments, every P5 row and footnote of the UN
+    Treaty Collection record was read on 2026-10-04 (status "as at 04-10-2026").
+    For the others — bilateral arms control, Open Skies, CFE, JCPOA, TPP, the
+    WHO and WTO instruments — events were found by searching each government's
+    and organisation's own site, not a depositary list, so completeness there
+    is believed, not proven.
+
+watchlist:
+  # arms control
+  new_start:   {name: "New START (US-Russia strategic arms)", domain: arms_control, record: "https://www.state.gov/new-start-treaty"}
+  inf:         {name: "Intermediate-Range Nuclear Forces Treaty", domain: arms_control, record: "https://2017-2021.state.gov/inf/"}
+  open_skies:  {name: "Treaty on Open Skies", domain: arms_control, record: "https://2017-2021.state.gov/treaty-on-open-skies/index.html"}
+  cfe:         {name: "Treaty on Conventional Armed Forces in Europe", domain: arms_control, record: "https://treatydatabase.overheid.nl/en/Treaty/Details/004285_p.html"}
+  ctbt:        {name: "Comprehensive Nuclear-Test-Ban Treaty", domain: arms_control, record: "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-4&chapter=26&clang=_en"}
+  att:         {name: "Arms Trade Treaty", domain: arms_control, record: "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-8&chapter=26&clang=_en"}
+  tpnw:        {name: "Treaty on the Prohibition of Nuclear Weapons", domain: arms_control, record: "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-9&chapter=26&clang=_en"}
+  jcpoa:       {name: "Joint Comprehensive Plan of Action (Iran)", domain: arms_control, kind: political_commitment, record: "https://main.un.org/securitycouncil/en/content/2231/background"}
+  # climate
+  unfccc:      {name: "UN Framework Convention on Climate Change", domain: climate, record: "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7&chapter=27&clang=_en"}
+  paris:       {name: "Paris Agreement", domain: climate, record: "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en"}
+  kigali:      {name: "Kigali Amendment to the Montreal Protocol", domain: climate, record: "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-2-f&chapter=27&clang=_en"}
+  # health
+  who:         {name: "Constitution of the World Health Organization", domain: health, record: "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IX-1&chapter=9&clang=_en"}
+  ihr_2024:    {name: "2024 amendments to the International Health Regulations", domain: health, kind: who_regulations, record: "https://www.who.int/news/item/19-09-2025-amended-international-health-regulations-enter-into-force"}
+  pandemic:    {name: "WHO Pandemic Agreement", domain: health, record: "https://www.who.int/health-topics/who-pandemic-agreement"}
+  # law of the sea, justice, trade
+  bbnj:        {name: "High Seas Treaty (BBNJ Agreement)", domain: oceans, record: "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en"}
+  rome:        {name: "Rome Statute of the International Criminal Court", domain: justice, record: "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XVIII-10&chapter=18&clang=_en"}
+  tpp:         {name: "Trans-Pacific Partnership", domain: trade, record: "https://trumpwhitehouse.archives.gov/presidential-actions/presidential-memorandum-regarding-withdrawal-united-states-trans-pacific-partnership-negotiations-agreement/"}
+  wto_fish:    {name: "WTO Agreement on Fisheries Subsidies", domain: trade, party_events: false, record: "https://www.wto.org/english/tratop_e/rulesneg_e/fish_e/fish_e.htm"}
+
+# Considered and left out, with the reason, so the omission is on the record.
+not_included:
+  - what: Ottawa Convention (anti-personnel mines) withdrawals, 2025
+    why: No P5 state is a party; outside the party-level rule.
+  - what: Council of Europe AI Convention (CETS 225)
+    why: >
+      Its signature chart at coe.int refuses requests from here (403), so no
+      event could be read on the primary record. Relevant to
+      ai_governance_bindingness; add when the record can be read. The EU and
+      UK signatures, read on their own governments' pages, are in
+      data/events/ai_governance_events.yml (added 2026-10-05) — not here, so
+      they are counted once.
+  - what: P5 acceptances of the WTO Agreement on Fisheries Subsidies
+    why: >
+      The WTO's acceptance list is built in the browser and could not be read
+      from here. wto_fish carries treaty-level events only (party_events: false).
+  - what: NPT Review Conferences 2015, 2022 and 2026 ending without a final document
+    why: >
+      A failed conference is not a treaty event under the types above. The
+      2026 one is dated 2026-05-24 by the US statement on its close
+      (https://www.state.gov/releases/office-of-the-spokesperson/2026/05/conclusion-of-the-2026-nuclear-non-proliferation-treaty-review-conference/).
+
+events:
+
+  - id: bbnj-uk-joined-2026
+    date: 2026-07-10
+    instrument: bbnj
+    party: United Kingdom
+    type: joined
+    quote: 'Participant row: "United Kingdom of Great Britain and Northern Ireland | 20 Sep 2023 | 10 Jul 2026"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+    checked: 2026-10-04
+
+  - id: unfccc-us-withdrawal-2026
+    date: 2026-02-27
+    instrument: unfccc
+    party: United States
+    type: withdrawal
+    quote: >
+      "On 27 February 2026, the Government of the United States of America
+      notified the Secretary-General of its decision to withdraw from the
+      Convention, which will take effect on 27 February 2027 in accordance
+      with article 25 (2) of the Convention."
+    note: >
+      Takes effect 2027-02-27. The draft 2026-09 reading first counted this
+      exit as completed in January 2026; corrected from this record on
+      2026-10-04.
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: new-start-expired-2026
+    date: 2026-02-05
+    instrument: new_start
+    party: null
+    type: expired
+    quote: >
+      "As of yesterday, February 5th, New START and its central limits have
+      expired. The treaty allowed for a one-time, 5-year extension which was
+      enacted in 2021. The treaty could not legally be further extended."
+    url: https://www.state.gov/releases/2026/02/statement-to-the-conference-on-disarmament/
+    checked: 2026-10-04
+
+  - id: paris-us-withdrawal-2025-effective
+    date: 2026-01-27
+    instrument: paris
+    party: United States
+    type: withdrawal_effective
+    effect_of: paris-us-withdrawal-2025
+    quote: >
+      "On 27 January 2025, the Government of the United States of America
+      notified the Secretary-General of its decision to withdraw from the
+      Agreement which took effect on 27 January 2026"
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: who-us-withdrawal-2025-effective
+    date: 2026-01-22
+    instrument: who
+    party: United States
+    type: withdrawal_effective
+    effect_of: who-us-withdrawal-2025
+    quote: >
+      "Today, the United States withdrew from the World Health Organization
+      (WHO), freeing itself from its constraints, as President Trump promised
+      on his first day in office"
+    note: >
+      The UN Treaty Collection record for the WHO Constitution does not show
+      this withdrawal (read 2026-10-04); the source is the State Department.
+    url: https://www.state.gov/releases/office-of-the-spokesperson/2026/01/termination-of-u-s-membership-in-the-world-health-organization-who-joint-statement-by-secretary-of-state-rubio-and-secretary-of-health-and-human-services-kennedy
+    checked: 2026-10-04
+
+  - id: bbnj-in-force-2026
+    date: 2026-01-17
+    instrument: bbnj
+    party: null
+    type: entered_into_force
+    quote: >
+      "Entry into force : 17 January 2026, in accordance with article 68(1) of
+      the Agreement"
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+    checked: 2026-10-04
+
+  - id: bbnj-china-joined-2025
+    date: 2025-12-15
+    instrument: bbnj
+    party: China
+    type: joined
+    quote: 'Participant row: "China | 20 Sep 2023 | 15 Dec 2025"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+    checked: 2026-10-04
+
+  - id: jcpoa-un-sanctions-reapplied-2025
+    date: 2025-09-27
+    instrument: jcpoa
+    party: null
+    type: terminated
+    quote: >
+      "effective on 27 September 2025 at 8 p.m. Eastern Daylight Time, all
+      provisions of resolutions 1696 (2006), 1737 (2006), 1747 (2007), 1803
+      (2008), 1835 (2008) and 1929 (2010) have been re-applied in the same
+      manner as they applied before the adoption of resolution 2231 (2015)"
+    note: >
+      The UN sanctions the JCPOA lifted were restored through its own
+      snapback mechanism, invoked by France, Germany and the UK. Recorded as
+      the end of the agreement's bargain. Iran, Russia and China contest that
+      the snapback was valid; nobody contends the bargain survives.
+    url: https://main.un.org/securitycouncil/en/content/2231/background
+    checked: 2026-10-04
+
+  - id: ihr-2024-in-force-2025
+    date: 2025-09-19
+    instrument: ihr_2024
+    party: null
+    type: entered_into_force
+    quote: >
+      "Today marks a milestone in global health governance as the amendments
+      to the International Health Regulations (IHR) enter into force."
+    url: https://www.who.int/news/item/19-09-2025-amended-international-health-regulations-enter-into-force
+    checked: 2026-10-04
+
+  - id: wto-fish-in-force-2025
+    date: 2025-09-15
+    instrument: wto_fish
+    party: null
+    type: entered_into_force
+    quote: >
+      "DG Okonjo-Iweala signed the official depositary notification of the
+      Agreement's entry into force and handed it to General Council Chair"
+    url: https://www.wto.org/english/news_e/news25_e/fish_15sep25_e.htm
+    checked: 2026-10-04
+
+  - id: ihr-2024-us-rejected-2025
+    date: 2025-07-18
+    instrument: ihr_2024
+    party: United States
+    type: rejected
+    quote: >
+      "Today, the Department of State, in collaboration with the Department of
+      Health and Human Services (HHS), transmitted the official U.S. rejection
+      of the 2024 amendments to the International Health Regulations (2005)"
+    url: https://www.state.gov/releases/office-of-the-spokesperson/2025/07/joint-statement-by-secretary-of-state-marco-rubio-and-secretary-of-health-and-human-services-robert-f-kennedy-on-the-united-states-rejection-of-2024-amendments-to-the-international-health-re
+    checked: 2026-10-04
+
+  - id: pandemic-adopted-2025
+    date: 2025-05-20
+    instrument: pandemic
+    party: null
+    type: adopted
+    quote: >
+      "Governments adopted the WHO Pandemic Agreement today in a plenary
+      session of the World Health Assembly, WHO's peak decision-making body."
+    note: Not yet open for signature; its pathogen-sharing annex is still in negotiation.
+    url: https://www.who.int/news/item/20-05-2025-world-health-assembly-adopts-historic-pandemic-agreement-to-make-the-world-more-equitable-and-safer-from-future-pandemics
+    checked: 2026-10-04
+
+  - id: bbnj-france-joined-2025
+    date: 2025-02-05
+    instrument: bbnj
+    party: France
+    type: joined
+    quote: 'Participant row: "France | 20 Sep 2023 | 5 Feb 2025"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-us-withdrawal-2025
+    date: 2025-01-27
+    instrument: paris
+    party: United States
+    type: withdrawal
+    quote: >
+      "On 27 January 2025, the Government of the United States of America
+      notified the Secretary-General of its decision to withdraw from the
+      Agreement which took effect on 27 January 2026 in accordance with
+      article 28 (1) and (2) of the Agreement (See C.N.71.2025.TREATIES-XXVII.7.d
+      of 27 January 2025)."
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: who-us-withdrawal-2025
+    date: 2025-01-20
+    instrument: who
+    party: United States
+    type: withdrawal
+    quote: >
+      "(a) The United States intends to withdraw from the WHO. The Presidential
+      Letter to the Secretary-General of the United Nations signed on January
+      20, 2021, that retracted the United States' July 6, 2020, notification
+      of withdrawal is revoked."
+    note: Executive order; no depositary notice is published on the UN Treaty Collection record.
+    url: https://www.whitehouse.gov/presidential-actions/2025/01/withdrawing-the-united-states-from-the-worldhealth-organization/
+    checked: 2026-10-04
+
+  - id: ihr-2024-adopted-2024
+    date: 2024-06-01
+    instrument: ihr_2024
+    party: null
+    type: adopted
+    quote: >
+      "On 1 June 2024, the Seventy-seventh World Health Assembly, through a
+      resolution, adopted the package of amendments to the IHR."
+    url: https://www.who.int/news-room/questions-and-answers/item/international-health-regulations-amendments
+    checked: 2026-10-04
+
+  - id: cfe-us-suspended-2023
+    date: 2023-11-07
+    instrument: cfe
+    party: United States
+    type: suspended
+    quote: >
+      "In light of this fundamental change of circumstances, the United States
+      will suspend the operation of all CFE Treaty obligations between itself
+      and every other State Party, effective December 7, consistent with our
+      rights under international law."
+    url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/11/07/statement-from-national-security-advisor-jake-sullivan-on-united-states-suspension-of-the-cfe-treaty-alongside-nato-allies
+    checked: 2026-10-04
+
+  - id: cfe-uk-suspended-2023
+    date: 2023-11-07
+    instrument: cfe
+    party: United Kingdom
+    type: suspended
+    quote: >
+      "Therefore, as a consequence, Allied States Parties intend to suspend the
+      operation of the CFE Treaty for as long as necessary, in accordance with
+      their rights under international law. This is a decision fully supported
+      by all NATO Allies."
+    note: The North Atlantic Council's statement for all Allied States Parties; the UK's own notice was not read.
+    url: https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2023/11/07/north-atlantic-council-statement-on-the-allied-response-to-russias-withdrawal-from-the-treaty-on-conventional-armed-forces-in-europe
+    checked: 2026-10-04
+
+  - id: cfe-france-suspended-2023
+    date: 2023-11-07
+    instrument: cfe
+    party: France
+    type: suspended
+    quote: >
+      "Therefore, as a consequence, Allied States Parties intend to suspend the
+      operation of the CFE Treaty for as long as necessary, in accordance with
+      their rights under international law."
+    note: The North Atlantic Council's statement for all Allied States Parties; France's own notice was not read.
+    url: https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2023/11/07/north-atlantic-council-statement-on-the-allied-response-to-russias-withdrawal-from-the-treaty-on-conventional-armed-forces-in-europe
+    checked: 2026-10-04
+
+  - id: ctbt-russia-revoked-2023
+    date: 2023-11-02
+    instrument: ctbt
+    party: Russia
+    type: ratification_revoked
+    quote: >
+      "The President signed Federal Law On Amendments to the Federal Law On
+      Ratification of the Comprehensive Nuclear-Test-Ban Treaty. November 2,
+      2023"
+    note: >
+      The UN Treaty Collection record now shows Russia as a signatory with no
+      ratification date, and no footnote explaining the change (read 2026-10-04).
+    url: http://en.kremlin.ru/acts/news/72635
+    checked: 2026-10-04
+
+  - id: bbnj-signed-china-2023
+    date: 2023-09-20
+    instrument: bbnj
+    party: China
+    type: signed
+    quote: 'Participant row: "China | 20 Sep 2023 | 15 Dec 2025"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+    checked: 2026-10-04
+
+  - id: bbnj-signed-france-2023
+    date: 2023-09-20
+    instrument: bbnj
+    party: France
+    type: signed
+    quote: 'Participant row: "France | 20 Sep 2023 | 5 Feb 2025"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+    checked: 2026-10-04
+
+  - id: bbnj-signed-uk-2023
+    date: 2023-09-20
+    instrument: bbnj
+    party: United Kingdom
+    type: signed
+    quote: 'Participant row: "United Kingdom of Great Britain and Northern Ireland | 20 Sep 2023 | 10 Jul 2026"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+    checked: 2026-10-04
+
+  - id: bbnj-signed-us-2023
+    date: 2023-09-20
+    instrument: bbnj
+    party: United States
+    type: signed
+    quote: 'Participant row: "United States of America | 20 Sep 2023 |" (no ratification)'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+    checked: 2026-10-04
+
+  - id: bbnj-adopted-2023
+    date: 2023-06-19
+    instrument: bbnj
+    party: null
+    type: adopted
+    quote: >
+      "Agreement under the United Nations Convention on the Law of the Sea on
+      the Conservation and Sustainable Use of Marine Biological Diversity of
+      Areas beyond National Jurisdiction New York, 19 June 2023"
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en
+    checked: 2026-10-04
+
+  - id: cfe-russia-withdrawal-2023
+    date: 2023-05-29
+    instrument: cfe
+    party: Russia
+    type: withdrawal
+    quote: >
+      "The President of Russia signed Federal Law On the Denunciation by the
+      Russian Federation of the Treaty on Conventional Armed Forces in Europe
+      (CFE). May 29, 2023"
+    note: Took effect 2023-11-07 (the North Atlantic Council statement of that date responds to it); no effective-date page was read, so no withdrawal_effective entry.
+    url: http://en.kremlin.ru/acts/news/71225
+    checked: 2026-10-04
+
+  - id: new-start-russia-suspended-2023
+    date: 2023-02-28
+    instrument: new_start
+    party: Russia
+    type: suspended
+    quote: >
+      "The President has signed the Federal Law On Suspending the Treaty
+      between the Russian Federation and the United States of America on the
+      Reduction and Limitation of Strategic Offensive Arms. February 28, 2023"
+    note: >
+      Announced on 2023-02-21 ("Russia is suspending its membership in the New
+      START Treaty", http://en.kremlin.ru/events/president/news/70565); the
+      law is the formal instrument and sets the date.
+    url: http://en.kremlin.ru/acts/news/70599
+    checked: 2026-10-04
+
+  - id: kigali-us-joined-2022
+    date: 2022-10-31
+    instrument: kigali
+    party: United States
+    type: joined
+    quote: 'Participant row: "United States of America | | 31 Oct 2022"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-2-f&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: wto-fish-adopted-2022
+    date: 2022-06-17
+    instrument: wto_fish
+    party: null
+    type: adopted
+    quote: '"Agreement on Fisheries Subsidies, Ministerial Decision of 17 June 2022"'
+    url: https://www.wto.org/english/tratop_e/rulesneg_e/fish_e/fish_e.htm
+    checked: 2026-10-04
+
+  - id: kigali-china-joined-2021
+    date: 2021-06-17
+    instrument: kigali
+    party: China
+    type: joined
+    quote: 'Participant row: "China | | 17 Jun 2021 A"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-2-f&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: open-skies-russia-withdrawal-2021
+    date: 2021-06-07
+    instrument: open_skies
+    party: Russia
+    type: withdrawal
+    quote: >
+      "The President signed Federal Law on Denunciation of the Treaty on Open
+      Skies by the Russian Federation. June 7, 2021"
+    url: http://en.kremlin.ru/acts/news/65752
+    checked: 2026-10-04
+
+  - id: new-start-extended-2021
+    date: 2021-02-03
+    instrument: new_start
+    party: null
+    type: extended
+    quote: >
+      "Today, the United States took the first step toward making good on that
+      pledge when it extended the New START Treaty with the Russian Federation
+      for five years."
+    url: https://2021-2025.state.gov/on-the-extension-of-the-new-start-treaty-with-the-russian-federation
+    checked: 2026-10-04
+
+  - id: tpnw-in-force-2021
+    date: 2021-01-22
+    instrument: tpnw
+    party: null
+    type: entered_into_force
+    quote: '"Entry into force : 22 January 2021, in accordance with article 15."'
+    note: No P5 state has signed it.
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-9&chapter=26&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-us-joined-2021
+    date: 2021-01-20
+    instrument: paris
+    party: United States
+    type: joined
+    quote: >
+      "On 20 January 2021, the Government of the United States of America
+      deposited its instrument of acceptance of the Agreement (See
+      C.N.10.2021.TREATIES-XXVII.7.d of 20 January 2021)."
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: who-us-retraction-2021
+    date: 2021-01-20
+    instrument: who
+    party: United States
+    type: withdrawal_retracted
+    quote: >
+      "This letter constitutes a retraction by the Government of the United
+      States of the letter dated July 6, 2020, notifying you that the
+      Government of the United States intended to withdraw from the World
+      Health Organization (WHO), effective July 6, 2021."
+    url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/01/20/letter-his-excellency-antonio-guterres/
+    checked: 2026-10-04
+
+  - id: open-skies-us-withdrawal-2020-effective
+    date: 2020-11-22
+    instrument: open_skies
+    party: United States
+    type: withdrawal_effective
+    effect_of: open-skies-us-withdrawal-2020
+    quote: '"The United States'' withdrawal will take effect on November 22, 2020."'
+    url: https://2017-2021.state.gov/united-states-withdrawal-from-the-treaty-on-open-skies/
+    checked: 2026-10-04
+
+  - id: paris-us-withdrawal-2019-effective
+    date: 2020-11-04
+    instrument: paris
+    party: United States
+    type: withdrawal_effective
+    effect_of: paris-us-withdrawal-2019
+    quote: >
+      "On 4 November 2019, the Government of the United States of America
+      notified the Secretary-General of its decision to withdraw from the
+      Agreement which took effect on 4 November 2020"
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: kigali-russia-joined-2020
+    date: 2020-10-03
+    instrument: kigali
+    party: Russia
+    type: joined
+    quote: 'Participant row: "Russian Federation | | 3 Oct 2020 A"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-2-f&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: who-us-withdrawal-2020
+    date: 2020-07-06
+    instrument: who
+    party: United States
+    type: withdrawal
+    quote: >
+      "This letter constitutes a retraction by the Government of the United
+      States of the letter dated July 6, 2020, notifying you that the
+      Government of the United States intended to withdraw from the World
+      Health Organization (WHO), effective July 6, 2021."
+    note: >
+      The July 2020 letter itself was not found on a reachable page; its date
+      and content are read from the retraction that names it.
+    url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/01/20/letter-his-excellency-antonio-guterres/
+    checked: 2026-10-04
+
+  - id: att-china-joined-2020
+    date: 2020-07-06
+    instrument: att
+    party: China
+    type: joined
+    quote: 'Participant row: "China | | | 6 Jul 2020 a"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-8&chapter=26&clang=_en
+    checked: 2026-10-04
+
+  - id: open-skies-us-withdrawal-2020
+    date: 2020-05-22
+    instrument: open_skies
+    party: United States
+    type: withdrawal
+    quote: >
+      "On May 22, the United States provided notice of its decision to
+      withdraw from the Treaty on Open Skies pursuant to paragraph 2 of
+      Article XV."
+    url: https://2017-2021.state.gov/united-states-withdrawal-from-the-treaty-on-open-skies/
+    checked: 2026-10-04
+
+  - id: paris-us-withdrawal-2019
+    date: 2019-11-04
+    instrument: paris
+    party: United States
+    type: withdrawal
+    quote: >
+      "On 4 November 2019, the Government of the United States of America
+      notified the Secretary-General of its decision to withdraw from the
+      Agreement which took effect on 4 November 2020 in accordance with
+      article 28 (1) and (2) of the Agreement (See C.N.575.2019.TREATIES-XXVII.7.d
+      of 4 November 2019)."
+    note: Announced 2017-06-01; the notice could not be given before 2019-11-04 under article 28.
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-russia-joined-2019
+    date: 2019-10-07
+    instrument: paris
+    party: Russia
+    type: joined
+    quote: 'Participant row: "Russian Federation | 22 Apr 2016 | 7 Oct 2019 A"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: inf-us-withdrawal-2019-effective
+    date: 2019-08-02
+    instrument: inf
+    party: United States
+    type: withdrawal_effective
+    effect_of: inf-us-withdrawal-2019
+    quote: >
+      "The U.S. withdrawal pursuant to Article XV of the treaty takes effect
+      today because Russia failed to return to full and verified compliance"
+    note: A two-party treaty; it ended on this date.
+    url: https://2017-2021.state.gov/u-s-withdrawal-from-the-inf-treaty-on-august-2-2019/
+    checked: 2026-10-04
+
+  - id: att-us-signature-withdrawn-2019
+    date: 2019-07-18
+    instrument: att
+    party: United States
+    type: signature_withdrawn
+    quote: >
+      "In a communication received on 18 July 2019, the Government of the
+      United States of America informed the Secretary-General of the
+      following: 'This is to inform you, in connection with the Arms Trade
+      Treaty, done at New York on April 2, 2013, that the United States does
+      not intend to become a party to the treaty.'"
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-8&chapter=26&clang=_en
+    checked: 2026-10-04
+
+  - id: inf-russia-suspended-2019
+    date: 2019-03-04
+    instrument: inf
+    party: Russia
+    type: suspended
+    quote: >
+      "Vladimir Putin signed Executive Order On Suspending the Russian
+      Federation Compliance with the Treaty Between the United States of
+      America and the Union of Soviet Socialist Republics on the Elimination of
+      Their Intermediate-Range and Shorter-Range Missiles (the INF Treaty).
+      March 4, 2019"
+    url: http://en.kremlin.ru/acts/news/59939
+    checked: 2026-10-04
+
+  - id: inf-us-withdrawal-2019
+    date: 2019-02-02
+    instrument: inf
+    party: United States
+    type: withdrawal
+    quote: >
+      "On February 2, 2019, the United States provided its six-month notice of
+      withdrawal from the Intermediate-Range Nuclear Forces (INF) Treaty due to
+      the Russian Federation's continuing violation of the treaty."
+    url: https://2017-2021.state.gov/u-s-withdrawal-from-the-inf-treaty-on-august-2-2019/
+    checked: 2026-10-04
+
+  - id: kigali-in-force-2019
+    date: 2019-01-01
+    instrument: kigali
+    party: null
+    type: entered_into_force
+    quote: '"Entry into force : 1 January 2019, in accordance with article IV, paragraphs 1 and 2"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-2-f&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: jcpoa-us-withdrawal-2018
+    date: 2018-05-08
+    instrument: jcpoa
+    party: United States
+    type: withdrawal
+    quote: >
+      "President Donald J. Trump is terminating the United States'
+      participation in the Joint Comprehensive Plan of Action (JCPOA) with Iran
+      and re-imposing sanctions lifted under the deal."
+    url: https://trumpwhitehouse.archives.gov/briefings-statements/president-donald-j-trump-ending-united-states-participation-unacceptable-iran-deal/
+    checked: 2026-10-04
+
+  - id: kigali-france-joined-2018
+    date: 2018-03-29
+    instrument: kigali
+    party: France
+    type: joined
+    quote: 'Participant row: "France | | 29 Mar 2018 AA"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-2-f&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: kigali-uk-joined-2017
+    date: 2017-11-14
+    instrument: kigali
+    party: United Kingdom
+    type: joined
+    quote: 'Participant row: "United Kingdom of Great Britain and Northern Ireland | | 14 Nov 2017"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-2-f&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: tpnw-adopted-2017
+    date: 2017-07-07
+    instrument: tpnw
+    party: null
+    type: adopted
+    quote: '"Treaty on the Prohibition of Nuclear Weapons New York, 7 July 2017"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVI-9&chapter=26&clang=_en
+    checked: 2026-10-04
+
+  - id: tpp-us-signature-withdrawn-2017
+    date: 2017-01-23
+    instrument: tpp
+    party: United States
+    type: signature_withdrawn
+    quote: >
+      "I hereby direct you to withdraw the United States as a signatory to the
+      Trans-Pacific Partnership (TPP), to permanently withdraw the United
+      States from TPP negotiations"
+    url: https://trumpwhitehouse.archives.gov/presidential-actions/presidential-memorandum-regarding-withdrawal-united-states-trans-pacific-partnership-negotiations-agreement/
+    checked: 2026-10-04
+
+  - id: rome-russia-signature-withdrawn-2016
+    date: 2016-11-30
+    instrument: rome
+    party: Russia
+    type: signature_withdrawn
+    quote: >
+      "In a communication received on 30 November 2016, the Government of the
+      Russian Federation informed the Secretary-General of the following: I
+      have the honour to inform you about the intention of the Russian
+      Federation not to become a party to the Rome Statute of the
+      International Criminal Court"
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XVIII-10&chapter=18&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-uk-joined-2016
+    date: 2016-11-18
+    instrument: paris
+    party: United Kingdom
+    type: joined
+    quote: 'Participant row: "United Kingdom of Great Britain and Northern Ireland | 22 Apr 2016 | 18 Nov 2016"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-in-force-2016
+    date: 2016-11-04
+    instrument: paris
+    party: null
+    type: entered_into_force
+    quote: '"Entry into force : 4 November 2016, in accordance with article 21(1)"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: kigali-adopted-2016
+    date: 2016-10-15
+    instrument: kigali
+    party: null
+    type: adopted
+    quote: '"Amendment to the Montreal Protocol on Substances that Deplete the Ozone Layer Kigali, 15 October 2016"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-2-f&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-france-joined-2016
+    date: 2016-10-05
+    instrument: paris
+    party: France
+    type: joined
+    quote: 'Participant row: "France | 22 Apr 2016 | 5 Oct 2016"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-china-joined-2016
+    date: 2016-09-03
+    instrument: paris
+    party: China
+    type: joined
+    quote: 'Participant row: "China | 22 Apr 2016 | 3 Sep 2016"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-us-joined-2016
+    date: 2016-09-03
+    instrument: paris
+    party: United States
+    type: joined
+    quote: >
+      "On 3 September 2016, the Government of the United States of America
+      deposited its instrument of acceptance of the Agreement (See
+      C.N.612.2016.TREATIES-XXVII.7.d of 3 September 2016)."
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-signed-china-2016
+    date: 2016-04-22
+    instrument: paris
+    party: China
+    type: signed
+    quote: 'Participant row: "China | 22 Apr 2016 | 3 Sep 2016"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-signed-france-2016
+    date: 2016-04-22
+    instrument: paris
+    party: France
+    type: signed
+    quote: 'Participant row: "France | 22 Apr 2016 | 5 Oct 2016"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-signed-russia-2016
+    date: 2016-04-22
+    instrument: paris
+    party: Russia
+    type: signed
+    quote: 'Participant row: "Russian Federation | 22 Apr 2016 | 7 Oct 2019 A"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-signed-uk-2016
+    date: 2016-04-22
+    instrument: paris
+    party: United Kingdom
+    type: signed
+    quote: 'Participant row: "United Kingdom of Great Britain and Northern Ireland | 22 Apr 2016 | 18 Nov 2016"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: paris-signed-us-2016
+    date: 2016-04-22
+    instrument: paris
+    party: United States
+    type: signed
+    quote: 'Participant row: "United States of America | [22 Apr 2016] | [20 Jan 2021 A]"'
+    note: The record brackets US dates because of the later withdrawal; footnote 7 gives the history.
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: jcpoa-implemented-2016
+    date: 2016-01-16
+    instrument: jcpoa
+    party: null
+    type: entered_into_force
+    quote: >
+      "In the words of the agreement itself, today – January 16th, 2016 – we
+      have reached implementation day. Today marks the moment that the Iran
+      nuclear agreement transitions from an ambitious set of promises on paper
+      to measurable action in progress."
+    url: https://2009-2017.state.gov/secretary/remarks/2016/01/251336.htm
+    checked: 2026-10-05
+    note: >
+      Implementation Day, when the JCPOA's limits took effect and its
+      nuclear-related sanctions were lifted; a political commitment has no
+      entry into force, and this is the date that plays that part. Read on
+      2026-10-05 for data/events/nuclear_arms_control.yml (since removed), folded in
+      here when the two nuclear logs were merged; the page answered with an
+      error page on re-reading the same day, so the quote is that first
+      reading's.
+
+  - id: paris-adopted-2015
+    date: 2015-12-12
+    instrument: paris
+    party: null
+    type: adopted
+    quote: '"Paris Agreement Paris, 12 December 2015"'
+    url: https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXVII-7-d&chapter=27&clang=_en
+    checked: 2026-10-04
+
+  - id: jcpoa-concluded-2015
+    date: 2015-07-14
+    instrument: jcpoa
+    party: null
+    type: adopted
+    quote: >
+      "Diplomatic efforts to reach a comprehensive, long-term and proper
+      solution to the Iranian nuclear issue culminated in the Joint
+      Comprehensive Plan of Action (JCPOA) concluded on 14 July 2015 by China,
+      France, Germany, the Russian Federation, the United Kingdom, the United
+      States, the High Representative of the European Union (the E3/EU+3) and
+      the Islamic Republic of Iran."
+    url: https://main.un.org/securitycouncil/en/content/2231/background
+    checked: 2026-10-04

@@ -1,0 +1,340 @@
+# ---------------------------------------------------------------------------
+# International AI governance events — hand-kept
+#
+# The coordination dial names `ai_governance_bindingness` (method/v0.1/
+# rubric.yml): "does binding international AI governance exist, or is it
+# even being negotiated?", cross-loading onto ai_shock. Band 60-79 includes
+# "No binding governance for emerging risks and none in negotiation".
+# method/v0.1/sources.yml tiers it C, no feed: "instrument status is
+# announcement-driven", quarterly. This file is the dated record a judgement
+# on it should be made from. It is not a score.
+#
+# WHAT COUNTS — only the instruments in `watchlist`. Each is marked
+# `binding: true` (a treaty or a regulation with legal force), `false` (a
+# resolution, declaration or statement), or `undecided` (a process whose
+# outcome's legal nature has not been agreed). Adding an instrument is a
+# dated change to the watchlist, never a quiet one. Event types:
+#
+#   negotiation_opened   a body with power to adopt a binding text begins
+#                        work on one (a Commission proposal to the EU
+#                        legislature, a negotiating mandate)
+#   adopted              the text is formally adopted
+#   signed               a state or the EU signs (party event)
+#   ratified             a state or the EU ratifies, accepts or approves
+#   entered_into_force   the instrument binds
+#   withdrawn            a party leaves, or withdraws its signature
+#   negotiation_ended    talks are abandoned or a mandate lapses unused
+#   elements_in_preparation
+#                        a body is working towards a possible instrument
+#                        "with a view to future negotiations" — the step
+#                        before negotiation, recorded, NOT counted as
+#                        negotiation
+#   nonbinding_adopted   a non-binding instrument is adopted or launched
+#
+# DIRECTION is fixed by type (tools/check_events.py, AI_GOV_DIRECTION):
+# negotiation_opened, adopted, signed, ratified and entered_into_force BIND;
+# withdrawn and negotiation_ended UNBIND; nonbinding_adopted is counted
+# apart as NON_BINDING and never added to the binding tally;
+# elements_in_preparation is recorded, not counted.
+#
+# STATUS BY MONTH. The checker prints, for each month, the furthest stage
+# any binding instrument has reached: none, in_negotiation (from
+# negotiation_opened), open (from adopted or a first signature), in_force
+# (from entered_into_force), and back to none on negotiation_ended. This is
+# the rubric's question asked of the record, and it is printed at the four
+# calibration anchors.
+#
+# Rules for adding an entry: as data/events/treaty_events.yml — read it on
+# the primary source (the depositary, the organisation, or a party's own
+# government), quote that page's own words, record the date it was read.
+# `basis_quote`/`basis_url` carry a second page where one is needed. Where
+# only the month can be read on a primary source, `date` is the first of
+# that month and `date_precision: month` says so.
+#
+# OVERLAP: data/events/treaty_events.yml lists the Council of Europe AI
+# Convention under `not_included` because its depositary record could not
+# be read; the signatures that can be read on the signing parties' own
+# pages are here instead, and nowhere else.
+#
+# tools/check_events.py validates this file in CI.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2015-01-01"
+  complete_as_of: "2026-10-05"
+  statement: >
+    UN General Assembly resolutions were read as the UN's own PDFs
+    (documents.un.org); the EU on the Commission's pages and the AI Act
+    Service Desk; summit texts on gov.uk and elysee.fr; the military AI
+    declaration on state.gov. The Council of Europe's treaty office
+    (coe.int) refuses automated requests, so its signature chart,
+    ratifications and entry-into-force status could not be read: what is
+    entered for the Convention comes from signing parties' own pages, and
+    the rest is in `pending`. EUR-Lex, the OECD, UNESCO, UNODA and Japan's
+    foreign ministry also refused or required a browser. Believed complete
+    for the UN General Assembly and the EU; not complete for the Council of
+    Europe Convention's parties.
+
+watchlist:
+  version: "2026-10-05"
+  instruments:
+    coe_ai_convention:
+      name: Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law (CETS 225)
+      binding: true
+      scope: open international (Council of Europe members and others)
+    eu_ai_act:
+      name: Regulation (EU) 2024/1689 (AI Act)
+      binding: true
+      scope: regional (EU member states)
+    ccw_laws:
+      name: Instrument on lethal autonomous weapons systems under the Convention on Certain Conventional Weapons
+      binding: undecided
+      scope: global (CCW High Contracting Parties)
+    unga_ai_resolutions:
+      name: UN General Assembly resolutions on AI
+      binding: false
+      scope: global
+    unga_laws_resolutions:
+      name: UN General Assembly resolutions on lethal autonomous weapons systems
+      binding: false
+      scope: global
+    ai_summit_declarations:
+      name: Declarations of the AI Safety / Action summits (Bletchley, Seoul, Paris)
+      binding: false
+      scope: plurilateral
+    military_ai_declaration:
+      name: Political Declaration on Responsible Military Use of Artificial Intelligence and Autonomy
+      binding: false
+      scope: plurilateral (endorsing states)
+
+events:
+  - id: unga-80-57-laws-2025
+    date: "2025-12-01"
+    type: elements_in_preparation
+    instrument: ccw_laws
+    quote: >
+      Calls upon the High Contracting Parties to the Convention on
+      Prohibitions or Restrictions on the Use of Certain Conventional Weapons
+      [...] to work towards completing the set of elements for an instrument
+      being developed within the mandate of the Group of Governmental Experts
+      on Emerging Technologies in the Area of Lethal Autonomous Weapons
+      Systems, with a view to future negotiations
+    url: https://documents.un.org/api/symbol/access?s=A/RES/80/57&l=en&t=pdf
+    checked: "2026-10-05"
+    note: >
+      The General Assembly's own words, in December 2025: elements are being
+      prepared "with a view to future negotiations", so the CCW process is
+      not yet a negotiation. The same resolution notes "the calls by the
+      Secretary-General to commence negotiations of a legally binding
+      instrument on autonomous weapons systems". The resolution itself is
+      also entered as unga-80-57-laws-resolution-2025.
+
+  - id: unga-80-57-laws-resolution-2025
+    date: "2025-12-01"
+    type: nonbinding_adopted
+    instrument: unga_laws_resolutions
+    quote: >
+      Resolution adopted by the General Assembly on 1 December 2025 [...]
+      80/57. Lethal autonomous weapons systems
+    url: https://documents.un.org/api/symbol/access?s=A/RES/80/57&l=en&t=pdf
+    checked: "2026-10-05"
+
+  - id: unga-79-325-panel-dialogue-2025
+    date: "2025-08-26"
+    type: nonbinding_adopted
+    instrument: unga_ai_resolutions
+    quote: >
+      Resolution adopted by the General Assembly on 26 August 2025 [...]
+      79/325. Terms of reference and modalities for the establishment and
+      functioning of the Independent International Scientific Panel on
+      Artificial Intelligence and the Global Dialogue on Artificial
+      Intelligence Governance
+    url: https://documents.un.org/api/symbol/access?s=A/RES/79/325&l=en&t=pdf
+    basis_quote: >
+      Decides that the Co-Chairs of the second Dialogue will hold
+      intergovernmental consultations to agree on common understandings on
+      priority areas for international artificial intelligence governance
+    basis_url: https://documents.un.org/api/symbol/access?s=A/RES/79/325&l=en&t=pdf
+    checked: "2026-10-05"
+    note: >
+      The UN's AI governance track is a scientific panel and an annual
+      dialogue aiming at "common understandings", not a negotiation of a
+      binding text.
+
+  - id: paris-ai-action-summit-statement-2025
+    date: "2025-02-11"
+    type: nonbinding_adopted
+    instrument: ai_summit_declarations
+    quote: >
+      We recognize the need for inclusive multistakeholder dialogues and
+      cooperation on AI governance.
+    url: https://www.elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet
+    checked: "2026-10-05"
+
+  - id: unga-79-62-laws-resolution-2024
+    date: "2024-12-02"
+    type: nonbinding_adopted
+    instrument: unga_laws_resolutions
+    quote: >
+      Resolution adopted by the General Assembly on 2 December 2024 [...]
+      79/62. Lethal autonomous weapons systems
+    url: https://documents.un.org/api/symbol/access?s=A/RES/79/62&l=en&t=pdf
+    checked: "2026-10-05"
+
+  - id: unga-79-1-global-digital-compact-2024
+    date: "2024-09-22"
+    type: nonbinding_adopted
+    instrument: unga_ai_resolutions
+    quote: >
+      Initiate, within the United Nations, a Global Dialogue on AI Governance
+      involving Governments and all relevant stakeholders which will take
+      place in the margins of existing relevant United Nations conferences
+      and meetings
+    url: https://documents.un.org/api/symbol/access?s=A/RES/79/1&l=en&t=pdf
+    checked: "2026-10-05"
+    note: The Pact for the Future, with the Global Digital Compact as its Annex I, adopted at the 3rd plenary meeting on 22 September 2024.
+
+  - id: coe-ai-convention-signed-eu-2024
+    date: "2024-09-05"
+    type: signed
+    instrument: coe_ai_convention
+    party: European Union
+    quote: >
+      The Commission has signed the Council of Europe Framework Convention on
+      Artificial Intelligence (AI) on behalf of the EU. [...] The Convention
+      is the first legally binding international agreement on AI
+    url: https://digital-strategy.ec.europa.eu/en/news/commission-signs-council-europe-framework-convention-artificial-intelligence
+    checked: "2026-10-05"
+    note: >
+      The same page: "After the signature, the Commission will prepare a
+      proposal for a Council decision to conclude the Convention. The
+      European Parliament should also give its consent." Whether that has
+      happened is in `pending`.
+
+  - id: coe-ai-convention-signed-uk-2024
+    date: "2024-09-05"
+    type: signed
+    instrument: coe_ai_convention
+    party: United Kingdom
+    quote: >
+      Human rights, democracy and the rule of law will be further protected
+      from potential threats posed by artificial intelligence (AI) under a
+      new international agreement to be signed by Lord Chancellor Shabana
+      Mahmood today (5 September 2024).
+    url: https://www.gov.uk/government/news/uk-signs-first-international-treaty-addressing-risks-of-artificial-intelligence
+    checked: "2026-10-05"
+
+  - id: eu-ai-act-in-force-2024
+    date: "2024-08-01"
+    type: entered_into_force
+    instrument: eu_ai_act
+    quote: >
+      On 1 August 2024, the European Artificial Intelligence Act (AI Act)
+      enters into force.
+    url: https://commission.europa.eu/news-and-media/news/ai-act-enters-force-2024-08-01_en
+    checked: "2026-10-05"
+
+  - id: seoul-declaration-2024
+    date: "2024-05-21"
+    type: nonbinding_adopted
+    instrument: ai_summit_declarations
+    quote: >
+      We recognise the importance of interoperability between AI governance
+      frameworks in line with a risk-based approach
+    url: https://www.gov.uk/government/publications/seoul-declaration-for-safe-innovative-and-inclusive-ai-ai-seoul-summit-2024/seoul-declaration-for-safe-innovative-and-inclusive-ai-by-participants-attending-the-leaders-session-ai-seoul-summit-21-may-2024
+    checked: "2026-10-05"
+
+  - id: unga-78-265-trustworthy-ai-2024
+    date: "2024-03-21"
+    type: nonbinding_adopted
+    instrument: unga_ai_resolutions
+    quote: >
+      Resolution adopted by the General Assembly on 21 March 2024 [...]
+      78/265. Seizing the opportunities of safe, secure and trustworthy
+      artificial intelligence systems for sustainable development
+    url: https://documents.un.org/api/symbol/access?s=A/RES/78/265&l=en&t=pdf
+    checked: "2026-10-05"
+
+  - id: unga-78-241-laws-resolution-2023
+    date: "2023-12-22"
+    type: nonbinding_adopted
+    instrument: unga_laws_resolutions
+    quote: >
+      Resolution adopted by the General Assembly on 22 December 2023 [...]
+      78/241. Lethal autonomous weapons systems
+    url: https://documents.un.org/api/symbol/access?s=A/RES/78/241&l=en&t=pdf
+    checked: "2026-10-05"
+
+  - id: bletchley-declaration-2023
+    date: "2023-11-01"
+    type: nonbinding_adopted
+    instrument: ai_summit_declarations
+    quote: >
+      We resolve to work together in an inclusive manner to ensure
+      human-centric, trustworthy and responsible AI that is safe, and
+      supports the good of all through existing international fora and other
+      relevant initiatives
+    url: https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023
+    checked: "2026-10-05"
+
+  - id: military-ai-political-declaration-2023
+    date: "2023-02-01"
+    date_precision: month
+    type: nonbinding_adopted
+    instrument: military_ai_declaration
+    quote: >
+      Launched in February 2023 at the Responsible AI in the Military Domain
+      Summit (REAIM 2023) in the Hague, the Declaration aims to build
+      international consensus around responsible behavior and guide states'
+      development, deployment, and use of military AI.
+    url: https://www.state.gov/political-declaration-on-responsible-military-use-of-artificial-intelligence-and-autonomy
+    checked: "2026-10-05"
+
+  - id: eu-ai-act-proposed-2021
+    date: "2021-04-01"
+    date_precision: month
+    type: negotiation_opened
+    instrument: eu_ai_act
+    quote: >
+      Proposed by the Commission in April 2021 and agreed by the European
+      Parliament and the Council in December 2023, the AI Act addresses
+      potential risks to citizens' health, safety, and fundamental rights.
+    url: https://commission.europa.eu/news-and-media/news/ai-act-enters-force-2024-08-01_en
+    checked: "2026-10-05"
+    note: >
+      A Commission proposal opens the EU's legislative negotiation between
+      Parliament and Council; the December 2023 agreement is political, not
+      the formal adoption, which is in `pending`.
+
+# In scope, not read on a primary source from here. NOT counted.
+pending:
+  - what: Council of Europe AI Convention — adoption by the Committee of Ministers (May 2024), opening for signature, every other signature and ratification, and entry into force
+    why_pending: >
+      coe.int refuses automated requests, including the treaty office's
+      signature chart. Only the EU's and the UK's signatures are read here,
+      on their own pages. Until entry into force is read, the checker's
+      status for this instrument stops at `open`.
+  - what: Council of Europe negotiating mandate for the Convention (Committee on Artificial Intelligence, from 2022)
+    why_pending: coe.int, as above. Would be negotiation_opened, and would move the 2022-02 anchor if dated before it.
+  - what: EU Council decision concluding the Council of Europe Convention, and Parliament's consent
+    why_pending: consilium.europa.eu and EUR-Lex refuse automated requests; the Parliament's procedure search did not return it.
+  - what: Formal adoption of the EU AI Act (Regulation of 13 June 2024)
+    why_pending: EUR-Lex refuses automated requests. Would be adopted.
+  - what: CCW decision giving the Group of Governmental Experts its mandate on "elements of an instrument"
+    why_pending: UNODA's meetings site requires a browser.
+  - what: OECD AI Principles (2019, revised 2024); UNESCO Recommendation on the Ethics of AI (2021); G7 Hiroshima Process Code of Conduct (2023)
+    why_pending: >
+      OECD, UNESCO and Japan's foreign ministry refuse automated requests.
+      All three are non-binding and would be nonbinding_adopted; none would
+      change the binding status.
+
+not_included:
+  - what: Voluntary company commitments (White House 2023, Seoul Frontier AI Safety Commitments 2024)
+    why: >
+      Commitments by companies, not instruments between states. They are in
+      data/events/ai_evaluation_access_events.yml, which measures access to
+      models.
+  - what: National AI laws (California, China's labelling measures, the US executive orders)
+    why: >
+      Domestic, not international. Those bearing on evaluation access or
+      provenance are in the two ai_shock logs.

@@ -1,0 +1,10 @@
+{
+  "source_id": "press_freedom",
+  "url": "https://pressfreedomtracker.us/api/edge/incidents/?limit=100",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-09-12T15:56:58+00:00",
+  "sha256": "a2d549317fb5c3ca3275c6ac8f1f2d78634b708561fabe03cff796ea56378d44",
+  "bytes": 701534,
+  "handler_version": "1"
+}

@@ -1,0 +1,914 @@
+{
+  "source_id": "who_flunet",
+  "metric": "flunet_surveillance",
+  "unit": "countries testing; specimens tested; A(H5) detections",
+  "dial": "biological",
+  "url": "https://xmart-api-public.who.int/FLUMART/VIW_FNT",
+  "sha256": "545122500681de4cc3e2c2a5f895425965e4b263e761d90972bb67c67e7037b7",
+  "fetched_at": "2026-11-19T08:39:32+00:00",
+  "points": 143,
+  "provisional_points": 3,
+  "provisional_note": "last 3 months provisional: countries report weeks late, measured on 2026-09-23 as 10-20 countries short 5-10 weeks back; the current month is also partial",
+  "series": {
+    "2015-01": {
+      "provisional": false,
+      "countries_testing": 125,
+      "specimens_tested": 331980,
+      "h5_detections": 39,
+      "h5_countries": "EGY"
+    },
+    "2015-02": {
+      "provisional": false,
+      "countries_testing": 126,
+      "specimens_tested": 316910,
+      "h5_detections": 49,
+      "h5_countries": "EGY"
+    },
+    "2015-03": {
+      "provisional": false,
+      "countries_testing": 124,
+      "specimens_tested": 310261,
+      "h5_detections": 38,
+      "h5_countries": "EGY"
+    },
+    "2015-04": {
+      "provisional": false,
+      "countries_testing": 122,
+      "specimens_tested": 159331,
+      "h5_detections": 5,
+      "h5_countries": "EGY"
+    },
+    "2015-05": {
+      "provisional": false,
+      "countries_testing": 116,
+      "specimens_tested": 119852,
+      "h5_detections": 0
+    },
+    "2015-06": {
+      "provisional": false,
+      "countries_testing": 104,
+      "specimens_tested": 132812,
+      "h5_detections": 4,
+      "h5_countries": "EGY"
+    },
+    "2015-07": {
+      "provisional": false,
+      "countries_testing": 96,
+      "specimens_tested": 103271,
+      "h5_detections": 0
+    },
+    "2015-08": {
+      "provisional": false,
+      "countries_testing": 96,
+      "specimens_tested": 123983,
+      "h5_detections": 0
+    },
+    "2015-09": {
+      "provisional": false,
+      "countries_testing": 114,
+      "specimens_tested": 110216,
+      "h5_detections": 0
+    },
+    "2015-10": {
+      "provisional": false,
+      "countries_testing": 124,
+      "specimens_tested": 172635,
+      "h5_detections": 1,
+      "h5_countries": "BGD"
+    },
+    "2015-11": {
+      "provisional": false,
+      "countries_testing": 126,
+      "specimens_tested": 236023,
+      "h5_detections": 0
+    },
+    "2015-12": {
+      "provisional": false,
+      "countries_testing": 122,
+      "specimens_tested": 220280,
+      "h5_detections": 0
+    },
+    "2016-01": {
+      "provisional": false,
+      "countries_testing": 136,
+      "specimens_tested": 295885,
+      "h5_detections": 0
+    },
+    "2016-02": {
+      "provisional": false,
+      "countries_testing": 138,
+      "specimens_tested": 498490,
+      "h5_detections": 0
+    },
+    "2016-03": {
+      "provisional": false,
+      "countries_testing": 138,
+      "specimens_tested": 379106,
+      "h5_detections": 4,
+      "h5_countries": "EGY"
+    },
+    "2016-04": {
+      "provisional": false,
+      "countries_testing": 136,
+      "specimens_tested": 249065,
+      "h5_detections": 0
+    },
+    "2016-05": {
+      "provisional": false,
+      "countries_testing": 127,
+      "specimens_tested": 220317,
+      "h5_detections": 2,
+      "h5_countries": "EGY"
+    },
+    "2016-06": {
+      "provisional": false,
+      "countries_testing": 113,
+      "specimens_tested": 141207,
+      "h5_detections": 2,
+      "h5_countries": "EGY"
+    },
+    "2016-07": {
+      "provisional": false,
+      "countries_testing": 107,
+      "specimens_tested": 121222,
+      "h5_detections": 0
+    },
+    "2016-08": {
+      "provisional": false,
+      "countries_testing": 105,
+      "specimens_tested": 144232,
+      "h5_detections": 1,
+      "h5_countries": "EGY"
+    },
+    "2016-09": {
+      "provisional": false,
+      "countries_testing": 107,
+      "specimens_tested": 130208,
+      "h5_detections": 0
+    },
+    "2016-10": {
+      "provisional": false,
+      "countries_testing": 131,
+      "specimens_tested": 235772,
+      "h5_detections": 0
+    },
+    "2016-11": {
+      "provisional": false,
+      "countries_testing": 132,
+      "specimens_tested": 233255,
+      "h5_detections": 0
+    },
+    "2016-12": {
+      "provisional": false,
+      "countries_testing": 133,
+      "specimens_tested": 328706,
+      "h5_detections": 0
+    },
+    "2017-01": {
+      "provisional": false,
+      "countries_testing": 146,
+      "specimens_tested": 556981,
+      "h5_detections": 0
+    },
+    "2017-02": {
+      "provisional": false,
+      "countries_testing": 146,
+      "specimens_tested": 440536,
+      "h5_detections": 2,
+      "h5_countries": "EGY"
+    },
+    "2017-03": {
+      "provisional": false,
+      "countries_testing": 147,
+      "specimens_tested": 339778,
+      "h5_detections": 0
+    },
+    "2017-04": {
+      "provisional": false,
+      "countries_testing": 144,
+      "specimens_tested": 240449,
+      "h5_detections": 1,
+      "h5_countries": "EGY"
+    },
+    "2017-05": {
+      "provisional": false,
+      "countries_testing": 139,
+      "specimens_tested": 233802,
+      "h5_detections": 0
+    },
+    "2017-06": {
+      "provisional": false,
+      "countries_testing": 117,
+      "specimens_tested": 157802,
+      "h5_detections": 0
+    },
+    "2017-07": {
+      "provisional": false,
+      "countries_testing": 115,
+      "specimens_tested": 182508,
+      "h5_detections": 0
+    },
+    "2017-08": {
+      "provisional": false,
+      "countries_testing": 112,
+      "specimens_tested": 138971,
+      "h5_detections": 0
+    },
+    "2017-09": {
+      "provisional": false,
+      "countries_testing": 120,
+      "specimens_tested": 158257,
+      "h5_detections": 0
+    },
+    "2017-10": {
+      "provisional": false,
+      "countries_testing": 144,
+      "specimens_tested": 280271,
+      "h5_detections": 0
+    },
+    "2017-11": {
+      "provisional": false,
+      "countries_testing": 144,
+      "specimens_tested": 283327,
+      "h5_detections": 0
+    },
+    "2017-12": {
+      "provisional": false,
+      "countries_testing": 138,
+      "specimens_tested": 422735,
+      "h5_detections": 0
+    },
+    "2018-01": {
+      "provisional": false,
+      "countries_testing": 156,
+      "specimens_tested": 812952,
+      "h5_detections": 0
+    },
+    "2018-02": {
+      "provisional": false,
+      "countries_testing": 155,
+      "specimens_tested": 620647,
+      "h5_detections": 0
+    },
+    "2018-03": {
+      "provisional": false,
+      "countries_testing": 152,
+      "specimens_tested": 430309,
+      "h5_detections": 0
+    },
+    "2018-04": {
+      "provisional": false,
+      "countries_testing": 148,
+      "specimens_tested": 338697,
+      "h5_detections": 0
+    },
+    "2018-05": {
+      "provisional": false,
+      "countries_testing": 140,
+      "specimens_tested": 173567,
+      "h5_detections": 0
+    },
+    "2018-06": {
+      "provisional": false,
+      "countries_testing": 120,
+      "specimens_tested": 145886,
+      "h5_detections": 0
+    },
+    "2018-07": {
+      "provisional": false,
+      "countries_testing": 121,
+      "specimens_tested": 166179,
+      "h5_detections": 0
+    },
+    "2018-08": {
+      "provisional": false,
+      "countries_testing": 118,
+      "specimens_tested": 131550,
+      "h5_detections": 0
+    },
+    "2018-09": {
+      "provisional": false,
+      "countries_testing": 123,
+      "specimens_tested": 160838,
+      "h5_detections": 0
+    },
+    "2018-10": {
+      "provisional": false,
+      "countries_testing": 149,
+      "specimens_tested": 301249,
+      "h5_detections": 0
+    },
+    "2018-11": {
+      "provisional": false,
+      "countries_testing": 150,
+      "specimens_tested": 298611,
+      "h5_detections": 0
+    },
+    "2018-12": {
+      "provisional": false,
+      "countries_testing": 149,
+      "specimens_tested": 506651,
+      "h5_detections": 0
+    },
+    "2019-01": {
+      "provisional": false,
+      "countries_testing": 159,
+      "specimens_tested": 558381,
+      "h5_detections": 0
+    },
+    "2019-02": {
+      "provisional": false,
+      "countries_testing": 160,
+      "specimens_tested": 606187,
+      "h5_detections": 0
+    },
+    "2019-03": {
+      "provisional": false,
+      "countries_testing": 156,
+      "specimens_tested": 485135,
+      "h5_detections": 1,
+      "h5_countries": "NPL"
+    },
+    "2019-04": {
+      "provisional": false,
+      "countries_testing": 159,
+      "specimens_tested": 378537,
+      "h5_detections": 0
+    },
+    "2019-05": {
+      "provisional": false,
+      "countries_testing": 142,
+      "specimens_tested": 219284,
+      "h5_detections": 0
+    },
+    "2019-06": {
+      "provisional": false,
+      "countries_testing": 124,
+      "specimens_tested": 186268,
+      "h5_detections": 0
+    },
+    "2019-07": {
+      "provisional": false,
+      "countries_testing": 124,
+      "specimens_tested": 208145,
+      "h5_detections": 0
+    },
+    "2019-08": {
+      "provisional": false,
+      "countries_testing": 123,
+      "specimens_tested": 153538,
+      "h5_detections": 0
+    },
+    "2019-09": {
+      "provisional": false,
+      "countries_testing": 142,
+      "specimens_tested": 224098,
+      "h5_detections": 0
+    },
+    "2019-10": {
+      "provisional": false,
+      "countries_testing": 148,
+      "specimens_tested": 280212,
+      "h5_detections": 0
+    },
+    "2019-11": {
+      "provisional": false,
+      "countries_testing": 149,
+      "specimens_tested": 353229,
+      "h5_detections": 0
+    },
+    "2019-12": {
+      "provisional": false,
+      "countries_testing": 150,
+      "specimens_tested": 622897,
+      "h5_detections": 0
+    },
+    "2020-01": {
+      "provisional": false,
+      "countries_testing": 158,
+      "specimens_tested": 627084,
+      "h5_detections": 0
+    },
+    "2020-02": {
+      "provisional": false,
+      "countries_testing": 152,
+      "specimens_tested": 617351,
+      "h5_detections": 0
+    },
+    "2020-03": {
+      "provisional": false,
+      "countries_testing": 142,
+      "specimens_tested": 780380,
+      "h5_detections": 0
+    },
+    "2020-04": {
+      "provisional": false,
+      "countries_testing": 102,
+      "specimens_tested": 264009,
+      "h5_detections": 0
+    },
+    "2020-05": {
+      "provisional": false,
+      "countries_testing": 88,
+      "specimens_tested": 203018,
+      "h5_detections": 0
+    },
+    "2020-06": {
+      "provisional": false,
+      "countries_testing": 88,
+      "specimens_tested": 235783,
+      "h5_detections": 0
+    },
+    "2020-07": {
+      "provisional": false,
+      "countries_testing": 85,
+      "specimens_tested": 254740,
+      "h5_detections": 0
+    },
+    "2020-08": {
+      "provisional": false,
+      "countries_testing": 92,
+      "specimens_tested": 377110,
+      "h5_detections": 0
+    },
+    "2020-09": {
+      "provisional": false,
+      "countries_testing": 100,
+      "specimens_tested": 302233,
+      "h5_detections": 0
+    },
+    "2020-10": {
+      "provisional": false,
+      "countries_testing": 110,
+      "specimens_tested": 407185,
+      "h5_detections": 0
+    },
+    "2020-11": {
+      "provisional": false,
+      "countries_testing": 119,
+      "specimens_tested": 747268,
+      "h5_detections": 0
+    },
+    "2020-12": {
+      "provisional": false,
+      "countries_testing": 117,
+      "specimens_tested": 665140,
+      "h5_detections": 0
+    },
+    "2021-01": {
+      "provisional": false,
+      "countries_testing": 132,
+      "specimens_tested": 518269,
+      "h5_detections": 0
+    },
+    "2021-02": {
+      "provisional": false,
+      "countries_testing": 131,
+      "specimens_tested": 535214,
+      "h5_detections": 0
+    },
+    "2021-03": {
+      "provisional": false,
+      "countries_testing": 127,
+      "specimens_tested": 697923,
+      "h5_detections": 8,
+      "h5_countries": "IRQ"
+    },
+    "2021-04": {
+      "provisional": false,
+      "countries_testing": 125,
+      "specimens_tested": 545083,
+      "h5_detections": 0
+    },
+    "2021-05": {
+      "provisional": false,
+      "countries_testing": 123,
+      "specimens_tested": 544030,
+      "h5_detections": 0
+    },
+    "2021-06": {
+      "provisional": false,
+      "countries_testing": 112,
+      "specimens_tested": 367210,
+      "h5_detections": 0
+    },
+    "2021-07": {
+      "provisional": false,
+      "countries_testing": 110,
+      "specimens_tested": 373759,
+      "h5_detections": 5,
+      "h5_countries": "CHN"
+    },
+    "2021-08": {
+      "provisional": false,
+      "countries_testing": 112,
+      "specimens_tested": 695568,
+      "h5_detections": 2,
+      "h5_countries": "CHN"
+    },
+    "2021-09": {
+      "provisional": false,
+      "countries_testing": 114,
+      "specimens_tested": 665715,
+      "h5_detections": 0
+    },
+    "2021-10": {
+      "provisional": false,
+      "countries_testing": 135,
+      "specimens_tested": 942337,
+      "h5_detections": 0
+    },
+    "2021-11": {
+      "provisional": false,
+      "countries_testing": 138,
+      "specimens_tested": 1101977,
+      "h5_detections": 0
+    },
+    "2021-12": {
+      "provisional": false,
+      "countries_testing": 131,
+      "specimens_tested": 1201351,
+      "h5_detections": 0
+    },
+    "2022-01": {
+      "provisional": false,
+      "countries_testing": 144,
+      "specimens_tested": 1607651,
+      "h5_detections": 0
+    },
+    "2022-02": {
+      "provisional": false,
+      "countries_testing": 142,
+      "specimens_tested": 864091,
+      "h5_detections": 0
+    },
+    "2022-03": {
+      "provisional": false,
+      "countries_testing": 144,
+      "specimens_tested": 801994,
+      "h5_detections": 0
+    },
+    "2022-04": {
+      "provisional": false,
+      "countries_testing": 143,
+      "specimens_tested": 771746,
+      "h5_detections": 0
+    },
+    "2022-05": {
+      "provisional": false,
+      "countries_testing": 137,
+      "specimens_tested": 969253,
+      "h5_detections": 0
+    },
+    "2022-06": {
+      "provisional": false,
+      "countries_testing": 128,
+      "specimens_tested": 713762,
+      "h5_detections": 0
+    },
+    "2022-07": {
+      "provisional": false,
+      "countries_testing": 129,
+      "specimens_tested": 646440,
+      "h5_detections": 0
+    },
+    "2022-08": {
+      "provisional": false,
+      "countries_testing": 129,
+      "specimens_tested": 716019,
+      "h5_detections": 0
+    },
+    "2022-09": {
+      "provisional": false,
+      "countries_testing": 131,
+      "specimens_tested": 607126,
+      "h5_detections": 0
+    },
+    "2022-10": {
+      "provisional": false,
+      "countries_testing": 147,
+      "specimens_tested": 1110698,
+      "h5_detections": 0
+    },
+    "2022-11": {
+      "provisional": false,
+      "countries_testing": 145,
+      "specimens_tested": 1301931,
+      "h5_detections": 0
+    },
+    "2022-12": {
+      "provisional": false,
+      "countries_testing": 143,
+      "specimens_tested": 1442259,
+      "h5_detections": 0
+    },
+    "2023-01": {
+      "provisional": false,
+      "countries_testing": 160,
+      "specimens_tested": 1427203,
+      "h5_detections": 4,
+      "h5_countries": "RWA"
+    },
+    "2023-02": {
+      "provisional": false,
+      "countries_testing": 157,
+      "specimens_tested": 1046540,
+      "h5_detections": 2,
+      "h5_countries": "KHM"
+    },
+    "2023-03": {
+      "provisional": false,
+      "countries_testing": 161,
+      "specimens_tested": 1002413,
+      "h5_detections": 0
+    },
+    "2023-04": {
+      "provisional": false,
+      "countries_testing": 160,
+      "specimens_tested": 822170,
+      "h5_detections": 0
+    },
+    "2023-05": {
+      "provisional": false,
+      "countries_testing": 154,
+      "specimens_tested": 925437,
+      "h5_detections": 0
+    },
+    "2023-06": {
+      "provisional": false,
+      "countries_testing": 146,
+      "specimens_tested": 594334,
+      "h5_detections": 0
+    },
+    "2023-07": {
+      "provisional": false,
+      "countries_testing": 143,
+      "specimens_tested": 651262,
+      "h5_detections": 0
+    },
+    "2023-08": {
+      "provisional": false,
+      "countries_testing": 141,
+      "specimens_tested": 634187,
+      "h5_detections": 0
+    },
+    "2023-09": {
+      "provisional": false,
+      "countries_testing": 146,
+      "specimens_tested": 734104,
+      "h5_detections": 0
+    },
+    "2023-10": {
+      "provisional": false,
+      "countries_testing": 156,
+      "specimens_tested": 1126278,
+      "h5_detections": 1,
+      "h5_countries": "KHM"
+    },
+    "2023-11": {
+      "provisional": false,
+      "countries_testing": 152,
+      "specimens_tested": 1162534,
+      "h5_detections": 3,
+      "h5_countries": "KHM"
+    },
+    "2023-12": {
+      "provisional": false,
+      "countries_testing": 149,
+      "specimens_tested": 1430380,
+      "h5_detections": 0
+    },
+    "2024-01": {
+      "provisional": false,
+      "countries_testing": 158,
+      "specimens_tested": 1747807,
+      "h5_detections": 3,
+      "h5_countries": "KHM"
+    },
+    "2024-02": {
+      "provisional": false,
+      "countries_testing": 157,
+      "specimens_tested": 1271370,
+      "h5_detections": 3,
+      "h5_countries": "KHM"
+    },
+    "2024-03": {
+      "provisional": false,
+      "countries_testing": 155,
+      "specimens_tested": 1103158,
+      "h5_detections": 0
+    },
+    "2024-04": {
+      "provisional": false,
+      "countries_testing": 155,
+      "specimens_tested": 1120035,
+      "h5_detections": 0
+    },
+    "2024-05": {
+      "provisional": false,
+      "countries_testing": 152,
+      "specimens_tested": 772974,
+      "h5_detections": 1,
+      "h5_countries": "USA"
+    },
+    "2024-06": {
+      "provisional": false,
+      "countries_testing": 146,
+      "specimens_tested": 699592,
+      "h5_detections": 0
+    },
+    "2024-07": {
+      "provisional": false,
+      "countries_testing": 149,
+      "specimens_tested": 827384,
+      "h5_detections": 13,
+      "h5_countries": "KHM,USA"
+    },
+    "2024-08": {
+      "provisional": false,
+      "countries_testing": 147,
+      "specimens_tested": 691155,
+      "h5_detections": 2,
+      "h5_countries": "KHM,USA"
+    },
+    "2024-09": {
+      "provisional": false,
+      "countries_testing": 156,
+      "specimens_tested": 974928,
+      "h5_detections": 4,
+      "h5_countries": "USA"
+    },
+    "2024-10": {
+      "provisional": false,
+      "countries_testing": 153,
+      "specimens_tested": 935156,
+      "h5_detections": 43,
+      "h5_countries": "USA"
+    },
+    "2024-11": {
+      "provisional": false,
+      "countries_testing": 155,
+      "specimens_tested": 1014265,
+      "h5_detections": 21,
+      "h5_countries": "USA,VNM"
+    },
+    "2024-12": {
+      "provisional": false,
+      "countries_testing": 160,
+      "specimens_tested": 1574893,
+      "h5_detections": 9,
+      "h5_countries": "USA"
+    },
+    "2025-01": {
+      "provisional": false,
+      "countries_testing": 162,
+      "specimens_tested": 1489036,
+      "h5_detections": 2,
+      "h5_countries": "BGD,USA"
+    },
+    "2025-02": {
+      "provisional": false,
+      "countries_testing": 160,
+      "specimens_tested": 1527959,
+      "h5_detections": 3,
+      "h5_countries": "KHM,USA"
+    },
+    "2025-03": {
+      "provisional": false,
+      "countries_testing": 159,
+      "specimens_tested": 1461230,
+      "h5_detections": 0
+    },
+    "2025-04": {
+      "provisional": false,
+      "countries_testing": 157,
+      "specimens_tested": 906103,
+      "h5_detections": 2,
+      "h5_countries": "BGD,VNM"
+    },
+    "2025-05": {
+      "provisional": false,
+      "countries_testing": 155,
+      "specimens_tested": 790318,
+      "h5_detections": 1,
+      "h5_countries": "BGD"
+    },
+    "2025-06": {
+      "provisional": false,
+      "countries_testing": 153,
+      "specimens_tested": 830754,
+      "h5_detections": 2,
+      "h5_countries": "KHM"
+    },
+    "2025-07": {
+      "provisional": false,
+      "countries_testing": 152,
+      "specimens_tested": 586548,
+      "h5_detections": 0
+    },
+    "2025-08": {
+      "provisional": false,
+      "countries_testing": 147,
+      "specimens_tested": 614341,
+      "h5_detections": 1,
+      "h5_countries": "BGD"
+    },
+    "2025-09": {
+      "provisional": false,
+      "countries_testing": 155,
+      "specimens_tested": 929444,
+      "h5_detections": 0
+    },
+    "2025-10": {
+      "provisional": false,
+      "countries_testing": 157,
+      "specimens_tested": 894131,
+      "h5_detections": 0
+    },
+    "2025-11": {
+      "provisional": false,
+      "countries_testing": 153,
+      "specimens_tested": 972975,
+      "h5_detections": 3,
+      "h5_countries": "KHM,USA"
+    },
+    "2025-12": {
+      "provisional": false,
+      "countries_testing": 160,
+      "specimens_tested": 1630263,
+      "h5_detections": 0
+    },
+    "2026-01": {
+      "provisional": false,
+      "countries_testing": 159,
+      "specimens_tested": 1244768,
+      "h5_detections": 1,
+      "h5_countries": "BGD"
+    },
+    "2026-02": {
+      "provisional": false,
+      "countries_testing": 155,
+      "specimens_tested": 1144785,
+      "h5_detections": 1,
+      "h5_countries": "KHM"
+    },
+    "2026-03": {
+      "provisional": false,
+      "countries_testing": 157,
+      "specimens_tested": 1259019,
+      "h5_detections": 0
+    },
+    "2026-04": {
+      "provisional": false,
+      "countries_testing": 152,
+      "specimens_tested": 839896,
+      "h5_detections": 1,
+      "h5_countries": "KHM"
+    },
+    "2026-05": {
+      "provisional": false,
+      "countries_testing": 153,
+      "specimens_tested": 753731,
+      "h5_detections": 1,
+      "h5_countries": "BGD"
+    },
+    "2026-06": {
+      "provisional": false,
+      "countries_testing": 152,
+      "specimens_tested": 820418,
+      "h5_detections": 0
+    },
+    "2026-07": {
+      "provisional": false,
+      "countries_testing": 150,
+      "specimens_tested": 585748,
+      "h5_detections": 0
+    },
+    "2026-08": {
+      "provisional": false,
+      "countries_testing": 149,
+      "specimens_tested": 748728,
+      "h5_detections": 1,
+      "h5_countries": "BGD"
+    },
+    "2026-09": {
+      "provisional": true,
+      "countries_testing": 148,
+      "specimens_tested": 742566,
+      "h5_detections": 0
+    },
+    "2026-10": {
+      "provisional": true,
+      "countries_testing": 141,
+      "specimens_tested": 870599,
+      "h5_detections": 4,
+      "h5_countries": "USA"
+    },
+    "2026-11": {
+      "provisional": true,
+      "countries_testing": 102,
+      "specimens_tested": 188624,
+      "h5_detections": 0
+    }
+  }
+}

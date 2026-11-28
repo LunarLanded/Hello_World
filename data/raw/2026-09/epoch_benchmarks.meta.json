@@ -1,0 +1,10 @@
+{
+  "source_id": "epoch_benchmarks",
+  "url": "https://epoch.ai/data/benchmark_data.zip",
+  "status": 200,
+  "content_type": "application/zip",
+  "fetched_at": "2026-09-24T01:41:04+00:00",
+  "sha256": "0a8006d1d8760a134be6ea43746bb985884ae44363028cf02c7b565896797aa5",
+  "bytes": 2317134,
+  "handler_version": "1"
+}

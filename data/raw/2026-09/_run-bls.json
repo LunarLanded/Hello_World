@@ -1,0 +1,24 @@
+{
+  "month": "2026-09",
+  "ran_at": "2026-09-13T06:16:38+00:00",
+  "ok": {
+    "bls_labour": {
+      "dial": "ai_shock",
+      "observations": 638,
+      "sha256": "9c4100ec3aa093c2bcc23fbe94d4c8d1a3da8f1b78f6109cde6574793494df90",
+      "bytes": 55056,
+      "latest": {
+        "source_id": "bls_labour",
+        "dial": "ai_shock",
+        "metric": "quits_rate",
+        "value": 2.0,
+        "unit": "percent",
+        "as_of": "2016-01",
+        "notes": "JTS000000000000000QUR",
+        "provenance": {}
+      }
+    }
+  },
+  "failed": {},
+  "skipped": {}
+}

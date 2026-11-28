@@ -1,0 +1,127 @@
+# Can each source's data be republished if this repo goes public?
+#
+# Read by tools/check_publishable.py. Every source id that appears in
+# data/raw/ or as a `source_id` in data/history/series/ must be listed here,
+# so a new handler cannot add archived data without someone deciding whether
+# it may be redistributed.
+#
+# status:
+#   public_domain  US government work or similar; no conditions.
+#   open           open licence (CC BY, CC BY-SA, CC BY-NC-SA ...); republish
+#                  with the attribution the licence asks for.
+#   check          no clear licence found yet; a person must read the
+#                  source's terms before the repo goes public.
+#   restricted     the source's terms forbid redistribution; must not be in a
+#                  public repo, including its git history.
+#
+# checked: who confirmed the licence and when, or "unconfirmed" where the
+# entry is from memory or from the repo's own notes and should be re-read
+# against the source's current terms before publishing.
+#
+# `own` marks files this project writes itself (run logs, usage counters).
+
+sources:
+  # ---- restricted ----------------------------------------------------------
+  gta:
+    status: restricted
+    licence: GTA Licensed Data General Terms (28 Jul 2026) + API Terms (23 Jul 2026)
+    checked: 2026-09-24, method/v0.1/sources.yml trade_regime.licensing_check
+    note: >
+      Internal Use only. API Terms s4 forbid redistributing raw data; showing
+      scores built on it to third parties is Derived Use and needs GTA's
+      written grant. Covers data/raw/gta-history/, data/raw/*/gta.json and
+      the derived series trade_measures_monthly.json.
+    # Owner's decision 2026-11-28: this repo was restarted from a clean
+    # snapshot with no GTA data in it or in its history. GTA files live only
+    # on the machine that pulled them (.gitignore) and in the private
+    # archive of the old history, LunarLanded/Hello_World_Archive. Committing
+    # any GTA file fails tools/check_publishable.py.
+
+  # ---- public domain (US government) --------------------------------------
+  bls_labour:        {status: public_domain, licence: US government work, checked: unconfirmed}
+  census_btos:       {status: public_domain, licence: US government work, checked: unconfirmed}
+  gistemp:           {status: public_domain, licence: NASA data, US government work, checked: unconfirmed}
+  federal_register:  {status: public_domain, licence: US government work, checked: unconfirmed}
+  fr_presidential_docs: {status: public_domain, licence: US government work (Federal Register), checked: unconfirmed}
+  congress_impeach:  {status: public_domain, licence: US government work (Congress.gov), checked: unconfirmed}
+  congress_impeachment: {status: public_domain, licence: earlier name of congress_impeach, checked: unconfirmed}
+
+  # ---- open licences --------------------------------------------------------
+  courtlistener:
+    status: open
+    licence: Free Law Project; court opinions are public domain
+    checked: unconfirmed
+    note: Confirm Free Law Project's API terms allow republishing archived search responses.
+  cl_eo_opinions:
+    status: open
+    licence: derived from CourtListener (see courtlistener)
+    checked: unconfirmed
+  owid_co2:          {status: open, licence: CC BY 4.0 (Our World in Data), checked: unconfirmed}
+  owid_h5n1:         {status: open, licence: CC BY 4.0 (Our World in Data, data from WHO), checked: unconfirmed}
+  fas_warheads:
+    status: open
+    licence: CC BY 4.0 via Our World in Data
+    checked: unconfirmed
+    note: OWID says third-party data keeps its original terms; the original is FAS.
+  epoch_models:      {status: open, licence: CC BY 4.0 (Epoch AI), checked: unconfirmed}
+  epoch_benchmarks:  {status: open, licence: CC BY 4.0 (Epoch AI), checked: "per its README, method/v0.1/sources.yml"}
+  ucdp_ged:          {status: open, licence: CC BY 4.0 (UCDP), checked: unconfirmed}
+  ucdp_prio:         {status: open, licence: CC BY 4.0 (UCDP), checked: unconfirmed}
+  vdem:              {status: open, licence: CC BY-SA 4.0, checked: "stated in method/v0.1/sources.yml"}
+  aiid:              {status: open, licence: CC BY-SA 4.0 (license.txt in snapshot), checked: "method/v0.1/sources.yml"}
+  indeed_postings:   {status: open, licence: CC BY 4.0 (cite Indeed Hiring Lab), checked: "method/v0.1/sources.yml"}
+  anthropic_aei:     {status: open, licence: CC BY (Hugging Face Anthropic/EconomicIndex), checked: "method/v0.1/sources.yml"}
+  who_flunet:        {status: open, licence: WHO terms, typically CC BY-NC-SA 3.0 IGO (non-commercial), checked: unconfirmed}
+  who_gho:           {status: open, licence: WHO terms, typically CC BY-NC-SA 3.0 IGO (non-commercial), checked: unconfirmed}
+  who_spar:          {status: open, licence: WHO terms, typically CC BY-NC-SA 3.0 IGO (non-commercial), checked: unconfirmed}
+
+  # ---- needs a person to read the terms ------------------------------------
+  gpr:
+    status: open
+    licence: CC BY ("permission to use, distribute, and reproduce these in any medium, provided the source and authors are credited")
+    checked: 2026-11-28, matteoiacoviello.com/gpr.htm
+    note: Credit Caldara and Iacoviello (2022), "Measuring Geopolitical Risk", AER 112(4).
+  tpu:
+    status: open
+    licence: free use with attribution ("permission to use, distribute, and reproduce these in any medium, provided the source and authors are credited")
+    checked: 2026-11-28, matteoiacoviello.com/tpu.htm
+    note: Credit Caldara, Iacoviello, Molligo, Prestipino and Raffo, the paper and the website.
+  press_freedom:
+    status: open
+    licence: CC BY 4.0 ("All other original content is licensed under a Creative Commons 4.0 Attribution International License")
+    checked: 2026-11-28, pressfreedomtracker.us/about and /data
+    note: The statement covers the Tracker's "original content"; the incident database is not named separately.
+  pft_incidents:
+    status: open
+    licence: derived from press_freedom (CC BY 4.0)
+    checked: 2026-11-28
+  unsc_votes:
+    status: open
+    licence: CC BY-IGO (HDX dataset dppa-scvotes, license_id cc-by-igo)
+    checked: 2026-11-28, HDX package_show API
+  unsc_vetoes:
+    status: open
+    licence: CC BY-IGO (HDX dataset dppa-scvetoes, license_id cc-by-igo)
+    checked: 2026-11-28, HDX package_show API
+  wto_imports:
+    status: check
+    plan: "Owner, 2026-11-28: keep the data in and email WTO before going public."
+    licence: WTO copyright; no terms written for the Timeseries API
+    checked: 2026-11-28, wto.org/english/info_e/copyrights_permissions_e.htm
+    note: >
+      WTO material "can be reproduced for non-commercial purposes ... provided
+      attribution is given to the WTO and the WTO is informed". Informing the
+      WTO is a step a person has to take before this can be `open`.
+  wto_tariffs:
+    status: check
+    plan: "Owner, 2026-11-28: keep the data in and email WTO before going public."
+    licence: WTO copyright; tariff data comes from the IDB
+    checked: 2026-11-28, ttd.wto.org Terms of Use WTO Tariff and Trade Data
+    note: >
+      Redistributing mass-downloaded IDB data "through other databases or
+      online systems" needs the WTO Secretariat's prior approval
+      (idb@wto.org). Ask before publishing, or drop the raw files.
+
+  # ---- written by this project ---------------------------------------------
+  _run:       {status: own, licence: ingest run logs}
+  gta_usage:  {status: own, licence: "GTA records-per-day counter; timestamps and counts only"}

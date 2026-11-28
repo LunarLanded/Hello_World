@@ -1,0 +1,866 @@
+{
+  "source_id": "gpr",
+  "metric": "geopolitical_risk",
+  "unit": "GPR indices (1985-2019 = 100); nuclear_threat_share in %",
+  "dial": "nuclear",
+  "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls",
+  "sha256": "32e54b08df4cbc2954c3b89970008a7a3a2f2e94ed4184135908248e4d01cd83",
+  "fetched_at": "2026-11-19T08:40:29+00:00",
+  "points": 142,
+  "provisional_points": 0,
+  "provisional_note": null,
+  "series": {
+    "2015-01": {
+      "gpr": 111.99,
+      "gpr_threats": 83.5,
+      "gpr_acts": 153.34,
+      "nuclear_threat_share": 0.3226
+    },
+    "2015-02": {
+      "gpr": 111.92,
+      "gpr_threats": 118.23,
+      "gpr_acts": 107.79,
+      "nuclear_threat_share": 0.6297
+    },
+    "2015-03": {
+      "gpr": 104.24,
+      "gpr_threats": 117.49,
+      "gpr_acts": 83.63,
+      "nuclear_threat_share": 0.9849
+    },
+    "2015-04": {
+      "gpr": 102.19,
+      "gpr_threats": 110.19,
+      "gpr_acts": 95.09,
+      "nuclear_threat_share": 0.7811
+    },
+    "2015-05": {
+      "gpr": 76.26,
+      "gpr_threats": 77.67,
+      "gpr_acts": 72.86,
+      "nuclear_threat_share": 0.3481
+    },
+    "2015-06": {
+      "gpr": 85.91,
+      "gpr_threats": 81.07,
+      "gpr_acts": 88.79,
+      "nuclear_threat_share": 0.3762
+    },
+    "2015-07": {
+      "gpr": 106.81,
+      "gpr_threats": 120.84,
+      "gpr_acts": 86.17,
+      "nuclear_threat_share": 1.2622
+    },
+    "2015-08": {
+      "gpr": 82.48,
+      "gpr_threats": 85.34,
+      "gpr_acts": 74.03,
+      "nuclear_threat_share": 0.7703
+    },
+    "2015-09": {
+      "gpr": 98.77,
+      "gpr_threats": 115.89,
+      "gpr_acts": 79.35,
+      "nuclear_threat_share": 0.6229
+    },
+    "2015-10": {
+      "gpr": 91.93,
+      "gpr_threats": 79.73,
+      "gpr_acts": 108.51,
+      "nuclear_threat_share": 0.3412
+    },
+    "2015-11": {
+      "gpr": 150.72,
+      "gpr_threats": 113.04,
+      "gpr_acts": 213.99,
+      "nuclear_threat_share": 0.2103
+    },
+    "2015-12": {
+      "gpr": 148.24,
+      "gpr_threats": 115.22,
+      "gpr_acts": 204.63,
+      "nuclear_threat_share": 0.4092
+    },
+    "2016-01": {
+      "gpr": 118.21,
+      "gpr_threats": 124.24,
+      "gpr_acts": 109.53,
+      "nuclear_threat_share": 0.6223
+    },
+    "2016-02": {
+      "gpr": 103.75,
+      "gpr_threats": 91.32,
+      "gpr_acts": 117.58,
+      "nuclear_threat_share": 0.4591
+    },
+    "2016-03": {
+      "gpr": 109.72,
+      "gpr_threats": 98.03,
+      "gpr_acts": 127.77,
+      "nuclear_threat_share": 0.602
+    },
+    "2016-04": {
+      "gpr": 85.22,
+      "gpr_threats": 80.82,
+      "gpr_acts": 93.12,
+      "nuclear_threat_share": 0.675
+    },
+    "2016-05": {
+      "gpr": 88.33,
+      "gpr_threats": 84.46,
+      "gpr_acts": 93.64,
+      "nuclear_threat_share": 0.3148
+    },
+    "2016-06": {
+      "gpr": 90.17,
+      "gpr_threats": 80.51,
+      "gpr_acts": 100.86,
+      "nuclear_threat_share": 0.2601
+    },
+    "2016-07": {
+      "gpr": 114.61,
+      "gpr_threats": 97.1,
+      "gpr_acts": 145.15,
+      "nuclear_threat_share": 0.3904
+    },
+    "2016-08": {
+      "gpr": 98.74,
+      "gpr_threats": 82.44,
+      "gpr_acts": 121.45,
+      "nuclear_threat_share": 0.3871
+    },
+    "2016-09": {
+      "gpr": 104.55,
+      "gpr_threats": 95.49,
+      "gpr_acts": 121.15,
+      "nuclear_threat_share": 0.7633
+    },
+    "2016-10": {
+      "gpr": 85.75,
+      "gpr_threats": 79.65,
+      "gpr_acts": 100.31,
+      "nuclear_threat_share": 0.2302
+    },
+    "2016-11": {
+      "gpr": 82.92,
+      "gpr_threats": 81.23,
+      "gpr_acts": 83.98,
+      "nuclear_threat_share": 0.401
+    },
+    "2016-12": {
+      "gpr": 102.18,
+      "gpr_threats": 93.94,
+      "gpr_acts": 113.98,
+      "nuclear_threat_share": 0.4555
+    },
+    "2017-01": {
+      "gpr": 105.2,
+      "gpr_threats": 108.28,
+      "gpr_acts": 103.17,
+      "nuclear_threat_share": 0.4026
+    },
+    "2017-02": {
+      "gpr": 114.21,
+      "gpr_threats": 125.66,
+      "gpr_acts": 97.15,
+      "nuclear_threat_share": 0.7125
+    },
+    "2017-03": {
+      "gpr": 96.64,
+      "gpr_threats": 95.84,
+      "gpr_acts": 95.67,
+      "nuclear_threat_share": 0.5886
+    },
+    "2017-04": {
+      "gpr": 119.46,
+      "gpr_threats": 127.45,
+      "gpr_acts": 108.07,
+      "nuclear_threat_share": 0.8226
+    },
+    "2017-05": {
+      "gpr": 102.58,
+      "gpr_threats": 102.35,
+      "gpr_acts": 99.7,
+      "nuclear_threat_share": 0.5312
+    },
+    "2017-06": {
+      "gpr": 126.79,
+      "gpr_threats": 113.17,
+      "gpr_acts": 146.67,
+      "nuclear_threat_share": 0.4162
+    },
+    "2017-07": {
+      "gpr": 102.81,
+      "gpr_threats": 125.6,
+      "gpr_acts": 71.96,
+      "nuclear_threat_share": 0.9015
+    },
+    "2017-08": {
+      "gpr": 138.53,
+      "gpr_threats": 160.02,
+      "gpr_acts": 108.44,
+      "nuclear_threat_share": 1.3634
+    },
+    "2017-09": {
+      "gpr": 115.53,
+      "gpr_threats": 142.14,
+      "gpr_acts": 84.1,
+      "nuclear_threat_share": 1.5357
+    },
+    "2017-10": {
+      "gpr": 91.46,
+      "gpr_threats": 109.23,
+      "gpr_acts": 69.16,
+      "nuclear_threat_share": 0.8396
+    },
+    "2017-11": {
+      "gpr": 92.6,
+      "gpr_threats": 103.94,
+      "gpr_acts": 80.12,
+      "nuclear_threat_share": 0.5998
+    },
+    "2017-12": {
+      "gpr": 82.72,
+      "gpr_threats": 95.91,
+      "gpr_acts": 62.66,
+      "nuclear_threat_share": 0.6247
+    },
+    "2018-01": {
+      "gpr": 92.43,
+      "gpr_threats": 107.64,
+      "gpr_acts": 75.67,
+      "nuclear_threat_share": 0.6781
+    },
+    "2018-02": {
+      "gpr": 64.49,
+      "gpr_threats": 74.68,
+      "gpr_acts": 52.0,
+      "nuclear_threat_share": 0.2759
+    },
+    "2018-03": {
+      "gpr": 111.96,
+      "gpr_threats": 146.93,
+      "gpr_acts": 64.56,
+      "nuclear_threat_share": 0.7629
+    },
+    "2018-04": {
+      "gpr": 123.26,
+      "gpr_threats": 146.4,
+      "gpr_acts": 94.31,
+      "nuclear_threat_share": 0.5483
+    },
+    "2018-05": {
+      "gpr": 125.67,
+      "gpr_threats": 172.22,
+      "gpr_acts": 63.22,
+      "nuclear_threat_share": 1.2541
+    },
+    "2018-06": {
+      "gpr": 103.97,
+      "gpr_threats": 137.02,
+      "gpr_acts": 56.64,
+      "nuclear_threat_share": 0.7675
+    },
+    "2018-07": {
+      "gpr": 110.03,
+      "gpr_threats": 129.1,
+      "gpr_acts": 84.41,
+      "nuclear_threat_share": 0.6698
+    },
+    "2018-08": {
+      "gpr": 112.74,
+      "gpr_threats": 145.11,
+      "gpr_acts": 68.58,
+      "nuclear_threat_share": 0.5581
+    },
+    "2018-09": {
+      "gpr": 75.05,
+      "gpr_threats": 88.62,
+      "gpr_acts": 51.16,
+      "nuclear_threat_share": 0.3355
+    },
+    "2018-10": {
+      "gpr": 92.02,
+      "gpr_threats": 115.21,
+      "gpr_acts": 61.15,
+      "nuclear_threat_share": 0.3566
+    },
+    "2018-11": {
+      "gpr": 80.41,
+      "gpr_threats": 105.17,
+      "gpr_acts": 47.4,
+      "nuclear_threat_share": 0.3051
+    },
+    "2018-12": {
+      "gpr": 90.61,
+      "gpr_threats": 106.06,
+      "gpr_acts": 66.24,
+      "nuclear_threat_share": 0.309
+    },
+    "2019-01": {
+      "gpr": 87.42,
+      "gpr_threats": 112.98,
+      "gpr_acts": 55.73,
+      "nuclear_threat_share": 0.4731
+    },
+    "2019-02": {
+      "gpr": 96.8,
+      "gpr_threats": 127.86,
+      "gpr_acts": 57.51,
+      "nuclear_threat_share": 0.7529
+    },
+    "2019-03": {
+      "gpr": 82.33,
+      "gpr_threats": 90.79,
+      "gpr_acts": 66.64,
+      "nuclear_threat_share": 0.3758
+    },
+    "2019-04": {
+      "gpr": 79.25,
+      "gpr_threats": 95.46,
+      "gpr_acts": 57.52,
+      "nuclear_threat_share": 0.169
+    },
+    "2019-05": {
+      "gpr": 106.47,
+      "gpr_threats": 134.97,
+      "gpr_acts": 64.66,
+      "nuclear_threat_share": 0.4775
+    },
+    "2019-06": {
+      "gpr": 106.59,
+      "gpr_threats": 142.65,
+      "gpr_acts": 53.42,
+      "nuclear_threat_share": 0.74
+    },
+    "2019-07": {
+      "gpr": 93.52,
+      "gpr_threats": 126.93,
+      "gpr_acts": 47.42,
+      "nuclear_threat_share": 0.7418
+    },
+    "2019-08": {
+      "gpr": 103.4,
+      "gpr_threats": 124.73,
+      "gpr_acts": 70.1,
+      "nuclear_threat_share": 0.6605
+    },
+    "2019-09": {
+      "gpr": 90.37,
+      "gpr_threats": 110.87,
+      "gpr_acts": 67.81,
+      "nuclear_threat_share": 0.3358
+    },
+    "2019-10": {
+      "gpr": 97.84,
+      "gpr_threats": 121.31,
+      "gpr_acts": 69.97,
+      "nuclear_threat_share": 0.2155
+    },
+    "2019-11": {
+      "gpr": 73.08,
+      "gpr_threats": 84.59,
+      "gpr_acts": 53.03,
+      "nuclear_threat_share": 0.2757
+    },
+    "2019-12": {
+      "gpr": 74.28,
+      "gpr_threats": 80.11,
+      "gpr_acts": 63.33,
+      "nuclear_threat_share": 0.3337
+    },
+    "2020-01": {
+      "gpr": 138.42,
+      "gpr_threats": 190.84,
+      "gpr_acts": 81.65,
+      "nuclear_threat_share": 0.5027
+    },
+    "2020-02": {
+      "gpr": 75.96,
+      "gpr_threats": 87.16,
+      "gpr_acts": 56.69,
+      "nuclear_threat_share": 0.1479
+    },
+    "2020-03": {
+      "gpr": 81.54,
+      "gpr_threats": 97.09,
+      "gpr_acts": 62.9,
+      "nuclear_threat_share": 0.2108
+    },
+    "2020-04": {
+      "gpr": 69.34,
+      "gpr_threats": 81.76,
+      "gpr_acts": 47.59,
+      "nuclear_threat_share": 0.1362
+    },
+    "2020-05": {
+      "gpr": 68.51,
+      "gpr_threats": 83.36,
+      "gpr_acts": 42.3,
+      "nuclear_threat_share": 0.2892
+    },
+    "2020-06": {
+      "gpr": 71.23,
+      "gpr_threats": 85.87,
+      "gpr_acts": 49.76,
+      "nuclear_threat_share": 0.1835
+    },
+    "2020-07": {
+      "gpr": 66.47,
+      "gpr_threats": 88.74,
+      "gpr_acts": 36.25,
+      "nuclear_threat_share": 0.1625
+    },
+    "2020-08": {
+      "gpr": 65.47,
+      "gpr_threats": 90.01,
+      "gpr_acts": 28.45,
+      "nuclear_threat_share": 0.1714
+    },
+    "2020-09": {
+      "gpr": 80.38,
+      "gpr_threats": 101.26,
+      "gpr_acts": 49.52,
+      "nuclear_threat_share": 0.1044
+    },
+    "2020-10": {
+      "gpr": 76.08,
+      "gpr_threats": 97.65,
+      "gpr_acts": 42.68,
+      "nuclear_threat_share": 0.141
+    },
+    "2020-11": {
+      "gpr": 70.07,
+      "gpr_threats": 79.04,
+      "gpr_acts": 62.31,
+      "nuclear_threat_share": 0.2536
+    },
+    "2020-12": {
+      "gpr": 64.07,
+      "gpr_threats": 86.82,
+      "gpr_acts": 31.74,
+      "nuclear_threat_share": 0.2784
+    },
+    "2021-01": {
+      "gpr": 77.42,
+      "gpr_threats": 98.48,
+      "gpr_acts": 48.29,
+      "nuclear_threat_share": 0.3873
+    },
+    "2021-02": {
+      "gpr": 73.96,
+      "gpr_threats": 94.48,
+      "gpr_acts": 46.33,
+      "nuclear_threat_share": 0.2277
+    },
+    "2021-03": {
+      "gpr": 78.62,
+      "gpr_threats": 100.85,
+      "gpr_acts": 49.42,
+      "nuclear_threat_share": 0.2968
+    },
+    "2021-04": {
+      "gpr": 88.17,
+      "gpr_threats": 109.59,
+      "gpr_acts": 67.87,
+      "nuclear_threat_share": 0.3836
+    },
+    "2021-05": {
+      "gpr": 93.01,
+      "gpr_threats": 120.78,
+      "gpr_acts": 52.63,
+      "nuclear_threat_share": 0.2523
+    },
+    "2021-06": {
+      "gpr": 74.13,
+      "gpr_threats": 92.55,
+      "gpr_acts": 46.35,
+      "nuclear_threat_share": 0.2365
+    },
+    "2021-07": {
+      "gpr": 58.42,
+      "gpr_threats": 64.04,
+      "gpr_acts": 50.72,
+      "nuclear_threat_share": 0.0769
+    },
+    "2021-08": {
+      "gpr": 89.49,
+      "gpr_threats": 103.2,
+      "gpr_acts": 76.48,
+      "nuclear_threat_share": 0.188
+    },
+    "2021-09": {
+      "gpr": 80.7,
+      "gpr_threats": 92.05,
+      "gpr_acts": 67.94,
+      "nuclear_threat_share": 0.295
+    },
+    "2021-10": {
+      "gpr": 79.03,
+      "gpr_threats": 93.81,
+      "gpr_acts": 61.15,
+      "nuclear_threat_share": 0.3265
+    },
+    "2021-11": {
+      "gpr": 86.57,
+      "gpr_threats": 121.5,
+      "gpr_acts": 39.74,
+      "nuclear_threat_share": 0.2599
+    },
+    "2021-12": {
+      "gpr": 105.35,
+      "gpr_threats": 155.31,
+      "gpr_acts": 47.65,
+      "nuclear_threat_share": 0.3047
+    },
+    "2022-01": {
+      "gpr": 138.67,
+      "gpr_threats": 199.49,
+      "gpr_acts": 63.25,
+      "nuclear_threat_share": 0.4018
+    },
+    "2022-02": {
+      "gpr": 216.16,
+      "gpr_threats": 320.61,
+      "gpr_acts": 105.22,
+      "nuclear_threat_share": 0.4758
+    },
+    "2022-03": {
+      "gpr": 318.95,
+      "gpr_threats": 403.71,
+      "gpr_acts": 250.96,
+      "nuclear_threat_share": 1.0414
+    },
+    "2022-04": {
+      "gpr": 191.14,
+      "gpr_threats": 221.91,
+      "gpr_acts": 184.42,
+      "nuclear_threat_share": 0.5617
+    },
+    "2022-05": {
+      "gpr": 142.26,
+      "gpr_threats": 166.42,
+      "gpr_acts": 140.14,
+      "nuclear_threat_share": 0.5939
+    },
+    "2022-06": {
+      "gpr": 130.71,
+      "gpr_threats": 160.73,
+      "gpr_acts": 114.81,
+      "nuclear_threat_share": 0.3858
+    },
+    "2022-07": {
+      "gpr": 117.18,
+      "gpr_threats": 141.24,
+      "gpr_acts": 97.84,
+      "nuclear_threat_share": 0.2506
+    },
+    "2022-08": {
+      "gpr": 132.86,
+      "gpr_threats": 159.38,
+      "gpr_acts": 111.16,
+      "nuclear_threat_share": 0.5583
+    },
+    "2022-09": {
+      "gpr": 131.99,
+      "gpr_threats": 170.31,
+      "gpr_acts": 108.63,
+      "nuclear_threat_share": 1.0423
+    },
+    "2022-10": {
+      "gpr": 143.16,
+      "gpr_threats": 185.28,
+      "gpr_acts": 112.68,
+      "nuclear_threat_share": 1.214
+    },
+    "2022-11": {
+      "gpr": 116.72,
+      "gpr_threats": 143.05,
+      "gpr_acts": 98.68,
+      "nuclear_threat_share": 0.8634
+    },
+    "2022-12": {
+      "gpr": 111.2,
+      "gpr_threats": 119.14,
+      "gpr_acts": 109.77,
+      "nuclear_threat_share": 0.4812
+    },
+    "2023-01": {
+      "gpr": 104.27,
+      "gpr_threats": 113.02,
+      "gpr_acts": 94.63,
+      "nuclear_threat_share": 0.251
+    },
+    "2023-02": {
+      "gpr": 120.99,
+      "gpr_threats": 147.05,
+      "gpr_acts": 103.03,
+      "nuclear_threat_share": 0.5169
+    },
+    "2023-03": {
+      "gpr": 105.38,
+      "gpr_threats": 125.09,
+      "gpr_acts": 86.75,
+      "nuclear_threat_share": 0.3991
+    },
+    "2023-04": {
+      "gpr": 106.81,
+      "gpr_threats": 118.17,
+      "gpr_acts": 93.25,
+      "nuclear_threat_share": 0.4172
+    },
+    "2023-05": {
+      "gpr": 108.47,
+      "gpr_threats": 122.47,
+      "gpr_acts": 92.76,
+      "nuclear_threat_share": 0.3593
+    },
+    "2023-06": {
+      "gpr": 110.53,
+      "gpr_threats": 129.41,
+      "gpr_acts": 95.28,
+      "nuclear_threat_share": 0.6122
+    },
+    "2023-07": {
+      "gpr": 107.45,
+      "gpr_threats": 123.81,
+      "gpr_acts": 91.77,
+      "nuclear_threat_share": 0.3727
+    },
+    "2023-08": {
+      "gpr": 101.14,
+      "gpr_threats": 117.61,
+      "gpr_acts": 83.61,
+      "nuclear_threat_share": 0.2567
+    },
+    "2023-09": {
+      "gpr": 98.63,
+      "gpr_threats": 125.65,
+      "gpr_acts": 68.47,
+      "nuclear_threat_share": 0.0928
+    },
+    "2023-10": {
+      "gpr": 197.89,
+      "gpr_threats": 205.04,
+      "gpr_acts": 221.8,
+      "nuclear_threat_share": 0.3192
+    },
+    "2023-11": {
+      "gpr": 156.7,
+      "gpr_threats": 143.49,
+      "gpr_acts": 189.55,
+      "nuclear_threat_share": 0.3834
+    },
+    "2023-12": {
+      "gpr": 142.28,
+      "gpr_threats": 136.18,
+      "gpr_acts": 173.96,
+      "nuclear_threat_share": 0.2287
+    },
+    "2024-01": {
+      "gpr": 160.37,
+      "gpr_threats": 140.84,
+      "gpr_acts": 208.47,
+      "nuclear_threat_share": 0.2985
+    },
+    "2024-02": {
+      "gpr": 146.6,
+      "gpr_threats": 140.24,
+      "gpr_acts": 171.18,
+      "nuclear_threat_share": 0.2919
+    },
+    "2024-03": {
+      "gpr": 133.21,
+      "gpr_threats": 121.54,
+      "gpr_acts": 151.81,
+      "nuclear_threat_share": 0.2836
+    },
+    "2024-04": {
+      "gpr": 163.95,
+      "gpr_threats": 170.7,
+      "gpr_acts": 165.99,
+      "nuclear_threat_share": 0.1663
+    },
+    "2024-05": {
+      "gpr": 130.52,
+      "gpr_threats": 131.45,
+      "gpr_acts": 133.15,
+      "nuclear_threat_share": 0.4289
+    },
+    "2024-06": {
+      "gpr": 113.09,
+      "gpr_threats": 125.71,
+      "gpr_acts": 109.74,
+      "nuclear_threat_share": 0.3996
+    },
+    "2024-07": {
+      "gpr": 92.39,
+      "gpr_threats": 95.16,
+      "gpr_acts": 95.11,
+      "nuclear_threat_share": 0.2524
+    },
+    "2024-08": {
+      "gpr": 140.98,
+      "gpr_threats": 124.8,
+      "gpr_acts": 165.18,
+      "nuclear_threat_share": 0.148
+    },
+    "2024-09": {
+      "gpr": 130.36,
+      "gpr_threats": 134.04,
+      "gpr_acts": 135.55,
+      "nuclear_threat_share": 0.5477
+    },
+    "2024-10": {
+      "gpr": 130.69,
+      "gpr_threats": 128.41,
+      "gpr_acts": 142.82,
+      "nuclear_threat_share": 0.5653
+    },
+    "2024-11": {
+      "gpr": 128.9,
+      "gpr_threats": 139.15,
+      "gpr_acts": 127.43,
+      "nuclear_threat_share": 0.7048
+    },
+    "2024-12": {
+      "gpr": 142.37,
+      "gpr_threats": 128.26,
+      "gpr_acts": 164.81,
+      "nuclear_threat_share": 0.3114
+    },
+    "2025-01": {
+      "gpr": 113.23,
+      "gpr_threats": 117.09,
+      "gpr_acts": 109.5,
+      "nuclear_threat_share": 0.1304
+    },
+    "2025-02": {
+      "gpr": 136.98,
+      "gpr_threats": 138.77,
+      "gpr_acts": 140.79,
+      "nuclear_threat_share": 0.2809
+    },
+    "2025-03": {
+      "gpr": 175.9,
+      "gpr_threats": 195.68,
+      "gpr_acts": 159.82,
+      "nuclear_threat_share": 0.3595
+    },
+    "2025-04": {
+      "gpr": 141.18,
+      "gpr_threats": 159.27,
+      "gpr_acts": 132.47,
+      "nuclear_threat_share": 0.4633
+    },
+    "2025-05": {
+      "gpr": 167.01,
+      "gpr_threats": 205.81,
+      "gpr_acts": 148.81,
+      "nuclear_threat_share": 0.5261
+    },
+    "2025-06": {
+      "gpr": 222.54,
+      "gpr_threats": 288.11,
+      "gpr_acts": 183.7,
+      "nuclear_threat_share": 2.0146
+    },
+    "2025-07": {
+      "gpr": 132.62,
+      "gpr_threats": 154.11,
+      "gpr_acts": 118.54,
+      "nuclear_threat_share": 0.4789
+    },
+    "2025-08": {
+      "gpr": 138.99,
+      "gpr_threats": 160.42,
+      "gpr_acts": 121.73,
+      "nuclear_threat_share": 0.4192
+    },
+    "2025-09": {
+      "gpr": 126.74,
+      "gpr_threats": 142.89,
+      "gpr_acts": 115.22,
+      "nuclear_threat_share": 0.3333
+    },
+    "2025-10": {
+      "gpr": 154.52,
+      "gpr_threats": 168.01,
+      "gpr_acts": 151.56,
+      "nuclear_threat_share": 0.2924
+    },
+    "2025-11": {
+      "gpr": 104.57,
+      "gpr_threats": 118.36,
+      "gpr_acts": 89.13,
+      "nuclear_threat_share": 0.2462
+    },
+    "2025-12": {
+      "gpr": 132.49,
+      "gpr_threats": 146.36,
+      "gpr_acts": 123.53,
+      "nuclear_threat_share": 0.1993
+    },
+    "2026-01": {
+      "gpr": 168.2,
+      "gpr_threats": 219.47,
+      "gpr_acts": 100.22,
+      "nuclear_threat_share": 0.4543
+    },
+    "2026-02": {
+      "gpr": 121.62,
+      "gpr_threats": 158.2,
+      "gpr_acts": 83.0,
+      "nuclear_threat_share": 0.8696
+    },
+    "2026-03": {
+      "gpr": 330.18,
+      "gpr_threats": 319.2,
+      "gpr_acts": 450.36,
+      "nuclear_threat_share": 0.9786
+    },
+    "2026-04": {
+      "gpr": 253.41,
+      "gpr_threats": 272.75,
+      "gpr_acts": 310.52,
+      "nuclear_threat_share": 1.1419
+    },
+    "2026-05": {
+      "gpr": 203.78,
+      "gpr_threats": 234.51,
+      "gpr_acts": 213.58,
+      "nuclear_threat_share": 1.2336
+    },
+    "2026-06": {
+      "gpr": 178.0,
+      "gpr_threats": 212.19,
+      "gpr_acts": 184.13,
+      "nuclear_threat_share": 1.4225
+    },
+    "2026-07": {
+      "gpr": 168.69,
+      "gpr_threats": 192.28,
+      "gpr_acts": 181.62,
+      "nuclear_threat_share": 0.685
+    },
+    "2026-08": {
+      "gpr": 125.75,
+      "gpr_threats": 139.01,
+      "gpr_acts": 127.29,
+      "nuclear_threat_share": 0.4245
+    },
+    "2026-09": {
+      "gpr": 155.94,
+      "gpr_threats": 181.26,
+      "gpr_acts": 154.39,
+      "nuclear_threat_share": 0.5104
+    },
+    "2026-10": {
+      "gpr": 150.52,
+      "gpr_threats": 156.84,
+      "gpr_acts": 167.57,
+      "nuclear_threat_share": 0.4921
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source_id": "federal_register",
+  "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1&conditions%5Btype%5D%5B%5D=PRESDOCU",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "fetched_at": "2026-11-19T08:31:07+00:00",
+  "sha256": "bfacd36d9f86028c52d0a42903cccd00788e8f724200a64421c4926e2cdb5140",
+  "bytes": 1195,
+  "handler_version": "1"
+}
