@@ -1896,6 +1896,13 @@ def _anthropic_aei(f: Fetched) -> list[Observation]:
 # incident ids above 1,509, so most of 2026 is unlabelled); `labelled` is
 # carried so a reader can see coverage rather than mistake it for a fall.
 #
+# THE LABELS ARE MOSTLY MACHINE-MADE. The 2026-12-07 snapshot added "Prompt
+# Version", "Revision" and "Human Corrected": MIT's labels are produced by a
+# language-model prompt (aiid.v2, v2.1, v2.2) and only 1 of 1,865 had been
+# corrected by a person. All published labels are kept (decided 2026-12-15);
+# `mit_human_corrected` and `mit_prompt_version` ride along in the extract so
+# the counts can be re-run on corrected labels alone if that ever matters.
+#
 # THE COUNTS MEASURE THE CATALOGUE AS MUCH AS THE WORLD. The database opened in
 # 2020 and filled its past in afterwards: incidents dated 2016 entered a median
 # 3.4 years late, incidents dated 2025 a median 17 days. And the number entered
@@ -1906,8 +1913,13 @@ AIID_PAGE = "https://incidentdatabase.ai/research/snapshots/"
 AIID_LINK = re.compile(r"https://[\w.-]+/backup-(\d{14})\.tar\.bz2")
 AIID_MEMBERS = {"incidents.csv", "classifications_MIT.csv", "reports.csv", "license.txt"}
 AIID_INCIDENT_COLUMNS = {"incident_id", "date", "reports", "title", "description"}
+# The columns read. Checked as a subset, not an exact header: on 2026-12-07
+# the file gained "Additional Subdomains", "Prompt Version", "Revision" and
+# "Human Corrected", and an exact match stopped the run. The full header is
+# kept in the extract (`mit_header`) so the next change is visible.
 AIID_MIT_COLUMNS = ["Namespace", "Incident ID", "Published", "Risk Domain",
-                    "Risk Subdomain", "Entity", "Timing", "Intent"]
+                    "Risk Subdomain", "Entity", "Timing", "Intent",
+                    "Prompt Version", "Human Corrected"]
 AIID_MAX_AGE_DAYS = 21   # snapshots are weekly
 # synthetic_media_election_incidents: a word rule fixed before any count was
 # made, kept outside the code so it can be argued with. See that file.
@@ -2007,10 +2019,19 @@ def aiid_snapshot(source_id: str) -> Fetched:
     for r in reports:
         entered[r["report_number"]] = r["date_submitted"][:10]
 
-    mit = list(csv.DictReader(io.StringIO(got["classifications_MIT.csv"].decode("utf-8"))))
-    if not mit or list(mit[0]) != AIID_MIT_COLUMNS:
-        raise SourceError(f"classifications_MIT.csv header changed: {list(mit[0]) if mit else '(empty)'}")
+    mit_reader = csv.DictReader(io.StringIO(got["classifications_MIT.csv"].decode("utf-8")))
+    mit_header = list(mit_reader.fieldnames or [])
+    mit = list(mit_reader)
+    if not mit or not set(AIID_MIT_COLUMNS) <= set(mit_header):
+        raise SourceError(f"classifications_MIT.csv header changed: missing "
+                          f"{sorted(set(AIID_MIT_COLUMNS) - set(mit_header))} in {mit_header}")
+    # Every published label is kept, machine-made or not; `mit_human_corrected`
+    # says which ones a person corrected, so a reader can filter later.
     labels = {r["Incident ID"]: r for r in mit if r["Published"] == "True"}
+    corrected = {"True": True, "False": False}
+    for i, r in labels.items():
+        if r["Human Corrected"] not in corrected and r["Human Corrected"] != "":
+            raise SourceError(f"incident {i}: Human Corrected is {r['Human Corrected']!r}")
 
     incidents = csv.DictReader(io.StringIO(got["incidents.csv"].decode("utf-8")))
     if not AIID_INCIDENT_COLUMNS <= set(incidents.fieldnames or []):
@@ -2025,7 +2046,8 @@ def aiid_snapshot(source_id: str) -> Fetched:
         lab = labels.get(r["incident_id"], {})
         rows.append([int(r["incident_id"]), r["date"], dates[0] if dates else None,
                      lab.get("Entity"), lab.get("Intent"), lab.get("Timing"),
-                     lab.get("Risk Subdomain"), r.get("title", ""), r.get("description", "")])
+                     lab.get("Risk Subdomain"), r.get("title", ""), r.get("description", ""),
+                     corrected.get(lab.get("Human Corrected")), lab.get("Prompt Version") or None])
     body = json.dumps({
         "_assembled_by": "tools/ingest.py",
         "_note": ("EXTRACT, NOT RAW: one row per incident. The snapshot's url, byte "
@@ -2036,9 +2058,10 @@ def aiid_snapshot(source_id: str) -> Fetched:
         "members": {k: {"bytes": len(v), "sha256": hashlib.sha256(v).hexdigest()}
                     for k, v in sorted(got.items())},
         "license": got["license.txt"].decode("utf-8").strip(),
+        "mit_header": mit_header,
         "columns": ["incident_id", "date", "first_entered", "mit_entity",
                     "mit_intent", "mit_timing", "mit_subdomain", "title",
-                    "description"],
+                    "description", "mit_human_corrected", "mit_prompt_version"],
         "rows": sorted(rows)}).encode()
     return Fetched(source_id=source_id, url=url, status=200,
                    content_type="application/json", body=body,

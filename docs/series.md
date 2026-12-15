@@ -1570,6 +1570,13 @@ of those dated 2024 entered later than that). MIT labels arrive in batches and
 none yet reach past incident 1,509, so most of 2026 is unlabelled; that is why
 2026 looks like a fall. The share is the number to watch once labels catch up.
 
+*Added 2026-12-15:* the 2026-12-07 snapshot showed MIT's labels are written
+by an AI prompt, not by people, and only 1 of 1,865 had been corrected by a
+person. The same snapshot labels almost every incident (up to id 1,876), so
+the lag above has largely closed. All labels are still counted; each row in
+the extract now carries whether a person corrected it and which prompt
+version made it, so the counts can be redone on corrected labels alone.
+
 The snapshot is 108 MB, over GitHub's 100 MB limit, so like the Anthropic
 Economic Index it is archived as an extract: one row per incident, with the
 snapshot's URL, size and SHA-256 and the SHA-256 of each file read from it.
