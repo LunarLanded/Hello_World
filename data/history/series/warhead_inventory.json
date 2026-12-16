@@ -4,8 +4,8 @@
   "unit": "FAS estimated warheads at the start of each year: military_stockpile = sum of states; total_inventory adds retired warheads awaiting dismantlement",
   "dial": "nuclear",
   "url": "https://ourworldindata.org/grapher/nuclear-warhead-stockpiles",
-  "sha256": "0cd02ebc7f6920dfc2174ac86d3a6f233aee4075c609d9512c62611b0b0406cc",
-  "fetched_at": "2026-11-19T08:40:28+00:00",
+  "sha256": "b7a4e8fe1875b906ee4c3e022582d9734194961855d54ee345d833eae241816f",
+  "fetched_at": "2026-12-16T07:44:32+00:00",
   "points": 12,
   "provisional_points": 1,
   "provisional_note": "the newest year is provisional: FAS revises earlier estimates as information emerges, and OWID replaces the whole history each update. Every year is as of the fetch named in fetched_at; never mix fetches",
@@ -76,7 +76,7 @@
     "owid": {
       "lastUpdated": "2026-05-13",
       "nextUpdate": "2027-05-13",
-      "citationLong": "Federation of American Scientists (2026) \u2013 with minor processing by Our World in Data. \u201cNumber of nuclear warheads\u201d [dataset]. Federation of American Scientists, \u201cEstimated Global Nuclear Warhead Inventories\u201d [original data]."
+      "citationLong": "Federation of American Scientists (2026) \u2013 with minor processing by Our World in Data. \u201cNumber of nuclear warheads \u2013 FAS\u201d [dataset]. Federation of American Scientists, \u201cEstimated Global Nuclear Warhead Inventories\u201d [original data]."
     },
     "requests": [
       {
@@ -91,8 +91,8 @@
       },
       {
         "url": "https://ourworldindata.org/grapher/nuclear-warhead-stockpiles.metadata.json?v=1&csvType=full&useColumnShortNames=true",
-        "sha256": "73290c9d3b8c453614b75075e233564721f53c7047519593b6e07f2c373dd0d7",
-        "bytes": 2009
+        "sha256": "06e52259d3f14f92acedd415e165f5002dce256480bff39cc07e38b8066b977d",
+        "bytes": 2017
       },
       {
         "url": "https://fas.org/initiative/status-world-nuclear-forces/",

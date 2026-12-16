@@ -136,25 +136,25 @@ their whole history in a file:
 
 | Series | Points | Span |
 | ------ | -----: | ---- |
-| Temperature anomaly, 12-month trailing mean | 140 | 2015-01 → 2026-08 |
-| Global CO₂ emissions | 10 | 2015 → 2024 |
-| Frontier compute & concentration | 122 | 2015-02 → 2026-08 |
-| UN Security Council vetoes, trailing 12-month count | 136 | 2015-01 → 2026-04 |
-| UN Security Council share of adopted resolutions not unanimous, trailing 12 months | 141 | 2015-01 → 2026-09 (current month provisional) |
-| Geopolitical Risk Index (headline, threats, acts, nuclear-topic share) | 140 | 2015-01 → 2026-08 |
+| Temperature anomaly, 12-month trailing mean | 143 | 2015-01 → 2026-11 |
+| Global CO₂ emissions | 11 | 2015 → 2025 |
+| Frontier compute & concentration | 125 | 2015-02 → 2026-11 |
+| UN Security Council vetoes, trailing 12-month count | 142 | 2015-01 → 2026-10 |
+| UN Security Council share of adopted resolutions not unanimous, trailing 12 months | 144 | 2015-01 → 2026-12 (current month provisional) |
+| Geopolitical Risk Index (headline, threats, acts, nuclear-topic share) | 143 | 2015-01 → 2026-11 |
 | H5N1 human cases reported to WHO (monthly, 12-month, countries) | 139 | 2015-01 → 2026-07 (last 3 provisional) |
-| WHO FluNet: countries testing, specimens, A(H5) detections (fetched a year per request) | 141 | 2015-01 → 2026-09 (last 3 provisional) |
-| AI capability frontier: METR task horizon (v1.1) and doubling time, Epoch Capabilities Index | 44 | 2023-02 → 2026-09 (METR a floor after 2026-04) |
+| WHO FluNet: countries testing, specimens, A(H5) detections (fetched a year per request) | 144 | 2015-01 → 2026-12 (last 3 provisional) |
+| AI capability frontier: METR task horizon (v1.1) and doubling time, Epoch Capabilities Index | 47 | 2023-02 → 2026-12 (METR a floor after 2026-04) |
 | Anthropic Economic Index: automation share and AI autonomy, API and consumer | 5 | 2025-08 → 2026-05, irregular; method break after 2026-02 |
-| Trade Policy Uncertainty Index, with article counts | 140 | 2015-01 → 2026-08 |
-| WTO merchandise imports, monthly, fixed panel of economies | 139 | 2015-01 → 2026-07 (last 1 provisional) |
+| Trade Policy Uncertainty Index, with article counts | 143 | 2015-01 → 2026-11 |
+| WTO merchandise imports, monthly, fixed panel of economies | 143 | 2015-01 → 2026-11 (last 2 provisional) |
 | WTO trade-weighted MFN applied tariffs (US, China, EU, median) | 11 | 2015 → 2025 |
-| UCDP conflict involving a nuclear-armed state, monthly | 140 | 2015-01 → 2026-08 (last 8 provisional) |
-| House impeachment resolutions by month filed: filed / acted on / adopted, executive vs judicial targets | 142 | 2015-01 → 2026-10 (last 6 provisional) |
+| UCDP conflict involving a nuclear-armed state, monthly | 142 | 2015-01 → 2026-10 (last 10 provisional) |
+| House impeachment resolutions by month filed: filed / acted on / adopted, executive vs judicial targets | 144 | 2015-01 → 2026-12 (last 6 provisional) |
 | UCDP conflict-years with a nuclear-armed party | 11 | 2015 → 2025 |
-| Indeed job postings, sectors most vs least exposed to AI (all levels, not entry-level) | 80 | 2020-02 → 2026-09 (current month provisional) |
-| AI Incident Database: incidents by month, AI-caused vs misuse (MIT labels), election deepfakes (word rule), month entered | 141 | 2015-01 → 2026-09 (last 12 provisional) |
-| WHO Disease Outbreak News bulletins by month: all, and priority pathogens (word rule) | 142 | 2015-01 → 2026-10 (current month provisional) |
+| Indeed job postings, sectors most vs least exposed to AI (all levels, not entry-level) | 83 | 2020-02 → 2026-12 (current month provisional) |
+| AI Incident Database: incidents by month, AI-caused vs misuse (MIT labels), election deepfakes (word rule), month entered | 144 | 2015-01 → 2026-12 (last 12 provisional) |
+| WHO Disease Outbreak News bulletins by month: all, and priority pathogens (word rule) | 144 | 2015-01 → 2026-12 (current month provisional) |
 
 The values check out against known reality: the 2020 emissions dip is COVID
 (35.16 Gt), the 2016 and 2024 temperature peaks are the two El Niños, and

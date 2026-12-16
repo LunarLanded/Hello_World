@@ -4,9 +4,9 @@
   "unit": "GPR indices (1985-2019 = 100); nuclear_threat_share in %",
   "dial": "nuclear",
   "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls",
-  "sha256": "32e54b08df4cbc2954c3b89970008a7a3a2f2e94ed4184135908248e4d01cd83",
-  "fetched_at": "2026-11-19T08:40:29+00:00",
-  "points": 142,
+  "sha256": "78b4329f756fc51aed4f06371e78212aa27e05b5ed2ed4751d1a80eed1bf9c7d",
+  "fetched_at": "2026-12-16T07:43:43+00:00",
+  "points": 143,
   "provisional_points": 0,
   "provisional_note": null,
   "series": {
@@ -803,9 +803,9 @@
       "nuclear_threat_share": 0.1993
     },
     "2026-01": {
-      "gpr": 168.2,
-      "gpr_threats": 219.47,
-      "gpr_acts": 100.22,
+      "gpr": 167.78,
+      "gpr_threats": 218.77,
+      "gpr_acts": 100.21,
       "nuclear_threat_share": 0.4543
     },
     "2026-02": {
@@ -827,9 +827,9 @@
       "nuclear_threat_share": 1.1419
     },
     "2026-05": {
-      "gpr": 203.78,
-      "gpr_threats": 234.51,
-      "gpr_acts": 213.58,
+      "gpr": 205.23,
+      "gpr_threats": 235.54,
+      "gpr_acts": 216.06,
       "nuclear_threat_share": 1.2336
     },
     "2026-06": {
@@ -851,16 +851,22 @@
       "nuclear_threat_share": 0.4245
     },
     "2026-09": {
-      "gpr": 155.94,
-      "gpr_threats": 181.26,
-      "gpr_acts": 154.39,
+      "gpr": 156.37,
+      "gpr_threats": 181.97,
+      "gpr_acts": 154.82,
       "nuclear_threat_share": 0.5104
     },
     "2026-10": {
-      "gpr": 150.52,
-      "gpr_threats": 156.84,
-      "gpr_acts": 167.57,
-      "nuclear_threat_share": 0.4921
+      "gpr": 159.2,
+      "gpr_threats": 165.46,
+      "gpr_acts": 173.76,
+      "nuclear_threat_share": 0.4925
+    },
+    "2026-11": {
+      "gpr": 119.04,
+      "gpr_threats": 133.37,
+      "gpr_acts": 113.27,
+      "nuclear_threat_share": 0.475
     }
   }
 }

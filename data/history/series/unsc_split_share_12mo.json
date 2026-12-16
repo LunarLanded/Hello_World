@@ -4,9 +4,9 @@
   "unit": "share of adopted resolutions not unanimous, trailing 12 months",
   "dial": "coordination",
   "url": "https://data.humdata.org/dataset/247debe6-dba4-49ea-bb42-85f9a84ea5c7/resource/1ee0af24-709d-45ce-b638-444ba902c36e/download/dppa-scvotes.csv",
-  "sha256": "7d64b7eebe1129f2979d609a9e63235f5c69e8f8756e790b6c26ba8eff375654",
-  "fetched_at": "2026-11-19T08:39:40+00:00",
-  "points": 143,
+  "sha256": "a06af5a7ca30c4800ae483ca32add6231d15c736daeff515cf26ec0696f469af",
+  "fetched_at": "2026-12-16T07:43:41+00:00",
+  "points": 144,
   "provisional_points": 1,
   "provisional_note": "the month the file was fetched in is not over, so its trailing window is short by the days remaining",
   "series": {
@@ -1005,9 +1005,16 @@
       "provisional": false
     },
     "2026-11": {
-      "adopted": 33,
+      "adopted": 34,
       "not_unanimous": 11,
-      "split_share": 0.3333,
+      "split_share": 0.3235,
+      "failed_drafts": 5,
+      "provisional": false
+    },
+    "2026-12": {
+      "adopted": 29,
+      "not_unanimous": 12,
+      "split_share": 0.4138,
       "failed_drafts": 5,
       "provisional": true
     }

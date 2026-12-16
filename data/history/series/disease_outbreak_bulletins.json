@@ -4,12 +4,12 @@
   "unit": "WHO Disease Outbreak News bulletins by month published; priority_pathogen = word rule in priority_rule",
   "dial": "biological",
   "url": "https://www.who.int/api/emergencies/diseaseoutbreaknews?sf_provider=dynamicProvider372&sf_culture=en&%24filter=PublicationDateAndTime%20ge%202015-01-01T00:00:00Z&%24count=true&%24orderby=PublicationDateAndTime%20asc,Id%20asc&%24select=Id,Title,PublicationDateAndTime,DonId,UrlName&%24expand=EmergencyEvent(%24select=EventId)&%24top=100",
-  "sha256": "bab337903db5d2b252074f2824fb8ce8f5dbd6a124711290619d1ff434ddb4a9",
-  "fetched_at": "2026-11-19T08:39:34+00:00",
-  "points": 143,
+  "sha256": "eab937d9dda4e5ddda9ecdb60f3f438b105408d2ecefecd8ad53867565cdf12e",
+  "fetched_at": "2026-12-16T07:44:15+00:00",
+  "points": 144,
   "provisional_points": 1,
   "provisional_note": "the month of the fetch is provisional (not over). Separately, bulletins per year fell from 154 in 2015 to 40 in 2025 as WHO moved routine updates to situation reports; a fall in this series is WHO publishing less here, not necessarily fewer outbreaks. See docs/series.md",
-  "count": 974,
+  "count": 980,
   "priority_rule": {
     "file": "data/reference/don_priority_pathogens.yml",
     "version": "2026-10-05",
@@ -619,7 +619,11 @@
       "2026-10-15 Middle East respiratory syndrome coronavirus - Kingdom of Saudi Arabia",
       "2026-10-23 Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo, Kenya and Nigeria",
       "2026-11-06 Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo, Kenya and Nigeria",
-      "2026-11-13 Middle East respiratory syndrome (MERS) \u2013 Qatar"
+      "2026-11-13 Middle East respiratory syndrome (MERS) \u2013 Qatar",
+      "2026-11-20 Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo, Kenya and Nigeria",
+      "2026-11-24 Influenza A(H5N1) - United States of America",
+      "2026-12-03 Arboviral diseases (chikungunya, dengue, Zika) - Global",
+      "2026-12-04 Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo"
     ]
   },
   "series": {
@@ -1618,11 +1622,18 @@
       "priority_share_12mo": 69.2
     },
     "2026-11": {
-      "disease_outbreak_bulletins": 5,
+      "disease_outbreak_bulletins": 8,
+      "priority_pathogen_bulletins": 4,
+      "disease_outbreak_bulletins_12mo": 44,
+      "priority_pathogen_bulletins_12mo": 29,
+      "priority_share_12mo": 65.9
+    },
+    "2026-12": {
+      "disease_outbreak_bulletins": 3,
       "priority_pathogen_bulletins": 2,
-      "disease_outbreak_bulletins_12mo": 41,
+      "disease_outbreak_bulletins_12mo": 42,
       "priority_pathogen_bulletins_12mo": 27,
-      "priority_share_12mo": 65.9,
+      "priority_share_12mo": 64.3,
       "provisional": true
     }
   }

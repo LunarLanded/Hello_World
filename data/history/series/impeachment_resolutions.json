@@ -4,9 +4,9 @@
   "unit": "House impeachment resolutions by month filed: filed / acted on (committee, floor or adopted) / adopted, by target",
   "dial": "democratic_integrity",
   "url": "https://api.congress.gov/v3/bill/{congress}/hres",
-  "sha256": "b1bf853d8be36a5cdfcba87f11a461caf4eaf30ec9b0a378a3f9ae130f8dd43c",
-  "fetched_at": "2026-11-19T08:38:41+00:00",
-  "points": 143,
+  "sha256": "8a93b15bdd3110c90c215983bf561142a3b391f17884da1f405c385d00de6fc3",
+  "fetched_at": "2026-12-16T07:46:53+00:00",
+  "points": 144,
   "provisional_points": 6,
   "provisional_note": "last 6 months provisional: a resolution's stage is read as of the fetch, and one filed recently may still be acted on (measured: 10 of 11 acted on within 22 days, one after 146)",
   "congresses": [
@@ -2094,8 +2094,7 @@
       "executive_filed_12mo": 9,
       "executive_unacted_12mo": 8,
       "judicial_filed_12mo": 6,
-      "judicial_unacted_12mo": 6,
-      "provisional": true
+      "judicial_unacted_12mo": 6
     },
     "2026-07": {
       "executive_filed": 0,
@@ -2173,6 +2172,22 @@
       "unclassified_adopted": 0,
       "executive_filed_12mo": 13,
       "executive_unacted_12mo": 10,
+      "judicial_filed_12mo": 7,
+      "judicial_unacted_12mo": 7,
+      "provisional": true
+    },
+    "2026-12": {
+      "executive_filed": 2,
+      "executive_acted": 1,
+      "executive_adopted": 0,
+      "judicial_filed": 0,
+      "judicial_acted": 0,
+      "judicial_adopted": 0,
+      "unclassified_filed": 0,
+      "unclassified_acted": 0,
+      "unclassified_adopted": 0,
+      "executive_filed_12mo": 12,
+      "executive_unacted_12mo": 9,
       "judicial_filed_12mo": 7,
       "judicial_unacted_12mo": 7,
       "provisional": true

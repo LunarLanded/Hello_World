@@ -5,7 +5,7 @@
   "dial": "climate",
   "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv",
   "sha256": "14eaa272941c02599f0b682f44c8f325a9ae34f78113c1e389e0aa5341baad7d",
-  "fetched_at": "2026-11-19T08:35:20+00:00",
+  "fetched_at": "2026-12-16T07:43:28+00:00",
   "points": 11,
   "provisional_points": 0,
   "provisional_note": null,

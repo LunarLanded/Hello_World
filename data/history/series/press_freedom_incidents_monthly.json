@@ -5,7 +5,7 @@
   "note": "Arrests, assaults, denied credentials, equipment seizure. US-scoped. Launched 2017 \u2014 see coverage_start.",
   "coverage_start": "2016-10",
   "fetched_at": "2026-09-12T16:16:23+00:00",
-  "points": 119,
+  "points": 122,
   "null_before_coverage": 21,
   "series": {
     "2015-01": null,
@@ -147,6 +147,16 @@
     "2026-05": 80,
     "2026-06": 23,
     "2026-07": 23,
-    "2026-08": 7
-  }
+    "2026-08": 7,
+    "2026-09": 6,
+    "2026-10": 17,
+    "2026-11": 7
+  },
+  "fetch_failures": {},
+  "filled_at": "2026-12-16T07:49:03+00:00",
+  "filled_months": [
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ]
 }

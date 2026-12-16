@@ -4,9 +4,9 @@
   "unit": "TPU index (100 = 1% of articles); tpu_articles = count",
   "dial": "coordination",
   "url": "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx",
-  "sha256": "ab52969a38d6728e693f00a3d966908178fed1f2ce39e8c04b0632deea51a99c",
-  "fetched_at": "2026-11-19T09:06:26+00:00",
-  "points": 142,
+  "sha256": "8be8113be12d97d9d5c672980d0fc73d2f27ec9f6f047ebbc2cb35ead5809098",
+  "fetched_at": "2026-12-16T07:43:44+00:00",
+  "points": 143,
   "provisional_points": 0,
   "provisional_note": null,
   "series": {
@@ -577,6 +577,10 @@
     "2026-10": {
       "tpu": 217.94,
       "tpu_articles": 319
+    },
+    "2026-11": {
+      "tpu": 248.91,
+      "tpu_articles": 342
     }
   }
 }

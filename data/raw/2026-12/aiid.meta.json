@@ -1,11 +1,11 @@
 {
   "source_id": "aiid",
-  "url": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/backup-20261207100658.tar.bz2",
+  "url": "https://pub-72b2b2fc36ec423189843747af98f80e.r2.dev/backup-20261214100748.tar.bz2",
   "status": 200,
   "content_type": "application/json",
-  "fetched_at": "2026-12-15T14:51:01+00:00",
-  "sha256": "7d0aeb623b859ae5148bad8af214a7b170b4cc6af7eff4cda6afd441959f1dec",
-  "bytes": 1132894,
+  "fetched_at": "2026-12-16T07:31:26+00:00",
+  "sha256": "f2fd675dfc757c02e6044215845b4b7b26bfd0a2299ebcae9b4619c14996773b",
+  "bytes": 1142189,
   "stored": "gzip; sha256 and bytes are of the uncompressed body",
   "handler_version": "1"
 }

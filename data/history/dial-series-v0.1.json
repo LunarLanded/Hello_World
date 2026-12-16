@@ -1,7 +1,7 @@
 {
   "method_version": "0.1",
   "note": "Four of six dials are INTERPOLATED between hand-scored anchors and held flat after 2022-02. They are marked low confidence and cannot drive a headline. See tools/score_series.py.",
-  "months": 122,
+  "months": 125,
   "measured_dials": [
     "ai_shock",
     "climate"
@@ -50,7 +50,7 @@
       "weighted_mean": 38.1,
       "peak_gated_out": null,
       "dials": {
-        "climate": 42.7,
+        "climate": 42.8,
         "ai_shock": 13.1,
         "nuclear": 45.0,
         "biological": 45.0,
@@ -267,7 +267,7 @@
       "weighted_mean": 40.0,
       "peak_gated_out": null,
       "dials": {
-        "climate": 48.7,
+        "climate": 48.6,
         "ai_shock": 18.0,
         "nuclear": 45.0,
         "biological": 45.0,
@@ -298,7 +298,7 @@
       "weighted_mean": 40.2,
       "peak_gated_out": null,
       "dials": {
-        "climate": 50.0,
+        "climate": 49.9,
         "ai_shock": 18.0,
         "nuclear": 45.0,
         "biological": 45.0,
@@ -608,7 +608,7 @@
       "weighted_mean": 42.5,
       "peak_gated_out": null,
       "dials": {
-        "climate": 48.4,
+        "climate": 48.5,
         "ai_shock": 21.2,
         "nuclear": 45.8,
         "biological": 52.4,
@@ -794,7 +794,7 @@
       "weighted_mean": 43.8,
       "peak_gated_out": null,
       "dials": {
-        "climate": 47.6,
+        "climate": 47.7,
         "ai_shock": 22.0,
         "nuclear": 46.4,
         "biological": 57.1,
@@ -825,7 +825,7 @@
       "weighted_mean": 44.0,
       "peak_gated_out": null,
       "dials": {
-        "climate": 48.0,
+        "climate": 48.1,
         "ai_shock": 22.0,
         "nuclear": 46.4,
         "biological": 57.8,
@@ -856,7 +856,7 @@
       "weighted_mean": 44.2,
       "peak_gated_out": null,
       "dials": {
-        "climate": 48.2,
+        "climate": 48.3,
         "ai_shock": 22.0,
         "nuclear": 46.5,
         "biological": 58.5,
@@ -887,7 +887,7 @@
       "weighted_mean": 44.4,
       "peak_gated_out": null,
       "dials": {
-        "climate": 48.2,
+        "climate": 48.3,
         "ai_shock": 22.0,
         "nuclear": 46.6,
         "biological": 59.2,
@@ -1135,7 +1135,7 @@
       "weighted_mean": 46.4,
       "peak_gated_out": "biological",
       "dials": {
-        "climate": 52.0,
+        "climate": 51.9,
         "ai_shock": 22.0,
         "nuclear": 47.2,
         "biological": 64.6,
@@ -1166,7 +1166,7 @@
       "weighted_mean": 46.6,
       "peak_gated_out": "biological",
       "dials": {
-        "climate": 52.3,
+        "climate": 52.2,
         "ai_shock": 22.0,
         "nuclear": 47.2,
         "biological": 65.2,
@@ -1259,7 +1259,7 @@
       "weighted_mean": 47.4,
       "peak_gated_out": "biological",
       "dials": {
-        "climate": 54.0,
+        "climate": 53.9,
         "ai_shock": 22.0,
         "nuclear": 47.5,
         "biological": 67.3,
@@ -1290,7 +1290,7 @@
       "weighted_mean": 48.1,
       "peak_gated_out": "biological",
       "dials": {
-        "climate": 54.5,
+        "climate": 54.4,
         "ai_shock": 24.4,
         "nuclear": 47.5,
         "biological": 68.0,
@@ -1321,7 +1321,7 @@
       "weighted_mean": 49.1,
       "peak_gated_out": "biological",
       "dials": {
-        "climate": 54.7,
+        "climate": 54.6,
         "ai_shock": 28.5,
         "nuclear": 47.6,
         "biological": 68.6,
@@ -1352,7 +1352,7 @@
       "weighted_mean": 49.4,
       "peak_gated_out": "biological",
       "dials": {
-        "climate": 55.3,
+        "climate": 55.2,
         "ai_shock": 28.5,
         "nuclear": 47.7,
         "biological": 69.3,
@@ -1786,7 +1786,7 @@
       "weighted_mean": 53.0,
       "peak_gated_out": "biological",
       "dials": {
-        "climate": 54.0,
+        "climate": 53.9,
         "ai_shock": 31.3,
         "nuclear": 46.8,
         "biological": 68.8,
@@ -1879,7 +1879,7 @@
       "weighted_mean": 52.7,
       "peak_gated_out": "biological",
       "dials": {
-        "climate": 53.2,
+        "climate": 53.1,
         "ai_shock": 29.2,
         "nuclear": 52.1,
         "biological": 65.4,
@@ -2065,7 +2065,7 @@
       "weighted_mean": 54.2,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 55.6,
+        "climate": 55.5,
         "ai_shock": 33.3,
         "nuclear": 62.7,
         "biological": 58.5,
@@ -2189,7 +2189,7 @@
       "weighted_mean": 55.2,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 58.5,
+        "climate": 58.4,
         "ai_shock": 35.1,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2247,11 +2247,11 @@
     },
     {
       "month": "2022-05",
-      "headline": 55.2,
-      "weighted_mean": 55.2,
+      "headline": 55.1,
+      "weighted_mean": 55.1,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 58.8,
+        "climate": 58.7,
         "ai_shock": 34.7,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2282,7 +2282,7 @@
       "weighted_mean": 55.3,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 59.0,
+        "climate": 58.9,
         "ai_shock": 35.2,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2344,7 +2344,7 @@
       "weighted_mean": 55.1,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 59.4,
+        "climate": 59.3,
         "ai_shock": 33.9,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2375,7 +2375,7 @@
       "weighted_mean": 55.1,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 59.3,
+        "climate": 59.2,
         "ai_shock": 34.1,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2530,7 +2530,7 @@
       "weighted_mean": 55.0,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 58.6,
+        "climate": 58.5,
         "ai_shock": 34.3,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2561,7 +2561,7 @@
       "weighted_mean": 56.6,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 59.1,
+        "climate": 59.0,
         "ai_shock": 41.9,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2592,7 +2592,7 @@
       "weighted_mean": 56.7,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 59.5,
+        "climate": 59.4,
         "ai_shock": 41.9,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2623,7 +2623,7 @@
       "weighted_mean": 56.8,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 59.8,
+        "climate": 59.7,
         "ai_shock": 42.2,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2654,7 +2654,7 @@
       "weighted_mean": 56.9,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 60.2,
+        "climate": 60.1,
         "ai_shock": 42.2,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2685,7 +2685,7 @@
       "weighted_mean": 56.8,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 60.8,
+        "climate": 60.7,
         "ai_shock": 41.4,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2716,7 +2716,7 @@
       "weighted_mean": 56.9,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 61.5,
+        "climate": 61.4,
         "ai_shock": 41.4,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2747,7 +2747,7 @@
       "weighted_mean": 57.1,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 63.0,
+        "climate": 62.9,
         "ai_shock": 41.2,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2778,7 +2778,7 @@
       "weighted_mean": 57.2,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 64.0,
+        "climate": 63.9,
         "ai_shock": 40.9,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2809,7 +2809,7 @@
       "weighted_mean": 57.3,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 65.7,
+        "climate": 65.6,
         "ai_shock": 40.3,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2836,11 +2836,11 @@
     },
     {
       "month": "2023-12",
-      "headline": 58.1,
-      "weighted_mean": 58.1,
+      "headline": 58.0,
+      "weighted_mean": 58.0,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 67.2,
+        "climate": 67.0,
         "ai_shock": 42.9,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2871,7 +2871,7 @@
       "weighted_mean": 58.4,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 69.3,
+        "climate": 69.2,
         "ai_shock": 42.9,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2902,7 +2902,7 @@
       "weighted_mean": 58.3,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 69.8,
+        "climate": 69.6,
         "ai_shock": 42.1,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2933,7 +2933,7 @@
       "weighted_mean": 58.4,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 70.6,
+        "climate": 70.5,
         "ai_shock": 42.1,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2964,7 +2964,7 @@
       "weighted_mean": 58.4,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 71.2,
+        "climate": 71.0,
         "ai_shock": 41.6,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -2995,7 +2995,7 @@
       "weighted_mean": 58.3,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 71.5,
+        "climate": 71.4,
         "ai_shock": 41.0,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3026,7 +3026,7 @@
       "weighted_mean": 58.3,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 71.6,
+        "climate": 71.5,
         "ai_shock": 40.9,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3057,7 +3057,7 @@
       "weighted_mean": 58.3,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 71.8,
+        "climate": 71.7,
         "ai_shock": 40.6,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3088,7 +3088,7 @@
       "weighted_mean": 58.3,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 71.2,
+        "climate": 71.0,
         "ai_shock": 41.3,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3119,7 +3119,7 @@
       "weighted_mean": 58.3,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 71.2,
+        "climate": 71.0,
         "ai_shock": 41.1,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3146,11 +3146,11 @@
     },
     {
       "month": "2024-11",
-      "headline": 58.3,
-      "weighted_mean": 58.3,
+      "headline": 58.2,
+      "weighted_mean": 58.2,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 70.9,
+        "climate": 70.8,
         "ai_shock": 41.1,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3181,7 +3181,7 @@
       "weighted_mean": 58.2,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 70.7,
+        "climate": 70.5,
         "ai_shock": 41.0,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3212,7 +3212,7 @@
       "weighted_mean": 58.2,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 71.0,
+        "climate": 70.8,
         "ai_shock": 41.0,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3243,7 +3243,7 @@
       "weighted_mean": 59.5,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 70.5,
+        "climate": 70.4,
         "ai_shock": 47.6,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3274,7 +3274,7 @@
       "weighted_mean": 59.4,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 70.5,
+        "climate": 70.3,
         "ai_shock": 47.3,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3305,7 +3305,7 @@
       "weighted_mean": 59.5,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 70.3,
+        "climate": 70.1,
         "ai_shock": 47.7,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3336,8 +3336,8 @@
       "weighted_mean": 59.4,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 70.1,
-        "ai_shock": 47.4,
+        "climate": 69.9,
+        "ai_shock": 47.7,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,
@@ -3367,8 +3367,8 @@
       "weighted_mean": 59.4,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 69.7,
-        "ai_shock": 47.7,
+        "climate": 69.4,
+        "ai_shock": 48.0,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,
@@ -3398,7 +3398,7 @@
       "weighted_mean": 59.6,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 69.2,
+        "climate": 69.0,
         "ai_shock": 49.2,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3429,7 +3429,7 @@
       "weighted_mean": 59.5,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 68.9,
+        "climate": 68.6,
         "ai_shock": 49.0,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3460,8 +3460,8 @@
       "weighted_mean": 59.6,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 69.0,
-        "ai_shock": 49.1,
+        "climate": 68.7,
+        "ai_shock": 49.4,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,
@@ -3491,8 +3491,8 @@
       "weighted_mean": 59.4,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 68.6,
-        "ai_shock": 48.7,
+        "climate": 68.3,
+        "ai_shock": 49.0,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,
@@ -3522,8 +3522,8 @@
       "weighted_mean": 59.4,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 68.3,
-        "ai_shock": 48.7,
+        "climate": 68.1,
+        "ai_shock": 49.0,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,
@@ -3553,8 +3553,8 @@
       "weighted_mean": 59.4,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 67.8,
-        "ai_shock": 48.9,
+        "climate": 67.6,
+        "ai_shock": 49.2,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,
@@ -3562,7 +3562,7 @@
       },
       "confidence": {
         "climate": "low",
-        "ai_shock": "low",
+        "ai_shock": "medium",
         "nuclear": "low",
         "biological": "low",
         "democratic_integrity": "low",
@@ -3576,15 +3576,46 @@
         "democratic_integrity": "interpolated",
         "coordination": "interpolated"
       },
-      "provisional": true
+      "provisional": false
     },
     {
       "month": "2026-02",
+      "headline": 59.2,
+      "weighted_mean": 59.2,
+      "peak_gated_out": "nuclear",
+      "dials": {
+        "climate": 66.8,
+        "ai_shock": 48.8,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "medium",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": false
+    },
+    {
+      "month": "2026-03",
       "headline": 59.1,
       "weighted_mean": 59.1,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 67.0,
+        "climate": 66.6,
         "ai_shock": 48.5,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3610,44 +3641,13 @@
       "provisional": true
     },
     {
-      "month": "2026-03",
+      "month": "2026-04",
       "headline": 59.1,
       "weighted_mean": 59.1,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 66.9,
-        "ai_shock": 48.2,
-        "nuclear": 68.0,
-        "biological": 55.0,
-        "democratic_integrity": 58.0,
-        "coordination": 58.0
-      },
-      "confidence": {
-        "climate": "low",
-        "ai_shock": "low",
-        "nuclear": "low",
-        "biological": "low",
-        "democratic_integrity": "low",
-        "coordination": "low"
-      },
-      "provenance": {
-        "climate": "measured",
-        "ai_shock": "measured",
-        "nuclear": "interpolated",
-        "biological": "interpolated",
-        "democratic_integrity": "interpolated",
-        "coordination": "interpolated"
-      },
-      "provisional": true
-    },
-    {
-      "month": "2026-04",
-      "headline": 59.0,
-      "weighted_mean": 59.0,
-      "peak_gated_out": "nuclear",
-      "dials": {
-        "climate": 66.7,
-        "ai_shock": 48.2,
+        "climate": 66.4,
+        "ai_shock": 48.5,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,
@@ -3673,12 +3673,12 @@
     },
     {
       "month": "2026-05",
-      "headline": 59.0,
-      "weighted_mean": 59.0,
+      "headline": 59.1,
+      "weighted_mean": 59.1,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 66.8,
-        "ai_shock": 48.1,
+        "climate": 66.6,
+        "ai_shock": 48.4,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,
@@ -3708,8 +3708,8 @@
       "weighted_mean": 59.0,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 67.1,
-        "ai_shock": 47.7,
+        "climate": 66.8,
+        "ai_shock": 48.0,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,
@@ -3739,7 +3739,7 @@
       "weighted_mean": 59.1,
       "peak_gated_out": "nuclear",
       "dials": {
-        "climate": 67.7,
+        "climate": 67.4,
         "ai_shock": 47.8,
         "nuclear": 68.0,
         "biological": 55.0,
@@ -3770,8 +3770,101 @@
       "weighted_mean": 59.2,
       "peak_gated_out": "climate",
       "dials": {
-        "climate": 68.3,
+        "climate": 68.1,
         "ai_shock": 47.7,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-09",
+      "headline": 60.1,
+      "weighted_mean": 60.1,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 68.5,
+        "ai_shock": 52.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-10",
+      "headline": 60.0,
+      "weighted_mean": 60.0,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 69.4,
+        "ai_shock": 51.1,
+        "nuclear": 68.0,
+        "biological": 55.0,
+        "democratic_integrity": 58.0,
+        "coordination": 58.0
+      },
+      "confidence": {
+        "climate": "low",
+        "ai_shock": "low",
+        "nuclear": "low",
+        "biological": "low",
+        "democratic_integrity": "low",
+        "coordination": "low"
+      },
+      "provenance": {
+        "climate": "measured",
+        "ai_shock": "measured",
+        "nuclear": "interpolated",
+        "biological": "interpolated",
+        "democratic_integrity": "interpolated",
+        "coordination": "interpolated"
+      },
+      "provisional": true
+    },
+    {
+      "month": "2026-11",
+      "headline": 60.3,
+      "weighted_mean": 60.3,
+      "peak_gated_out": "climate",
+      "dials": {
+        "climate": 70.7,
+        "ai_shock": 51.6,
         "nuclear": 68.0,
         "biological": 55.0,
         "democratic_integrity": 58.0,

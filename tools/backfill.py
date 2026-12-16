@@ -877,6 +877,8 @@ def main() -> None:
     else:
         manifest = {"built_at": built_at, "from": args.start,
                     "series": {}, "not_backfillable": {}}
+    prior = OUT / "manifest.json"
+    old_series = json.loads(prior.read_text())["series"] if prior.exists() else {}
 
     for sid, spec in HANDLERS.items():
         if args.only and sid != args.only:
@@ -887,225 +889,236 @@ def main() -> None:
             continue
         manifest["not_backfillable"].pop(sid, None)
 
-        print(f"  {sid} ...", end=" ", flush=True)
-        extra = {}
-        if sid == "ucdp_ged":
-            # History lives in a different file from the one ingest reads.
-            series, prov = ucdp_ged_history(args.start)
-            f = Fetched(sid, prov["url"], 200, "application/zip", b"",
-                        prov["fetched_at"], prov["sha256"])
-            extra = {"files": prov["files"]}
-            metric, unit = "nuclear_power_conflict_monthly", "events / deaths"
-        elif sid == "anthropic_aei":
-            # ingest reads the newest release; the history needs every one.
-            f = aei_releases(sid, "all")
-            series = aei_points(spec["fn"](f))
-            extra = {"method_break": AEI_METHOD_BREAK,
-                     "files": [{k: fl[k] for k in ("path", "url", "bytes", "sha256", "rows")}
-                               for fl in json.loads(f.text)["files"]]}
-            metric, unit = ("ai_delegation_share",
-                            "% of classified Claude conversations in the automation "
-                            "bucket; mean AI autonomy (1-5)")
-        elif sid == "gta":
-            # GTA counts every RECORD against a 1,000/day allowance, so the
-            # history is fetched a month at a time across days and stored under
-            # data/raw/gta-history/; each run fetches what the allowance allows
-            # and rebuilds the series from everything stored so far.
-            if not secret("GTA_API_KEY"):
-                print("skipped — GTA_API_KEY not configured")
-                continue
-            got, missing = gta_history(args.start)
-            print(f"done {len(got)}, {len(missing)} still to do "
-                  f"({gta_records_left()} records left today) ...", end=" ")
-            series = gta_monthly(args.start)
-            if not series:
-                continue
-            last = max(GTA_STORE.glob("*.meta.json"))
-            mt = json.loads(last.read_text())
-            f = Fetched(sid, mt["url"], 200, "application/json", b"",
-                        mt["fetched_at"], mt["sha256"])
-            extra = {"still_to_do": missing,
-                     "store": ("data/raw/gta-history/: {month}.json + .meta.json where "
-                               "fetched whole, {month}.counts.json (counts plus every "
-                               "probe's offset and intervention_id) where counted"),
-                     "spot_check_months": GTA_SPOT_MONTHS,
-                     "beyond_data_end_note": ("counts are null, not zero, for months "
-                                              "after the last month GTA returns anything "
-                                              "for (sources.yml trade_regime.data_end)")}
-            metric, unit = ("trade_measures_monthly",
-                            "GTA interventions announced per month, by evaluation")
-        elif sid == "congress_impeach":
-            # ingest reads two Congresses; the history needs every one from --from.
-            if not secret("CONGRESS_API_KEY"):
-                print("skipped — CONGRESS_API_KEY not configured")
-                continue
-            first = _congress_of(date(int(args.start[:4]), int(args.start[5:7]), 3))
-            last = _congress_of(datetime.now(timezone.utc).date())
-            f = impeachment_resolutions(sid, range(first, last + 1))
-            series = impeachment_monthly(spec["fn"](f), args.start, f.fetched_at[:7])
-            extra = {"congresses": [first, last],
-                     "excluded_mentions": len(json.loads(f.text)["excluded_mentions"])}
-            metric, unit = ("impeachment_resolutions",
-                            "House impeachment resolutions by month filed: filed / "
-                            "acted on (committee, floor or adopted) / adopted, by target")
-        elif sid == "who_flunet":
-            # ingest pulls two years; the history needs every year from --from.
-            f = flunet_years(sid, int(args.start[:4]))
-            series = flunet_monthly(spec["fn"](f), args.start)
-            metric, unit = ("flunet_surveillance",
-                            "countries testing; specimens tested; A(H5) detections")
-        else:
-            f = (spec["fetcher"] or fetch)(sid, spec["url"])
-            obs = spec["fn"](f)
-            if sid == "ucdp_prio":
-                series = {o.as_of: int(o.value) for o in obs if o.as_of >= args.start[:4]}
-                metric, unit = ("nuclear_power_active_conflicts",
-                                "conflict-years with a nuclear-armed party")
-            elif sid == "gistemp":
-                series = monthly_12m_mean(obs, args.start)
-                metric, unit = "temperature_anomaly_12mo", "degC vs 1951-1980"
-            elif sid == "owid_co2":
-                series = annual(obs, args.start)
-                metric, unit = "global_co2_emissions", "tonnes"
-            elif sid == "tpu":
-                # Monthly as published, plus the article count behind it: the
-                # pool has shrunk by two-thirds since 1990, and a reader should
-                # see how many articles a given level rests on.
-                series = {}
-                for o in obs:
-                    if o.as_of >= args.start:
-                        series.setdefault(o.as_of, {})[o.metric] = o.value
-                metric, unit = ("trade_policy_uncertainty",
-                                "TPU index (100 = 1% of articles); tpu_articles = count")
-            elif sid == "wto_imports":
-                series, panel = wto_imports_panel(f, args.start)
-                extra = {"panel": panel}
-                metric, unit = ("merchandise_imports_monthly",
-                                "million USD, current prices; panel_total over a fixed "
-                                "set of economies, reported_total over whoever reported")
-            elif sid == "wto_tariffs":
-                series = wto_tariffs_annual(obs, args.start)
-                metric, unit = ("mfn_applied_tariffs",
-                                "% trade-weighted MFN applied tariff, all products")
-            elif sid == "indeed_postings":
-                # Monthly means of the daily index, by exposure group. Starts
-                # 2020-02: Indeed's sector series begin at their own baseline.
-                series = {}
-                for o in obs:
-                    row = series.setdefault(o.as_of, {})
-                    row[o.metric] = o.value
-                    if o.notes:
-                        row["provisional"] = True
-                        row["days"] = o.notes
-                metric, unit = ("ai_exposed_postings",
-                                "Indeed postings index (100 = 2020-02-01), sectors most "
-                                "and least exposed to AI; gap = exposed / least x 100; "
-                                "_gpt4 = groups from GPT-4 exposure ratings")
-            elif sid == "aiid":
-                doc = json.loads(f.text)
-                snap = doc["snapshot"]
-                series = aiid_monthly(obs, args.start, snap["taken"][:7])
-                version, election = aiid_election_rule()
-                extra = {"snapshot": snap,
-                         "election_rule": {
-                             "file": "data/reference/aiid_election_synthetic.yml",
-                             "version": version,
-                             "incident_ids": sorted(
-                                 r[0] for r in doc["rows"]
-                                 if election(dict(zip(doc["columns"], r))))}}
-                metric, unit = ("ai_incidents",
-                                "AI Incident Database incidents by month of incident "
-                                "(entered = by month first entered); MIT labels: "
-                                "ai_unintentional = Entity AI + Intent Unintentional, "
-                                "misuse = Entity Human + Intent Intentional; "
-                                "election_synthetic = word rule in election_rule")
-            elif sid == "who_gho":
-                doc = json.loads(f.text)
-                series = don_monthly(obs, args.start, f.fetched_at[:7])
-                version, priority = don_priority_rule()
-                extra = {"count": doc["count"],
-                         "priority_rule": {
-                             "file": "data/reference/don_priority_pathogens.yml",
-                             "version": version,
-                             "bulletins": [r[0] + " " + r[1] for r in doc["rows"]
-                                           if priority(r[1])]}}
-                metric, unit = ("disease_outbreak_bulletins",
-                                "WHO Disease Outbreak News bulletins by month published; "
-                                "priority_pathogen = word rule in priority_rule")
-            elif sid == "who_spar":
-                series = spar_annual(f, args.start)
-                extra = {"requests": json.loads(f.text)["_requests"]}
-                metric, unit = ("ihr_self_assessment",
-                                "States Parties filing the IHR annual self-assessment; "
-                                "mean and median self-assessed score (0-100, NOT "
-                                "comparable across editions); surveillance (C05) "
-                                "from 2021")
-            elif sid == "fas_warheads":
-                series, newest = warheads_annual(f, args.start)
-                extra = {"newest_breakdown": newest}
-                metric, unit = ("warhead_inventory",
-                                "FAS estimated warheads at the start of each year: "
-                                "military_stockpile = sum of states; total_inventory "
-                                "adds retired warheads awaiting dismantlement")
-            elif sid == "vdem":
-                series = vdem_annual(f, args.start)
-                extra = {"file": json.loads(f.text)["file"],
-                         "indices": json.loads(f.text)["indices"]}
-                metric, unit = ("democracy_indices",
-                                "V-Dem indices, 0-1, as [estimate, 68% low, 68% high] "
-                                "for the US; world = countries by regime type and "
-                                "country-mean Liberal Democracy Index")
-            elif sid == "epoch_benchmarks":
-                series = ai_capability_frontier(obs, args.start, f.fetched_at[:7])
-                metric, unit = ("ai_capability_frontier",
-                                "METR task horizon (minutes) and its doubling time "
-                                "(months); ECI frontier (unitless)")
-            elif sid == "owid_h5n1":
-                series = h5n1_trailing(obs, args.start)
-                metric, unit = ("h5n1_human_cases",
-                                "human H5N1 cases reported to WHO; countries with >=1 case")
-            elif sid == "gpr":
-                # Monthly values as published; no smoothing. docs/series.md
-                # compares 3-month means, and that choice belongs there, in the
-                # open, not baked into the stored series.
-                series = {}
-                for o in obs:
-                    if o.as_of >= args.start:
-                        series.setdefault(o.as_of, {})[o.metric] = o.value
-                metric, unit = ("geopolitical_risk",
-                                "GPR indices (1985-2019 = 100); nuclear_threat_share in %")
-            elif sid == "unsc_votes":
-                series = trailing_12mo_split_share(obs, args.start, f.fetched_at)
-                metric, unit = ("unsc_split_share_12mo",
-                                "share of adopted resolutions not unanimous, trailing 12 months")
-            elif sid == "unsc_vetoes":
-                series = trailing_12mo_veto_count(obs, args.start)
-                metric, unit = "unsc_veto_rate_12mo", "vetoes / trailing 12 months"
+        try:
+            print(f"  {sid} ...", end=" ", flush=True)
+            extra = {}
+            if sid == "ucdp_ged":
+                # History lives in a different file from the one ingest reads.
+                series, prov = ucdp_ged_history(args.start)
+                f = Fetched(sid, prov["url"], 200, "application/zip", b"",
+                            prov["fetched_at"], prov["sha256"])
+                extra = {"files": prov["files"]}
+                metric, unit = "nuclear_power_conflict_monthly", "events / deaths"
+            elif sid == "anthropic_aei":
+                # ingest reads the newest release; the history needs every one.
+                f = aei_releases(sid, "all")
+                series = aei_points(spec["fn"](f))
+                extra = {"method_break": AEI_METHOD_BREAK,
+                         "files": [{k: fl[k] for k in ("path", "url", "bytes", "sha256", "rows")}
+                                   for fl in json.loads(f.text)["files"]]}
+                metric, unit = ("ai_delegation_share",
+                                "% of classified Claude conversations in the automation "
+                                "bucket; mean AI autonomy (1-5)")
+            elif sid == "gta":
+                # GTA counts every RECORD against a 1,000/day allowance, so the
+                # history is fetched a month at a time across days and stored under
+                # data/raw/gta-history/; each run fetches what the allowance allows
+                # and rebuilds the series from everything stored so far.
+                if not secret("GTA_API_KEY"):
+                    print("skipped — GTA_API_KEY not configured")
+                    continue
+                got, missing = gta_history(args.start)
+                print(f"done {len(got)}, {len(missing)} still to do "
+                      f"({gta_records_left()} records left today) ...", end=" ")
+                series = gta_monthly(args.start)
+                if not series:
+                    continue
+                last = max(GTA_STORE.glob("*.meta.json"))
+                mt = json.loads(last.read_text())
+                f = Fetched(sid, mt["url"], 200, "application/json", b"",
+                            mt["fetched_at"], mt["sha256"])
+                extra = {"still_to_do": missing,
+                         "store": ("data/raw/gta-history/: {month}.json + .meta.json where "
+                                   "fetched whole, {month}.counts.json (counts plus every "
+                                   "probe's offset and intervention_id) where counted"),
+                         "spot_check_months": GTA_SPOT_MONTHS,
+                         "beyond_data_end_note": ("counts are null, not zero, for months "
+                                                  "after the last month GTA returns anything "
+                                                  "for (sources.yml trade_regime.data_end)")}
+                metric, unit = ("trade_measures_monthly",
+                                "GTA interventions announced per month, by evaluation")
+            elif sid == "congress_impeach":
+                # ingest reads two Congresses; the history needs every one from --from.
+                if not secret("CONGRESS_API_KEY"):
+                    print("skipped — CONGRESS_API_KEY not configured")
+                    continue
+                first = _congress_of(date(int(args.start[:4]), int(args.start[5:7]), 3))
+                last = _congress_of(datetime.now(timezone.utc).date())
+                f = impeachment_resolutions(sid, range(first, last + 1))
+                series = impeachment_monthly(spec["fn"](f), args.start, f.fetched_at[:7])
+                extra = {"congresses": [first, last],
+                         "excluded_mentions": len(json.loads(f.text)["excluded_mentions"])}
+                metric, unit = ("impeachment_resolutions",
+                                "House impeachment resolutions by month filed: filed / "
+                                "acted on (committee, floor or adopted) / adopted, by target")
+            elif sid == "who_flunet":
+                # ingest pulls two years; the history needs every year from --from.
+                f = flunet_years(sid, int(args.start[:4]))
+                series = flunet_monthly(spec["fn"](f), args.start)
+                metric, unit = ("flunet_surveillance",
+                                "countries testing; specimens tested; A(H5) detections")
             else:
-                latest = max(o.as_of for o in obs if len(o.as_of) == 7)
-                series = compute_frontier(obs, args.start, latest)
-                metric, unit = "frontier_compute", "FLOP / count"
+                f = (spec["fetcher"] or fetch)(sid, spec["url"])
+                obs = spec["fn"](f)
+                if sid == "ucdp_prio":
+                    series = {o.as_of: int(o.value) for o in obs if o.as_of >= args.start[:4]}
+                    metric, unit = ("nuclear_power_active_conflicts",
+                                    "conflict-years with a nuclear-armed party")
+                elif sid == "gistemp":
+                    series = monthly_12m_mean(obs, args.start)
+                    metric, unit = "temperature_anomaly_12mo", "degC vs 1951-1980"
+                elif sid == "owid_co2":
+                    series = annual(obs, args.start)
+                    metric, unit = "global_co2_emissions", "tonnes"
+                elif sid == "tpu":
+                    # Monthly as published, plus the article count behind it: the
+                    # pool has shrunk by two-thirds since 1990, and a reader should
+                    # see how many articles a given level rests on.
+                    series = {}
+                    for o in obs:
+                        if o.as_of >= args.start:
+                            series.setdefault(o.as_of, {})[o.metric] = o.value
+                    metric, unit = ("trade_policy_uncertainty",
+                                    "TPU index (100 = 1% of articles); tpu_articles = count")
+                elif sid == "wto_imports":
+                    series, panel = wto_imports_panel(f, args.start)
+                    extra = {"panel": panel}
+                    metric, unit = ("merchandise_imports_monthly",
+                                    "million USD, current prices; panel_total over a fixed "
+                                    "set of economies, reported_total over whoever reported")
+                elif sid == "wto_tariffs":
+                    series = wto_tariffs_annual(obs, args.start)
+                    metric, unit = ("mfn_applied_tariffs",
+                                    "% trade-weighted MFN applied tariff, all products")
+                elif sid == "indeed_postings":
+                    # Monthly means of the daily index, by exposure group. Starts
+                    # 2020-02: Indeed's sector series begin at their own baseline.
+                    series = {}
+                    for o in obs:
+                        row = series.setdefault(o.as_of, {})
+                        row[o.metric] = o.value
+                        if o.notes:
+                            row["provisional"] = True
+                            row["days"] = o.notes
+                    metric, unit = ("ai_exposed_postings",
+                                    "Indeed postings index (100 = 2020-02-01), sectors most "
+                                    "and least exposed to AI; gap = exposed / least x 100; "
+                                    "_gpt4 = groups from GPT-4 exposure ratings")
+                elif sid == "aiid":
+                    doc = json.loads(f.text)
+                    snap = doc["snapshot"]
+                    series = aiid_monthly(obs, args.start, snap["taken"][:7])
+                    version, election = aiid_election_rule()
+                    extra = {"snapshot": snap,
+                             "election_rule": {
+                                 "file": "data/reference/aiid_election_synthetic.yml",
+                                 "version": version,
+                                 "incident_ids": sorted(
+                                     r[0] for r in doc["rows"]
+                                     if election(dict(zip(doc["columns"], r))))}}
+                    metric, unit = ("ai_incidents",
+                                    "AI Incident Database incidents by month of incident "
+                                    "(entered = by month first entered); MIT labels: "
+                                    "ai_unintentional = Entity AI + Intent Unintentional, "
+                                    "misuse = Entity Human + Intent Intentional; "
+                                    "election_synthetic = word rule in election_rule")
+                elif sid == "who_gho":
+                    doc = json.loads(f.text)
+                    series = don_monthly(obs, args.start, f.fetched_at[:7])
+                    version, priority = don_priority_rule()
+                    extra = {"count": doc["count"],
+                             "priority_rule": {
+                                 "file": "data/reference/don_priority_pathogens.yml",
+                                 "version": version,
+                                 "bulletins": [r[0] + " " + r[1] for r in doc["rows"]
+                                               if priority(r[1])]}}
+                    metric, unit = ("disease_outbreak_bulletins",
+                                    "WHO Disease Outbreak News bulletins by month published; "
+                                    "priority_pathogen = word rule in priority_rule")
+                elif sid == "who_spar":
+                    series = spar_annual(f, args.start)
+                    extra = {"requests": json.loads(f.text)["_requests"]}
+                    metric, unit = ("ihr_self_assessment",
+                                    "States Parties filing the IHR annual self-assessment; "
+                                    "mean and median self-assessed score (0-100, NOT "
+                                    "comparable across editions); surveillance (C05) "
+                                    "from 2021")
+                elif sid == "fas_warheads":
+                    series, newest = warheads_annual(f, args.start)
+                    extra = {"newest_breakdown": newest}
+                    metric, unit = ("warhead_inventory",
+                                    "FAS estimated warheads at the start of each year: "
+                                    "military_stockpile = sum of states; total_inventory "
+                                    "adds retired warheads awaiting dismantlement")
+                elif sid == "vdem":
+                    series = vdem_annual(f, args.start)
+                    extra = {"file": json.loads(f.text)["file"],
+                             "indices": json.loads(f.text)["indices"]}
+                    metric, unit = ("democracy_indices",
+                                    "V-Dem indices, 0-1, as [estimate, 68% low, 68% high] "
+                                    "for the US; world = countries by regime type and "
+                                    "country-mean Liberal Democracy Index")
+                elif sid == "epoch_benchmarks":
+                    series = ai_capability_frontier(obs, args.start, f.fetched_at[:7])
+                    metric, unit = ("ai_capability_frontier",
+                                    "METR task horizon (minutes) and its doubling time "
+                                    "(months); ECI frontier (unitless)")
+                elif sid == "owid_h5n1":
+                    series = h5n1_trailing(obs, args.start)
+                    metric, unit = ("h5n1_human_cases",
+                                    "human H5N1 cases reported to WHO; countries with >=1 case")
+                elif sid == "gpr":
+                    # Monthly values as published; no smoothing. docs/series.md
+                    # compares 3-month means, and that choice belongs there, in the
+                    # open, not baked into the stored series.
+                    series = {}
+                    for o in obs:
+                        if o.as_of >= args.start:
+                            series.setdefault(o.as_of, {})[o.metric] = o.value
+                    metric, unit = ("geopolitical_risk",
+                                    "GPR indices (1985-2019 = 100); nuclear_threat_share in %")
+                elif sid == "unsc_votes":
+                    series = trailing_12mo_split_share(obs, args.start, f.fetched_at)
+                    metric, unit = ("unsc_split_share_12mo",
+                                    "share of adopted resolutions not unanimous, trailing 12 months")
+                elif sid == "unsc_vetoes":
+                    series = trailing_12mo_veto_count(obs, args.start)
+                    metric, unit = "unsc_veto_rate_12mo", "vetoes / trailing 12 months"
+                else:
+                    latest = max(o.as_of for o in obs if len(o.as_of) == 7)
+                    series = compute_frontier(obs, args.start, latest)
+                    metric, unit = "frontier_compute", "FLOP / count"
 
-        provisional = sum(1 for v in series.values()
-                          if isinstance(v, dict) and v.get("provisional"))
-        payload = {
-            "source_id": sid, "metric": metric, "unit": unit,
-            "dial": spec["dial"], "url": f.url, "sha256": f.sha256,
-            "fetched_at": f.fetched_at, "points": len(series),
-            "provisional_points": provisional,
-            "provisional_note": PROVISIONAL_NOTES.get(sid) if provisional else None,
-            **extra,
-            "series": series,
-        }
-        (OUT / f"{metric}.json").write_text(json.dumps(payload, indent=2) + "\n")
-        manifest["series"][metric] = {
-            "source_id": sid, "points": len(series), "provisional": provisional,
-            "first": min(series) if series else None,
-            "last": max(series) if series else None,
-        }
-        if args.only:
-            manifest["series"][metric]["built_at"] = built_at
-        print(f"{len(series)} points  {min(series) if series else '-'} → {max(series) if series else '-'}")
+            provisional = sum(1 for v in series.values()
+                              if isinstance(v, dict) and v.get("provisional"))
+            payload = {
+                "source_id": sid, "metric": metric, "unit": unit,
+                "dial": spec["dial"], "url": f.url, "sha256": f.sha256,
+                "fetched_at": f.fetched_at, "points": len(series),
+                "provisional_points": provisional,
+                "provisional_note": PROVISIONAL_NOTES.get(sid) if provisional else None,
+                **extra,
+                "series": series,
+            }
+            (OUT / f"{metric}.json").write_text(json.dumps(payload, indent=2) + "\n")
+            manifest["series"][metric] = {
+                "source_id": sid, "points": len(series), "provisional": provisional,
+                "first": min(series) if series else None,
+                "last": max(series) if series else None,
+            }
+            if args.only:
+                manifest["series"][metric]["built_at"] = built_at
+            print(f"{len(series)} points  {min(series) if series else '-'} → {max(series) if series else '-'}")
+        except SourceError as e:
+            # One source failing must not abort the run or drop the others
+            # (ingest's rule: a visible hole beats a stale value). Its series
+            # file is left as it was, and the manifest keeps its old entry
+            # with the failure recorded beside it.
+            print(f"FAILED — {e}")
+            for metric, entry in old_series.items():
+                if entry.get("source_id") == sid:
+                    manifest["series"][metric] = {**entry, "last_failure": str(e),
+                                                  "failed_at": built_at}
 
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"\nwrote {len(manifest['series'])} series to {OUT.relative_to(ROOT)}")

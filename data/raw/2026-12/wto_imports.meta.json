@@ -1,0 +1,10 @@
+{
+  "source_id": "wto_imports",
+  "url": "https://api.wto.org/timeseries/v1/data?i=ITS_MTV_MM&r=all&lang=1&ps=2015-2026&fmt=csv&head=M&max=21920",
+  "status": 200,
+  "content_type": "application/zip",
+  "fetched_at": "2026-12-16T07:31:41+00:00",
+  "sha256": "5b3841d093c8397745c9d1d0b002d73ce86b9ef4a24ee8ee33830237e6705ea4",
+  "bytes": 129657,
+  "handler_version": "1"
+}

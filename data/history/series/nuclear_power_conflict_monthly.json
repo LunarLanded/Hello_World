@@ -5,9 +5,9 @@
   "dial": "nuclear",
   "url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
   "sha256": "8c941d84954e555ee2e54f40fa04d9203bf1e2f962203d0a9930966c4947c667",
-  "fetched_at": "2026-11-19T09:06:10+00:00",
-  "points": 141,
-  "provisional_points": 9,
+  "fetched_at": "2026-12-16T07:44:38+00:00",
+  "points": 142,
+  "provisional_points": 10,
   "provisional_note": "months after the full GED release come from UCDP's candidate files, which UCDP revises when the next full release lands; null months are ones no file on the downloads page covers. EVENT COUNTS DO NOT CARRY ACROSS THAT SEAM: candidate files code fewer, larger events (2026: 16 deaths per event against 9 in 2025, events roughly halved, deaths roughly level). Compare deaths across it, never events",
   "files": [
     {
@@ -21,9 +21,9 @@
       "covers": "2026-01..2026-09"
     },
     {
-      "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_9.csv",
-      "sha256": "20256b0d674f4c58d747c7c75ddc012eabfedf44ada22f436ef2d9a6405567d5",
-      "covers": "2026-09..2026-09"
+      "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+      "sha256": "4f985429c1c16cc06e9246f61a3c3e2950b6a5549c59d93813cd6b8723fbc7e0",
+      "covers": "2026-10..2026-10"
     }
   ],
   "series": {
@@ -1008,11 +1008,18 @@
       "deaths_12mo": 116519.3
     },
     "2026-09": {
-      "events": 526.6,
-      "deaths": 7154.6,
+      "events": 527.3,
+      "deaths": 7155.3,
       "provisional": true,
-      "source": "GEDEvent_v26_0_9.csv",
-      "deaths_12mo": 111933.3
+      "source": "GEDEvent_v26_01_26_09.csv",
+      "deaths_12mo": 111934.0
+    },
+    "2026-10": {
+      "events": 536.8,
+      "deaths": 6930.8,
+      "provisional": true,
+      "source": "GEDEvent_v26_0_10.csv",
+      "deaths_12mo": 107483.6
     }
   }
 }

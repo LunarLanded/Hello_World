@@ -1,0 +1,10 @@
+{
+  "source_id": "unsc_votes",
+  "url": "https://data.humdata.org/dataset/247debe6-dba4-49ea-bb42-85f9a84ea5c7/resource/1ee0af24-709d-45ce-b638-444ba902c36e/download/dppa-scvotes.csv",
+  "status": 200,
+  "content_type": "text/csv",
+  "fetched_at": "2026-12-16T07:30:54+00:00",
+  "sha256": "a06af5a7ca30c4800ae483ca32add6231d15c736daeff515cf26ec0696f469af",
+  "bytes": 744631,
+  "handler_version": "1"
+}

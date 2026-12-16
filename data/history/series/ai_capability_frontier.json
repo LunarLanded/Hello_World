@@ -4,10 +4,10 @@
   "unit": "METR task horizon (minutes) and its doubling time (months); ECI frontier (unitless)",
   "dial": "ai_shock",
   "url": "https://epoch.ai/data/benchmark_data.zip",
-  "sha256": "dc57c390fbfa783bdb9a7b6ba84ea9add0d718cdc557685d6f6798753de0ed38",
-  "fetched_at": "2026-11-19T08:39:40+00:00",
-  "points": 46,
-  "provisional_points": 7,
+  "sha256": "a43514d2900cf5b62aea67ee2fff1a3c0e0065ac054e3a77714eb8f973bad499",
+  "fetched_at": "2026-12-16T07:43:44+00:00",
+  "points": 47,
+  "provisional_points": 8,
   "provisional_note": "months after METR's newest evaluated release carry the last measured horizon as a FLOOR (metr_floor), not a measurement; the last 3 months of ECI may still move as benchmark runs accumulate",
   "series": {
     "2023-02": {
@@ -17,7 +17,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 101.38,
+      "eci_frontier": 102.15,
       "provisional": false
     },
     "2023-03": {
@@ -27,7 +27,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2023-04": {
@@ -37,7 +37,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2023-05": {
@@ -47,7 +47,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2023-06": {
@@ -57,7 +57,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2023-07": {
@@ -67,7 +67,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2023-08": {
@@ -77,7 +77,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2023-09": {
@@ -87,7 +87,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2023-10": {
@@ -97,7 +97,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2023-11": {
@@ -107,7 +107,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2023-12": {
@@ -117,7 +117,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 121.58,
+      "eci_frontier": 121.62,
       "provisional": false
     },
     "2024-01": {
@@ -127,7 +127,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 124.75,
+      "eci_frontier": 124.86,
       "provisional": false
     },
     "2024-02": {
@@ -137,7 +137,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 125.58,
+      "eci_frontier": 125.69,
       "provisional": false
     },
     "2024-03": {
@@ -147,7 +147,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 125.58,
+      "eci_frontier": 125.69,
       "provisional": false
     },
     "2024-04": {
@@ -157,7 +157,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 125.82,
+      "eci_frontier": 125.95,
       "provisional": false
     },
     "2024-05": {
@@ -167,7 +167,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": false,
-      "eci_frontier": 128.13,
+      "eci_frontier": 128.16,
       "provisional": false
     },
     "2024-06": {
@@ -207,7 +207,7 @@
       "metr_doubling_months_50": 9.0,
       "metr_doubling_months_80": 10.5,
       "metr_floor": false,
-      "eci_frontier": 135.28,
+      "eci_frontier": 135.33,
       "provisional": false
     },
     "2024-10": {
@@ -217,7 +217,7 @@
       "metr_doubling_months_50": 8.3,
       "metr_doubling_months_80": 10.5,
       "metr_floor": false,
-      "eci_frontier": 135.28,
+      "eci_frontier": 135.33,
       "provisional": false
     },
     "2024-11": {
@@ -227,7 +227,7 @@
       "metr_doubling_months_50": 8.3,
       "metr_doubling_months_80": 10.5,
       "metr_floor": false,
-      "eci_frontier": 135.28,
+      "eci_frontier": 135.33,
       "provisional": false
     },
     "2024-12": {
@@ -237,7 +237,7 @@
       "metr_doubling_months_50": 7.1,
       "metr_doubling_months_80": 7.8,
       "metr_floor": false,
-      "eci_frontier": 141.18,
+      "eci_frontier": 141.24,
       "provisional": false
     },
     "2025-01": {
@@ -247,7 +247,7 @@
       "metr_doubling_months_50": 7.1,
       "metr_doubling_months_80": 7.8,
       "metr_floor": false,
-      "eci_frontier": 141.18,
+      "eci_frontier": 141.24,
       "provisional": false
     },
     "2025-02": {
@@ -257,7 +257,7 @@
       "metr_doubling_months_50": 6.2,
       "metr_doubling_months_80": 6.4,
       "metr_floor": false,
-      "eci_frontier": 141.18,
+      "eci_frontier": 141.24,
       "provisional": false
     },
     "2025-03": {
@@ -267,7 +267,7 @@
       "metr_doubling_months_50": 3.2,
       "metr_doubling_months_80": 2.9,
       "metr_floor": false,
-      "eci_frontier": 144.05,
+      "eci_frontier": 144.02,
       "provisional": false
     },
     "2025-04": {
@@ -297,7 +297,7 @@
       "metr_doubling_months_50": 2.9,
       "metr_doubling_months_80": 2.6,
       "metr_floor": false,
-      "eci_frontier": 147.46,
+      "eci_frontier": 147.42,
       "provisional": false
     },
     "2025-07": {
@@ -307,7 +307,7 @@
       "metr_doubling_months_50": 2.9,
       "metr_doubling_months_80": 2.6,
       "metr_floor": false,
-      "eci_frontier": 147.46,
+      "eci_frontier": 147.42,
       "provisional": false
     },
     "2025-08": {
@@ -337,7 +337,7 @@
       "metr_doubling_months_50": 3.0,
       "metr_doubling_months_80": 2.9,
       "metr_floor": false,
-      "eci_frontier": 151.27,
+      "eci_frontier": 151.38,
       "provisional": false
     },
     "2025-11": {
@@ -347,7 +347,7 @@
       "metr_doubling_months_50": 3.5,
       "metr_doubling_months_80": 3.2,
       "metr_floor": false,
-      "eci_frontier": 153.04,
+      "eci_frontier": 152.93,
       "provisional": false
     },
     "2025-12": {
@@ -357,7 +357,7 @@
       "metr_doubling_months_50": 3.5,
       "metr_doubling_months_80": 3.3,
       "metr_floor": false,
-      "eci_frontier": 157.31,
+      "eci_frontier": 157.28,
       "provisional": false
     },
     "2026-01": {
@@ -367,7 +367,7 @@
       "metr_doubling_months_50": 3.5,
       "metr_doubling_months_80": 3.3,
       "metr_floor": false,
-      "eci_frontier": 157.31,
+      "eci_frontier": 157.28,
       "provisional": false
     },
     "2026-02": {
@@ -377,7 +377,7 @@
       "metr_doubling_months_50": 3.4,
       "metr_doubling_months_80": 3.6,
       "metr_floor": false,
-      "eci_frontier": 157.31,
+      "eci_frontier": 157.28,
       "provisional": false
     },
     "2026-03": {
@@ -387,7 +387,7 @@
       "metr_doubling_months_50": 3.4,
       "metr_doubling_months_80": 3.6,
       "metr_floor": false,
-      "eci_frontier": 160.32,
+      "eci_frontier": 160.15,
       "provisional": false
     },
     "2026-04": {
@@ -397,7 +397,7 @@
       "metr_doubling_months_50": 3.4,
       "metr_doubling_months_80": 3.5,
       "metr_floor": false,
-      "eci_frontier": 162.77,
+      "eci_frontier": 162.56,
       "provisional": false
     },
     "2026-05": {
@@ -407,7 +407,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": true,
-      "eci_frontier": 162.77,
+      "eci_frontier": 162.56,
       "provisional": true
     },
     "2026-06": {
@@ -417,7 +417,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": true,
-      "eci_frontier": 164.21,
+      "eci_frontier": 163.7,
       "provisional": true
     },
     "2026-07": {
@@ -427,7 +427,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": true,
-      "eci_frontier": 164.74,
+      "eci_frontier": 164.1,
       "provisional": true
     },
     "2026-08": {
@@ -437,7 +437,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": true,
-      "eci_frontier": 164.74,
+      "eci_frontier": 164.1,
       "provisional": true
     },
     "2026-09": {
@@ -447,7 +447,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": true,
-      "eci_frontier": 169.2,
+      "eci_frontier": 168.35,
       "provisional": true
     },
     "2026-10": {
@@ -457,7 +457,7 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": true,
-      "eci_frontier": 169.2,
+      "eci_frontier": 168.35,
       "provisional": true
     },
     "2026-11": {
@@ -467,7 +467,17 @@
       "metr_doubling_months_50": null,
       "metr_doubling_months_80": null,
       "metr_floor": true,
-      "eci_frontier": 174.17,
+      "eci_frontier": 172.26,
+      "provisional": true
+    },
+    "2026-12": {
+      "metr_horizon_50": 1044.8,
+      "metr_horizon_80": 185.9,
+      "metr_frontier_model": "claude-mythos-preview-early (Anthropic)",
+      "metr_doubling_months_50": null,
+      "metr_doubling_months_80": null,
+      "metr_floor": true,
+      "eci_frontier": 174.91,
       "provisional": true
     }
   }

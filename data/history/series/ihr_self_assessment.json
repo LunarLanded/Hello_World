@@ -4,8 +4,8 @@
   "unit": "States Parties filing the IHR annual self-assessment; mean and median self-assessed score (0-100, NOT comparable across editions); surveillance (C05) from 2021",
   "dial": "biological",
   "url": "https://ghoapi.azureedge.net/api/{SDGIHR,SDGIHR2018,SDGIHR2021}",
-  "sha256": "b223238fb3aef8be92282049091496d15a357aa5c83d60e96c4c2742bfd3d70e",
-  "fetched_at": "2026-11-19T08:39:37+00:00",
+  "sha256": "27a0aab495a36cc537fb08e28702b5b4040b4b3fccdad0fa50703b3f68210533",
+  "fetched_at": "2026-12-16T07:44:20+00:00",
   "points": 11,
   "provisional_points": 1,
   "provisional_note": "the newest reporting year is provisional: a State Party can still file late, so not_filed may shrink. who_updated is the latest date WHO changed any row for that year",
@@ -13,17 +13,17 @@
     {
       "table": "SDGIHR",
       "rows": 1481,
-      "sha256": "565101a59cf6b5276d7fc6029c198d8979bf0a4563d5afc40ab686d45bc56aa3"
+      "sha256": "afb68935071004c7e4b362b135a33f53bb60a0badfb250ad061fb82e7f77e4b0"
     },
     {
       "table": "SDGIHR2018",
       "rows": 723,
-      "sha256": "c0bdd17155fbf12d9d696cf0c6cf4afbc38365e20f99807ad28b4a0c89691a4a"
+      "sha256": "53017e384da9d8e0ffa017c7d0a7d23ae93d7ce95999b3f06bf416be2dd7d3d2"
     },
     {
       "table": "SDGIHR2021",
       "rows": 2142,
-      "sha256": "e960489c62dd89f41b37fd7f3d2168198da7fee42dce2801b3b5913a35ce9eac"
+      "sha256": "6ab00d9578cdadeb9211b773f227295ce0167eafa1627edf9b174819a84ee2cf"
     }
   ],
   "series": {

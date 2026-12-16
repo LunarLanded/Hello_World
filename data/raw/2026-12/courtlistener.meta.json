@@ -1,0 +1,10 @@
+{
+  "source_id": "courtlistener",
+  "url": "https://www.courtlistener.com/api/rest/v4/search/?q=impoundment&type=o",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-12-16T07:20:18+00:00",
+  "sha256": "83125cb7a0b8cbf9fbaa7b880e4d80b45675eac953c71d2ebc9b945b54e660a6",
+  "bytes": 48654,
+  "handler_version": "1"
+}

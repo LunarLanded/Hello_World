@@ -5,7 +5,7 @@
   "note": "Opinions mentioning executive orders. Narrows the haystack; coding non-compliance from them still needs a person. The five months that were rate-limit failures in the 2026-09-12 pull (2019-02, 2019-09, 2020-07, 2021-11, 2023-06) were filled with a token on 2026-11-19, with 2026-09 and 2026-10; see filled_months. Recent months may rise as late opinions are added.",
   "coverage_start": "2015-01",
   "fetched_at": "2026-09-12T16:34:31+00:00",
-  "points": 142,
+  "points": 143,
   "null_before_coverage": 0,
   "series": {
     "2015-01": 19,
@@ -149,17 +149,12 @@
     "2026-07": 29,
     "2026-08": 35,
     "2026-09": 18,
-    "2026-10": 30
+    "2026-10": 30,
+    "2026-11": 18
   },
   "fetch_failures": {},
-  "filled_at": "2026-11-19T09:52:02+00:00",
+  "filled_at": "2026-12-16T07:49:00+00:00",
   "filled_months": [
-    "2019-02",
-    "2019-09",
-    "2020-07",
-    "2021-11",
-    "2023-06",
-    "2026-09",
-    "2026-10"
+    "2026-11"
   ]
 }
