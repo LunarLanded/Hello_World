@@ -2,21 +2,21 @@
 
 **A monthly civilizational-risk index, built as a successor to the Doomsday Clock.**
 
-## Latest reading: November 2026 — 63.5 out of 100
+## Latest reading: November 2026 — 63.9 out of 100
 
 > **Draft. Not reviewed. Do not cite.** This reading's judgements were drafted
 > from public sources and have not yet been confirmed by the project's author
 > or checked by outside reviewers. The method is a v0.1 draft, and about 65%
 > of the headline's weight still rests on estimates rather than measured data.
 
-<img src="docs/assets/faces/2026-11.svg" alt="Hello_World November 2026 reading: headline 63.5 out of 100. Nuclear and great-power war 74; climate and Earth systems 69.3; biological 59; AI and automation shock 51.0 (low confidence); democratic integrity 64; global coordination capacity 63. Draft reading, not reviewed.">
+<img src="docs/assets/faces/2026-11.svg" alt="Hello_World November 2026 reading: headline 63.9 out of 100. Nuclear and great-power war 74; climate and Earth systems 70.9; biological 59; AI and automation shock 51.6 (low confidence); democratic integrity 64; global coordination capacity 63. Draft reading, not reviewed.">
 
 | Dial | Weight | Score | Band |
 | ---- | -----: | ----: | ---- |
 | Nuclear & great-power war | 20 | 74 | 60–79 |
-| Climate & Earth systems | 15 | 69.3 | 60–79 |
+| Climate & Earth systems | 15 | 70.9 | 60–79 |
 | Biological | 10 | 59 | 40–59 |
-| AI & automation shock | 20 | 51.0 | 40–59 (low confidence) |
+| AI & automation shock | 20 | 51.6 | 40–59 (low confidence) |
 | Democratic integrity | 20 | 64 | 60–79 |
 | Global coordination capacity | 15 | 63 | 60–79 |
 
@@ -71,10 +71,12 @@ The full argument and build plan is
 | 4 — Outside review | started 2026-11-28 with a review pack for November 2026 ([`review/phase4/`](review/phase4/README.md)); no reviewers yet |
 | 5 — Launch | not started |
 
-Two readings exist: September 2026 (62.7) and November 2026 (63.5). Both are
+Two readings exist: September 2026 (62.7) and November 2026 (63.9). Both are
 drafts. November updated the two dials that move with data (climate and AI)
 and carried the other four forward after checking each against its listed
-triggers.
+triggers. On 16 December those two dials were moved again to November's own
+data, which was not out when the reading was first scored on 20 November:
+63.5 became 63.9.
 
 A few data feeds are worth knowing about:
 

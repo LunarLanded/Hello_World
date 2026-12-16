@@ -22,6 +22,7 @@ your sheet. Missing evidence is a finding.
 
 ## Climate & Earth Systems (`climate`)
 
+- DECEMBER UPDATE: GISTEMP 12-month trailing anomaly 1.2875C through 2026-11; November monthly anomaly 1.72C — data/history/series/temperature_anomaly_12mo.json, archived data/raw/2026-12/gistemp.csv
 - GISTEMP 12-month trailing anomaly 1.245C through 2026-10 (1.208C through 2026-08 in the 2026-09 reading) — data/history/series/temperature_anomaly_12mo.json, archived data/raw/2026-11/gistemp.csv
 - NOVEMBER: COP31 revised draft of 19 November keeps an electrification goal but drops fossil fuel references; not adopted when scored — https://www.climatechangenews.com/2026/11/19/cop31-antalya-turkiye-australia-ministers-agremeent-fossil-fuels-electrification/
 - US formally withdrew from the Paris Agreement 2026-01-27 and initiated UNFCCC withdrawal 2026-01-07, the first state to do so — https://practicalaction.org/learning/cop/cop31/
@@ -53,6 +54,8 @@ your sheet. Missing evidence is a finding.
 
 ## AI & Automation Shock (`ai_shock`)
 
+- DECEMBER UPDATE: frontier training compute 9.4e26 FLOP, activity Herfindahl 0.0934 (~11 effective actors), 2026-11 point flagged provisional — data/history/series/frontier_compute.json, archived data/raw/2026-12/epoch_models.csv
+- DECEMBER UPDATE: postings gap 78.4 / 78.2 / 78.0 for September-November 2026 in the refreshed file — data/history/series/ai_exposed_postings.json, archived data/raw/2026-12/indeed_postings.csv.gz
 - Frontier training compute 9.4e26 FLOP (GPT-6 Astra, OpenAI, 2026-09-03), activity Herfindahl 0.0864 (~12 effective actors), 2026-10 point flagged provisional — data/history/series/frontier_compute.json, archived data/raw/2026-11/epoch_models.csv
 - NOVEMBER: postings gap (exposed / least exposed x 100) 80.0 in September, 79.8 in October 2026 — data/history/series/ai_exposed_postings.json, archived data/raw/2026-11/indeed_postings.csv.gz
 - EU AI Act in force; general-purpose models with systemic risk carry binding evaluation, mitigation and incident-reporting duties — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
