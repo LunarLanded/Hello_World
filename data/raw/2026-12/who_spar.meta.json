@@ -1,0 +1,10 @@
+{
+  "source_id": "who_spar",
+  "url": "https://ghoapi.azureedge.net/api/{SDGIHR,SDGIHR2018,SDGIHR2021}",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-12-16T07:30:46+00:00",
+  "sha256": "27a0aab495a36cc537fb08e28702b5b4040b4b3fccdad0fa50703b3f68210533",
+  "bytes": 2623470,
+  "handler_version": "1"
+}

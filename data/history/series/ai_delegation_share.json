@@ -3,9 +3,9 @@
   "metric": "ai_delegation_share",
   "unit": "% of classified Claude conversations in the automation bucket; mean AI autonomy (1-5)",
   "dial": "ai_shock",
-  "url": "https://huggingface.co/api/datasets/Anthropic/EconomicIndex @ 4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6",
-  "sha256": "20a172369ea34870cb2295cab371957b461a48b9065450c06a1e2ae4b755fa92",
-  "fetched_at": "2026-11-19T08:40:06+00:00",
+  "url": "https://huggingface.co/api/datasets/Anthropic/EconomicIndex @ f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9",
+  "sha256": "feb977685d7d6dfba9a7ffe9039eb8df9aa104b3b55dc0b9e622fa0f1f102f4a",
+  "fetched_at": "2026-12-16T07:45:37+00:00",
   "points": 5,
   "provisional_points": 0,
   "provisional_note": null,
@@ -13,56 +13,56 @@
   "files": [
     {
       "path": "release_2025_09_15/data/intermediate/aei_raw_1p_api_2025-08-04_to_2025-08-11.csv",
-      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6/release_2025_09_15/data/intermediate/aei_raw_1p_api_2025-08-04_to_2025-08-11.csv",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9/release_2025_09_15/data/intermediate/aei_raw_1p_api_2025-08-04_to_2025-08-11.csv",
       "bytes": 7027019,
       "sha256": "c0fc061ea7d4feb71a7bd88c528d54e2d3a11e2045574f1e1fb2d594eebffd0f",
       "rows": 33794
     },
     {
       "path": "release_2025_09_15/data/intermediate/aei_raw_claude_ai_2025-08-04_to_2025-08-11.csv",
-      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6/release_2025_09_15/data/intermediate/aei_raw_claude_ai_2025-08-04_to_2025-08-11.csv",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9/release_2025_09_15/data/intermediate/aei_raw_claude_ai_2025-08-04_to_2025-08-11.csv",
       "bytes": 18894517,
       "sha256": "c8ef9c5eee0c42febc73e358ecc7d2358e0a0ce3b50122c0c15ae8ec569aceff",
       "rows": 100062
     },
     {
       "path": "release_2026_01_15/data/intermediate/aei_raw_1p_api_2025-11-13_to_2025-11-20.csv",
-      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6/release_2026_01_15/data/intermediate/aei_raw_1p_api_2025-11-13_to_2025-11-20.csv",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9/release_2026_01_15/data/intermediate/aei_raw_1p_api_2025-11-13_to_2025-11-20.csv",
       "bytes": 41518256,
       "sha256": "432f8d14348ba384dd9c659fa7fdc85754cbae3b5a480c14a344ac4823d0e861",
       "rows": 187772
     },
     {
       "path": "release_2026_01_15/data/intermediate/aei_raw_claude_ai_2025-11-13_to_2025-11-20.csv",
-      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6/release_2026_01_15/data/intermediate/aei_raw_claude_ai_2025-11-13_to_2025-11-20.csv",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9/release_2026_01_15/data/intermediate/aei_raw_claude_ai_2025-11-13_to_2025-11-20.csv",
       "bytes": 94086309,
       "sha256": "70dc16780061b84d3f34ddf7fe5c978d65c99a5ef58afd78f9315f886a6a5873",
       "rows": 458778
     },
     {
       "path": "release_2026_03_24/data/aei_raw_1p_api_2026-02-05_to_2026-02-12.csv",
-      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6/release_2026_03_24/data/aei_raw_1p_api_2026-02-05_to_2026-02-12.csv",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9/release_2026_03_24/data/aei_raw_1p_api_2026-02-05_to_2026-02-12.csv",
       "bytes": 43957174,
       "sha256": "b3bcd68e7f6d820ffbb50a3c53d71ec2a122556fc2a38226cd86951a054bd4c8",
       "rows": 195156
     },
     {
       "path": "release_2026_03_24/data/aei_raw_claude_ai_2026-02-05_to_2026-02-12.csv",
-      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6/release_2026_03_24/data/aei_raw_claude_ai_2026-02-05_to_2026-02-12.csv",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9/release_2026_03_24/data/aei_raw_claude_ai_2026-02-05_to_2026-02-12.csv",
       "bytes": 103287181,
       "sha256": "69ebf6f9afc1e3be45caab172a84ae09e78bf41b97e1c310100d81c8a35a7433",
       "rows": 477717
     },
     {
       "path": "release_2026_06_26/data/aei_1p_api_2026-06-26.csv",
-      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6/release_2026_06_26/data/aei_1p_api_2026-06-26.csv",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9/release_2026_06_26/data/aei_1p_api_2026-06-26.csv",
       "bytes": 77282477,
       "sha256": "62197f003e001945ad130c2f26f5e07f3fda45ff41644df91444b04fd524a19f",
       "rows": 491705
     },
     {
       "path": "release_2026_06_26/data/aei_claude_ai_2026-06-26.csv",
-      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/4e5f69fab13a9c3f7d0dcc31a6f893a9818738f6/release_2026_06_26/data/aei_claude_ai_2026-06-26.csv",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9/release_2026_06_26/data/aei_claude_ai_2026-06-26.csv",
       "bytes": 219174671,
       "sha256": "f974b358bce0e5a8417510c61da4342234cd0de9d9d0b62acf4c6dbcf8ec7b68",
       "rows": 1636573

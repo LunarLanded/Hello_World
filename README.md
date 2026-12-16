@@ -66,7 +66,7 @@ The full argument and build plan is
 | ----- | ----- |
 | 0 — Frame: name, what midnight means, dials, weights | done |
 | 1 — Method: scoring bands, historical test dates | done for v0.1 (nine historical dates scored; see `docs/calibration.md`) |
-| 2 — Data: collect, score, rebuild 2015 to now | in progress: 27 of 29 data feeds return data; 122 months of dial history; 65% of headline weight still estimated |
+| 2 — Data: collect, score, rebuild 2015 to now | in progress: 26 of 29 data feeds return data; 125 months of dial history; 65% of headline weight still estimated |
 | 3 — Face: the clock image | first version done; the month-on-month change and trend arrow wait for two consecutive months |
 | 4 — Outside review | started 2026-11-28 with a review pack for November 2026 ([`review/phase4/`](review/phase4/README.md)); no reviewers yet |
 | 5 — Launch | not started |
@@ -83,6 +83,9 @@ A few data feeds are worth knowing about:
 - **Global Trade Alert** is used for one indicator, but its licence is for
   internal use only. None of its data is in this repository, and no reading
   built on it can be published without its permission.
+- **H5N1 human cases** (Our World in Data) stopped updating after July 2026,
+  so the handler now fails on purpose rather than serve a stale figure. Its
+  history up to July is kept.
 - **UCDP** (conflict data) now reads public file downloads and works, but does
   not yet feed a dial.
 

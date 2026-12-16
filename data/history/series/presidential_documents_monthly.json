@@ -5,7 +5,7 @@
   "note": "Volume of presidential documents. A rate, not a judgement \u2014 high volume is not itself bad, but it tracks rule by decree.",
   "coverage_start": "2015-01",
   "fetched_at": "2026-09-12T16:13:51+00:00",
-  "points": 140,
+  "points": 143,
   "null_before_coverage": 0,
   "series": {
     "2015-01": 11,
@@ -147,6 +147,16 @@
     "2026-05": 22,
     "2026-06": 17,
     "2026-07": 25,
-    "2026-08": 22
-  }
+    "2026-08": 22,
+    "2026-09": 26,
+    "2026-10": 21,
+    "2026-11": 15
+  },
+  "fetch_failures": {},
+  "filled_at": "2026-12-16T07:47:45+00:00",
+  "filled_months": [
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ]
 }

@@ -71,7 +71,7 @@ rationale until v0.2.
 tools/ingest.py    → data/raw/YYYY-MM/{id}.{ext} + {id}.meta.json  (archive first)
 tools/backfill.py  → data/history/series/*.json                    (whole-file sources)
 tools/backfill_ranged.py → data/history/series/*_monthly.json      (date-filterable sources)
-tools/score_series.py → data/history/dial-series-v0.1.json          (122 months)
+tools/score_series.py → data/history/dial-series-v0.1.json          (125 months)
 tools/score.py     → one month's reading from data/indicators/YYYY-MM.yml
 data/events/*.yml  ← hand-kept event logs, checked by tools/check_events.py
 ```
