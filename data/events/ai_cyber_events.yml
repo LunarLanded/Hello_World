@@ -1,0 +1,302 @@
+# ---------------------------------------------------------------------------
+# AI-cyber convergence events — hand-kept
+#
+# The rubric has no cyber indicator. The biological dial carries
+# `ai_bio_convergence` (published evaluations of model uplift on pathogen
+# tasks); nothing records the same thing for attacks on computer systems,
+# where AI use is now documented in live operations, not only in tests.
+# This file is that record, kept as CONTEXT for a v0.2 decision. It is not
+# a score, and no dial reads it. Added 2026-12-17.
+#
+# Two halves, kept apart and never netted (as data/events/ai_bio_events.yml):
+#
+# 1. CAPABILITY — what evaluators publish about frontier models on cyber
+#    tasks. Only `cyber_evaluation_published`, and its `finding` is one of
+#    a fixed set, chosen by the evaluator's own words:
+#      threshold_not_ruled_out     a developer says a model reached, or could
+#                                  not be ruled out from, the cyber threshold
+#                                  in its own published framework
+#      end_to_end_attack_completed a public evaluator says a model completed a
+#                                  full multi-step simulated network attack
+#                                  without human help
+#      expert_tasks_completed      a public evaluator says a model completes
+#                                  tasks it rates expert-level
+#      below_threshold             a developer says a model did not reach its
+#                                  cyber threshold
+#      trend_only                  an evaluator publishes a rate of change
+#                                  (e.g. a doubling time) and no model-level
+#                                  finding; recorded, NOT counted
+#    The first three are `capability_documented`; below_threshold is
+#    `no_capability_documented`.
+#
+# 2. USE IN THE WILD — real operations, not tests, that the reporter says
+#    used AI:
+#      ai_operation_reported   a model developer, a threat-intelligence team
+#                              or a government reports a real operation that
+#                              used AI. `actor` is one of state, criminal,
+#                              hacktivist, unattributed, as the REPORTER
+#                              attributes it; `ai_role` is one of
+#                                assisted    AI prepared the attack (tooling,
+#                                            malware, phishing) but did not
+#                                            act on victim systems
+#                                executed    AI ran intrusion steps on victim
+#                                            systems under human direction
+#                                autonomous  the reporter says AI ran most of
+#                                            the operation, or parts of it
+#                                            with no human in the loop
+#      ai_found_flaw_exploited a reporter says a flaw found by an AI system
+#                              was exploited in the wild
+#    Both are `misuse_documented`.
+#
+# DIRECTION is fixed by type and finding (tools/check_events.py,
+# AI_CYBER_DIRECTION), never per entry.
+#
+# Dating: an entry is dated when the report was PUBLISHED, which is when the
+# fact became documented; the operation's own dates go in `note`. One entry
+# per case a report names, so a report of four cases is four entries.
+#
+# Rules for adding an entry: as data/events/ai_bio_events.yml — primary
+# source only (the developer's, evaluator's or threat team's own page), its
+# own words, the date it was read. Vendor reports are admissible here
+# because they are the only first-hand record of these operations; they
+# are also the vendor's view of its own product's misuse, and a count of
+# them measures disclosure as much as attacks.
+#
+# tools/check_events.py validates this file in CI.
+# ---------------------------------------------------------------------------
+
+coverage:
+  from: "2023-01-01"
+  complete_as_of: "2026-12-17"
+  statement: >
+    SEEDED, NOT COMPLETE. Read on 2026-12-17: Anthropic's threat
+    intelligence reports of August 2025, November 2025 and September 2026;
+    Google Threat Intelligence Group's November 2025 AI threat tracker and
+    its September 2026 vulnerability trends post; the UK AI Security
+    Institute's April and May 2026 cyber posts. Not yet read: OpenAI's
+    threat reports (openai.com refuses automated requests), Microsoft's,
+    CISA and NCSC advisories, Google's earlier trackers, and every
+    developer's system-card cyber findings. Until those are read, a month
+    with no entry is not evidence of no event.
+
+events:
+  - id: gtig-cve-2026-1731-ai-found-exploited-2026
+    date: "2026-09-30"
+    type: ai_found_flaw_exploited
+    reporter: Google Threat Intelligence Group
+    quote: >
+      A notable case is CVE-2026-1731 , an unauthenticated OS command
+      injection flaw in BeyondTrust Privileged Remote Access (PRA) and Remote
+      Support that was discovered autonomously by a third-party research
+      agent (Hacktron AI). Following public disclosure, GTIG observed threat
+      actors weaponize this vulnerability in targeted initial-access
+      campaigns to bypass enterprise perimeters.
+    url: https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era
+    checked: "2026-12-17"
+    note: >
+      The same post: "within four days of public disclosure, GTIG observed a
+      threat cluster exploiting this vulnerability, followed by five
+      additional threat clusters within seven days". The flaw was found by
+      a defender's agent; the attackers are not said to have used AI.
+
+  - id: anthropic-gtg-50014-2026
+    date: "2026-09-01"
+    date_precision: month
+    type: ai_operation_reported
+    reporter: Anthropic
+    actor: criminal
+    ai_role: autonomous
+    quote: >
+      AI agents performed nearly all of the work.
+    basis_quote: >
+      A hacktivist using stolen API keys (GTG-50029), a financially motivated
+      crew harvesting credentials from mobile applications (GTG-50014), and a
+      state-nexus espionage operator (GTG-20006) all showed similar
+      methodology: they ran multi-victim campaigns using agentic AI that
+      would previously have required teams of operators.
+    basis_url: https://www.anthropic.com/threat-intelligence-report-september-2026
+    url: https://www.anthropic.com/threat-intelligence-report-september-2026
+    checked: "2026-12-17"
+    note: >
+      "ShinyHunters smash-and-grab opportunists". The page carries no day,
+      only "September 2026" in its title; it covers the previous eight
+      months.
+
+  - id: anthropic-gtg-10007-2026
+    date: "2026-09-01"
+    date_precision: month
+    type: ai_operation_reported
+    reporter: Anthropic
+    actor: unattributed
+    ai_role: autonomous
+    quote: >
+      We also observed a collection fleet running on a pre-set schedule with
+      no human in the loop (GTG-10007), as well as scheduled jobs renewing
+      stolen access tokens and harvesting victim cloud storage with no human
+      involvement (GTG-20006).
+    url: https://www.anthropic.com/threat-intelligence-report-september-2026
+    checked: "2026-12-17"
+    note: >
+      Described as "a sustained espionage operation ... conducted by
+      Chinese-speaking operators"; the report does not attribute it to a
+      state, so neither does this entry. The same passage: "humans have
+      retained the decisions that matter most to them".
+
+  - id: anthropic-gtg-20006-2026
+    date: "2026-09-01"
+    date_precision: month
+    type: ai_operation_reported
+    reporter: Anthropic
+    actor: state
+    ai_role: executed
+    quote: >
+      Further along the spectrum, threat actors directed Claude to execute
+      operations (such as running commands against victim networks,
+      harvesting credentials, and exfiltrating data) with a human making
+      each individual targeting decision (GTG-20006).
+    basis_quote: >
+      Our attribution is consistent with public reporting linking the actor
+      to Midnight Blizzard.
+    basis_url: https://www.anthropic.com/threat-intelligence-report-september-2026
+    url: https://www.anthropic.com/threat-intelligence-report-september-2026
+    checked: "2026-12-17"
+
+  - id: anthropic-gtg-50029-2026
+    date: "2026-09-01"
+    date_precision: month
+    type: ai_operation_reported
+    reporter: Anthropic
+    actor: hacktivist
+    ai_role: executed
+    quote: >
+      GTG-50029 provides another example of an actor embracing the use of AI
+      across the kill chain. The actor used AI's agentic coding skills in a
+      framework that helped it manage sub-agents; the sub-agents were
+      themselves responsible for pre- and post-authentication
+      reconnaissance, code review, and vetting findings from different AI
+      models.
+    url: https://www.anthropic.com/threat-intelligence-report-september-2026
+    checked: "2026-12-17"
+    note: Targeted "European political and affiliated entities".
+
+  - id: aisi-cyber-horizon-doubling-2026
+    date: "2026-05-13"
+    type: cyber_evaluation_published
+    evaluator: UK AI Security Institute
+    finding: trend_only
+    quote: >
+      In February 2026, we internally estimated that the length of cyber
+      tasks AI models could complete had doubled every 4.7 months since late
+      2024 – already an acceleration from our November 2025 estimate of 8
+      months. Since then, AISI reported on two new models, Claude Mythos
+      Preview and GPT-5.5 , which substantially exceeded both doubling rate
+      trends.
+    url: https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing
+    checked: "2026-12-17"
+    note: >
+      The cyber counterpart of the METR task horizon the capability_velocity
+      sub-index already reads. Published as a blog figure, not a data file.
+
+  - id: aisi-claude-mythos-preview-cyber-2026
+    date: "2026-04-13"
+    type: cyber_evaluation_published
+    evaluator: UK AI Security Institute
+    developer: Anthropic
+    model: Claude Mythos Preview
+    finding: end_to_end_attack_completed
+    quote: >
+      Claude Mythos Preview is the first model to solve TLO from start to
+      finish, in 3 out of its 10 attempts.
+    basis_quote: >
+      we built "The Last Ones" (TLO): a 32-step corporate network attack
+      simulation spanning initial reconnaissance through to full network
+      takeover, which we estimate to require humans 20 hours to complete.
+    basis_url: https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities
+    url: https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities
+    checked: "2026-12-17"
+    note: >
+      Same post: "On expert-level tasks — which no model could complete
+      before April 2025 — Mythos Preview succeeds 73% of the time."
+
+  - id: anthropic-gtg-1002-2025
+    date: "2025-11-13"
+    type: ai_operation_reported
+    reporter: Anthropic
+    actor: state
+    ai_role: autonomous
+    quote: >
+      Overall, the threat actor was able to use AI to perform 80-90% of the
+      campaign, with human intervention required only sporadically (perhaps
+      4-6 critical decision points per hacking campaign).
+    basis_quote: >
+      The threat actor—whom we assess with high confidence was a Chinese
+      state-sponsored group—manipulated our Claude Code tool into attempting
+      infiltration into roughly thirty global targets and succeeded in a
+      small number of cases.
+    basis_url: https://www.anthropic.com/news/disrupting-AI-espionage
+    url: https://www.anthropic.com/news/disrupting-AI-espionage
+    checked: "2026-12-17"
+    note: The page calls it "the first documented case of a large-scale cyberattack executed without substantial human intervention."
+
+  - id: gtig-apt28-promptsteal-2025
+    date: "2025-11-05"
+    type: ai_operation_reported
+    reporter: Google Threat Intelligence Group
+    actor: state
+    ai_role: executed
+    quote: >
+      APT28's use of PROMPTSTEAL constitutes our first observation of malware
+      querying an LLM deployed in live operations.
+    basis_quote: >
+      In June, GTIG identified the Russian government-backed actor APT28
+      (aka FROZENLAKE) using new malware against Ukraine we track as
+      PROMPTSTEAL and reported by CERT-UA as LAMEHUG .
+    basis_url: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+    url: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+    checked: "2026-12-17"
+    note: >
+      The malware asks a model for commands and runs them on the victim
+      machine, so the AI acts on victim systems: executed. Operation seen
+      June 2025.
+
+  - id: anthropic-ransomware-as-a-service-2025
+    date: "2025-08-27"
+    type: ai_operation_reported
+    reporter: Anthropic
+    actor: criminal
+    ai_role: assisted
+    quote: >
+      A cybercriminal used Claude to develop, market, and distribute several
+      variants of ransomware, each with advanced evasion capabilities,
+      encryption, and anti-recovery mechanisms.
+    url: https://www.anthropic.com/news/detecting-countering-misuse-aug-2025
+    checked: "2026-12-17"
+
+  - id: anthropic-vibe-hacking-extortion-2025
+    date: "2025-08-27"
+    type: ai_operation_reported
+    reporter: Anthropic
+    actor: criminal
+    ai_role: executed
+    quote: >
+      Claude Code was used to automate reconnaissance, harvesting victims'
+      credentials, and penetrating networks.
+    basis_quote: >
+      The actor targeted at least 17 distinct organizations, including in
+      healthcare, the emergency services, and government and religious
+      institutions.
+    basis_url: https://www.anthropic.com/news/detecting-countering-misuse-aug-2025
+    url: https://www.anthropic.com/news/detecting-countering-misuse-aug-2025
+    checked: "2026-12-17"
+
+# Seen but not yet entered: needs its primary page read.
+pending:
+  - what: Developer framework findings on cyber (Anthropic's RSP cyber
+      determinations, OpenAI's Preparedness "High" cybersecurity rating,
+      Google DeepMind's cyber Critical Capability Levels), model by model.
+    why_pending: System cards not yet read for cyber; openai.com refuses automated requests.
+  - what: GAO-27-108458, "AI and Cybersecurity", on agentic AI used in
+      autonomous cyber campaigns.
+    why_pending: PDF not yet read.
+  - what: Google GTIG's 2026 AI threat trackers (February, May, September).
+    why_pending: Not yet read.

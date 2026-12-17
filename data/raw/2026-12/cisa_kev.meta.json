@@ -1,0 +1,11 @@
+{
+  "source_id": "cisa_kev",
+  "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-12-17T08:03:26+00:00",
+  "sha256": "e0db6314adf0ad784753d9afb371cf848a98ecd849be06aa226b7de25ec86ffa",
+  "bytes": 1980560,
+  "stored": "gzip; sha256 and bytes are of the uncompressed body",
+  "handler_version": "1"
+}

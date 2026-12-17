@@ -83,12 +83,13 @@ changed at a redesign, **did not hold**: both are current.
 
 ## What is actually running
 
-`tools/ingest.py` registers **thirty handlers**: the seven verified open
+`tools/ingest.py` registers **thirty-two handlers**: the seven verified open
 endpoints above, Census BTOS, the UN Security Council veto and voting datasets,
 the two UCDP file downloads, the Geopolitical Risk and Trade Policy Uncertainty
 indices, OWID's H5N1 case counts and WHO's own H5N1 running total, WHO FluNet, WHO's IHR self-assessments, V-Dem's democracy indices, FAS's warhead estimates (via Our World in Data), Epoch's benchmarking hub, the
 Anthropic Economic Index, Indeed Hiring Lab's job postings, the AI Incident
-Database, and six key-gated sources (BLS, ACLED, Global Trade
+Database, CISA's Known Exploited Vulnerabilities catalogue and the CVE
+Program's record list (both context only, see below), and six key-gated sources (BLS, ACLED, Global Trade
 Alert, Congress.gov impeachment resolutions, and two from the WTO Timeseries
 API). Every handler archives the raw response to
 `data/raw/YYYY-MM/` with a `.meta.json` carrying URL, UTC fetch time, sha256,
@@ -107,13 +108,21 @@ table extracted from FAS's own page (and that page's SHA-256) to check them
 against.
 `indeed_postings` archives its 12 MB file gzipped, with the SHA-256 of the file
 as downloaded.
+`cve_list` reads the CVE Program's daily baseline zip (671 MB, every record
+in CVE JSON 5) and archives an extract: monthly counts, every record whose
+credits name an AI finder with the credits that matched, and the
+publication date of every flaw in CISA's catalogue, with the zip's URL,
+size and SHA-256. Setting `CVELIST_DIR` to a local cvelistV5 checkout reads
+that instead and records its commit; the first extract (2026-12-17) was
+made that way. `cisa_kev` and `cve_list` feed no dial: they are context
+for a possible v0.2 cyber indicator (`docs/series.md`, "AI and cyber").
 
-**Twenty-seven of the thirty return observations.** The unkeyed handlers do,
+**Twenty-nine of the thirty-two return observations.** The unkeyed handlers do,
 `bls_labour` joined them on 2026-09-13, the two UCDP handlers,
 `unsc_votes`, `gpr`, `owid_h5n1` and `who_flunet` on 2026-09-23,
 `epoch_benchmarks`, `anthropic_aei` and `tpu` on 2026-09-24, and
 `congress_impeach` on 2026-10-02, and `indeed_postings` and `aiid` on 2026-10-04, and `wto_imports`, `wto_tariffs`, `who_spar`, `vdem` and
-`fas_warheads` on 2026-10-05, and `who_wpro_h5n1` on 2026-12-17.
+`fas_warheads` on 2026-10-05, and `who_wpro_h5n1`, `cisa_kev` and `cve_list` on 2026-12-17.
 `owid_h5n1` returned observations until its file stopped moving.
 The three that do not:
 

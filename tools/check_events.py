@@ -51,6 +51,10 @@ that assertion. It covers ten files:
     URL and a read date; a biology evaluation names its developer or
     evaluator and a finding from the fixed set, and a screening event names
     its jurisdiction and instrument.
+  * ai_cyber_events.yml — every event has a known type, a quote, a source
+    URL and a read date; a cyber evaluation names its developer or
+    evaluator and a finding from the fixed set; a reported operation names
+    its reporter, an actor and an AI role from the fixed sets.
 
 A typo in a finding, a type or a date is a build failure, the same as a typo
 in a method file.
@@ -113,6 +117,7 @@ PROVENANCE = ROOT / "data/events/ai_provenance_events.yml"
 AI_GOV = ROOT / "data/events/ai_governance_events.yml"
 AI_BIO = ROOT / "data/events/ai_bio_events.yml"
 BIOSEC = ROOT / "data/events/biosecurity_events.yml"
+AI_CYBER = ROOT / "data/events/ai_cyber_events.yml"
 
 REQUIRED = ["id", "date", "agency", "subject", "finding", "conclusion", "url", "checked"]
 FINDINGS = {"violation", "no_violation", "mixed"}
@@ -894,6 +899,77 @@ def ai_bio_status(events: list[dict], month: str,
     return uplift, screening
 
 
+# AI and cyber: a cyber evaluation's direction is set by its finding; every
+# other event's by its type. None = recorded, not counted. Context only: no
+# dial reads this log in method v0.1.
+AI_CYBER_FINDING = {
+    "threshold_not_ruled_out": "capability_documented",
+    "end_to_end_attack_completed": "capability_documented",
+    "expert_tasks_completed": "capability_documented",
+    "below_threshold": "no_capability_documented",
+    "trend_only": None,
+}
+AI_CYBER_DIRECTION = {
+    "ai_operation_reported": "misuse_documented",
+    "ai_found_flaw_exploited": "misuse_documented",
+}
+AI_CYBER_ACTORS = {"state", "criminal", "hacktivist", "unattributed"}
+AI_CYBER_ROLES = ["assisted", "executed", "autonomous"]   # in rising order
+
+
+def ai_cyber_direction(e: dict) -> str | None:
+    if e["type"] == "cyber_evaluation_published":
+        return AI_CYBER_FINDING[e["finding"]]
+    return AI_CYBER_DIRECTION[e["type"]]
+
+
+def check_ai_cyber(doc: dict) -> tuple[list[str], list[dict]]:
+    problems, events = _check_dated_log("ai_cyber", doc, EVENT_REQUIRED)
+    for e in events:
+        who, t = e.get("id", "<no id>"), e.get("type")
+        if t != "cyber_evaluation_published" and t not in AI_CYBER_DIRECTION:
+            problems.append(f"{who}: type {t!r} not one of "
+                            f"{sorted(AI_CYBER_DIRECTION) + ['cyber_evaluation_published']}")
+            continue
+        problems += _check_basis_and_precision(e)
+        if t == "cyber_evaluation_published":
+            if e.get("finding") not in AI_CYBER_FINDING:
+                problems.append(f"{who}: finding {e.get('finding')!r} not one of "
+                                f"{sorted(AI_CYBER_FINDING)}")
+            if not (e.get("developer") or e.get("evaluator")):
+                problems.append(f"{who}: names neither developer nor evaluator")
+            if e.get("finding") in ("threshold_not_ruled_out", "below_threshold") \
+                    and not e.get("developer"):
+                problems.append(f"{who}: a threshold finding is a developer's, under its framework")
+            if e.get("finding") in ("end_to_end_attack_completed", "expert_tasks_completed") \
+                    and not e.get("evaluator"):
+                problems.append(f"{who}: a task finding is a public evaluator's")
+        elif e.get("finding"):
+            problems.append(f"{who}: only cyber_evaluation_published carries a finding")
+        if t in AI_CYBER_DIRECTION and not e.get("reporter"):
+            problems.append(f"{who}: {t} names its reporter")
+        if t == "ai_operation_reported":
+            if e.get("actor") not in AI_CYBER_ACTORS:
+                problems.append(f"{who}: actor {e.get('actor')!r} not one of {sorted(AI_CYBER_ACTORS)}")
+            if e.get("ai_role") not in AI_CYBER_ROLES:
+                problems.append(f"{who}: ai_role {e.get('ai_role')!r} not one of {AI_CYBER_ROLES}")
+        elif e.get("ai_role") or e.get("actor"):
+            problems.append(f"{who}: only ai_operation_reported carries actor and ai_role")
+    return problems, events
+
+
+def ai_cyber_status(events: list[dict], month: str) -> tuple[str, str]:
+    """By the end of `month`: the highest AI role reported in a real
+    operation (or 'none'), and the first capability_documented date."""
+    y, m = int(month[:4]), int(month[5:7])
+    end = date(y + (m == 12), m % 12 + 1, 1)
+    upto = [e for e in events if _date(e["date"]) < end]
+    roles = [AI_CYBER_ROLES.index(e["ai_role"]) for e in upto
+             if e["type"] == "ai_operation_reported"]
+    cap = sorted(e["date"] for e in upto if ai_cyber_direction(e) == "capability_documented")
+    return (AI_CYBER_ROLES[max(roles)] if roles else "none"), (cap[0] if cap else "none")
+
+
 # Biosecurity governance: a BWC event sets the verification stage or is
 # recorded; a research-oversight event sets the jurisdiction's status or is
 # recorded. No direction: see the file's header.
@@ -1029,6 +1105,7 @@ def main() -> None:
     gdoc = yaml.safe_load(AI_GOV.read_text())
     bdoc = yaml.safe_load(AI_BIO.read_text())
     sdoc = yaml.safe_load(BIOSEC.read_text())
+    cdoc = yaml.safe_load(AI_CYBER.read_text())
     treaty_ids = {e.get("id") for e in tdoc.get("events") or []}
     for path, (bad, _) in ((TREATIES, check_treaties(tdoc)), (ALLIANCES, check_alliances(adoc)),
                            (NUCLEAR, check_nuclear(ndoc, treaty_ids)),
@@ -1040,7 +1117,8 @@ def main() -> None:
                            (PROVENANCE, check_provenance(vdoc)),
                            (AI_GOV, check_ai_governance(gdoc)),
                            (AI_BIO, check_ai_bio(bdoc)),
-                           (BIOSEC, check_biosecurity(sdoc))):
+                           (BIOSEC, check_biosecurity(sdoc)),
+                           (AI_CYBER, check_ai_cyber(cdoc))):
         if bad:
             sys.exit(f"{path.relative_to(ROOT)} invalid:\n  " + "\n  ".join(bad))
 
@@ -1242,6 +1320,19 @@ def main() -> None:
                 changes.append(f"{e['date']} {now}")
         print(f"  {where} research oversight changed {len(changes)} times since "
               f"{sdoc['coverage']['from']}: {', '.join(changes)}")
+
+    cev = cdoc["events"]
+    as_of = cdoc["coverage"]["complete_as_of"]
+    print(f"ok — {AI_CYBER.relative_to(ROOT)}: {len(cev)} events "
+          f"({sum(1 for e in cev if ai_cyber_direction(e))} counted), "
+          f"{len(cdoc.get('pending') or [])} pending a primary source, complete as of {as_of} "
+          "(context only; capability and use in the wild side by side, never netted)")
+    for y, c in sorted(_yearly(cev, ai_cyber_direction).items()):
+        print(f"  {y}: " + ", ".join(f"{n} {k}" for k, n in sorted(c.items())))
+    for month in ["2024-12", "2025-06", "2025-12", as_of[:7]]:
+        role, cap = ai_cyber_status(cev, month)
+        print(f"  at {month}: highest AI role in a reported operation {role}; "
+              f"capability documented since {cap}")
 
 if __name__ == "__main__":
     main()

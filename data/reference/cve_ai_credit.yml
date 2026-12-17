@@ -1,0 +1,95 @@
+# Which CVE records count as found with AI, by their credits.
+#
+# Read by the `cve_list` handler in tools/ingest.py. Context only: no rubric
+# indicator reads it in method v0.1 (see docs/series.md, "AI-found
+# vulnerabilities").
+#
+# The rule, version 2026-12-17:
+#
+#   A PUBLISHED CVE record counts when any `value` in its CNA container's
+#   `credits` list contains a term below, or (named_ai_whole_value) is
+#   exactly one of those values. Matching is case-insensitive, on
+#   whole words (a term may end in * to match any ending); hyphens and spaces
+#   inside a term match each other. Two tiers, reported separately:
+#
+#   named_ai    the credit names an AI model, product or agent. The floor.
+#   ai_program  the credit names an organisation whose vulnerability research
+#               it describes as AI-driven, or an AI developer's own security
+#               team, without naming a model. A record matching both tiers
+#               is named_ai only.
+#
+#   Nothing else decides it: no hand additions, no hand removals. Where the
+#   rule is wrong about a record, that goes in docs/series.md, and the fix is
+#   a new dated version of this file, never a quiet edit.
+#
+# HONEST ABOUT HOW THIS WAS MADE: unlike aiid_election_synthetic.yml, this
+# version was written AFTER reading the 2025-26 credit strings (379 distinct
+# strings matched a loose search for AI terms). It is therefore fitted to
+# what was seen; the next version must be fixed before it is run.
+#
+# What it cannot see: most CVE records carry no credit at all (CNAs fill the
+# field at their discretion), and a credit naming a person who used AI
+# privately looks like any other person. The count is a FLOOR on AI-found
+# flaws, and it also moves when CNAs change how they credit.
+#
+# Deliberately left out:
+#   - bare "AI": "Adversa AI", "Horizon3.ai" and many security firms carry
+#     it in their names without their findings being AI-found.
+#   - "agent" alone: "user agent", "agent" products.
+#   - "Opus", "Sonnet", "Fable", "Haiku" alone: words with other meanings;
+#     credits naming them name "Claude" or "Anthropic" too.
+#   - "Copilot", "Cursor": products named in CVEs about themselves.
+#   - "Qwen", "DeepSeek": the only 2025-26 hit was a VulDB user handle.
+#   - Fuzzers and static analysers (OSS-Fuzz, CodeQL, syzbot): automated, not AI.
+
+version: 2026-12-17
+field: containers.cna.credits[].value
+
+# "Claude" is also a given name ("Claude Martino", "Claude Ndanda" are
+# people), so it counts only as a whole credit or in these phrases.
+named_ai_whole_value:
+  - claude
+
+named_ai:
+  - claude code
+  - claude opus*
+  - claude sonnet*
+  - claude haiku*
+  - claude fable*
+  - claude mythos*
+  - claude security*
+  - claude agent*
+  - claude and
+  - claude (anthropic*
+  - with claude
+  - using claude
+  - by claude
+  - codex
+  - chatgpt
+  - gpt-*
+  - gemini
+  - big sleep
+  - codemender
+  - aardvark
+  - mythos
+  - llm*
+  - ai agent*
+  - ai sast
+  - ai-assisted
+  - ai-powered
+  - code security ai
+
+ai_program:
+  - anthropic
+  - openai
+  - aisle
+  - aisle.com
+  - xbow
+  - depthfirst
+  - zeropath
+  - hacktron
+  - zast.ai
+  - striga.ai
+  - bugbunny.ai
+  - mopmonk*
+  - ai security research

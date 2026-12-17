@@ -66,7 +66,7 @@ The full argument and build plan is
 | ----- | ----- |
 | 0 — Frame: name, what midnight means, dials, weights | done |
 | 1 — Method: scoring bands, historical test dates | done for v0.1 (nine historical dates scored; see `docs/calibration.md`) |
-| 2 — Data: collect, score, rebuild 2015 to now | in progress: 26 of 29 data feeds return data; 125 months of dial history; 65% of headline weight still estimated |
+| 2 — Data: collect, score, rebuild 2015 to now | in progress: 29 of 32 data feeds return data; 125 months of dial history; 65% of headline weight still estimated |
 | 3 — Face: the clock image | first version done; the month-on-month change and trend arrow wait for two consecutive months |
 | 4 — Outside review | started 2026-11-28 with a review pack for November 2026 ([`review/phase4/`](review/phase4/README.md)); no reviewers yet |
 | 5 — Launch | not started |
@@ -94,6 +94,12 @@ A few data feeds are worth knowing about:
   differently and are not joined.
 - **UCDP** (conflict data) now reads public file downloads and works, but does
   not yet feed a dial.
+- **AI and cyber attacks** are not yet scored: method v0.1 has no cyber
+  measure. Two new feeds collect the evidence for adding one in v0.2: the
+  official list of software flaws, counting those credited to AI finders
+  (about 2,100 in 2026 against 149 in 2025), and the US government's list
+  of flaws attackers are using. A hand-kept log records reported attacks
+  that used AI. See "AI and cyber" in [`docs/series.md`](docs/series.md).
 
 The full feed-by-feed picture is in [`docs/sources.md`](docs/sources.md). Most
 series that have been collected turned out *not* to be safe to wire straight

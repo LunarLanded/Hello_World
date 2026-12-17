@@ -47,7 +47,8 @@ OUT = ROOT / "data" / "history" / "series"
 # Sources whose single response contains the full history.
 BACKFILLABLE = ["gistemp", "owid_co2", "epoch_models", "unsc_vetoes", "unsc_votes",
                 "ucdp_prio", "gpr", "owid_h5n1", "epoch_benchmarks", "tpu",
-                "wto_imports", "wto_tariffs", "indeed_postings", "aiid", "who_gho", "who_spar", "vdem", "fas_warheads"]
+                "wto_imports", "wto_tariffs", "indeed_postings", "aiid", "who_gho", "who_spar", "vdem", "fas_warheads",
+                "cisa_kev", "cve_list"]
 # Sources whose history lives in a different file from the one ingest reads.
 SEPARATE_HISTORY = ["ucdp_ged", "who_flunet", "anthropic_aei", "gta",
                     "congress_impeach"]
@@ -65,6 +66,14 @@ SEPARATE_HISTORY = ["ucdp_ged", "who_flunet", "anthropic_aei", "gta",
 # Points inside the lag window are still emitted — suppressing them would hide
 # the gap — but flagged provisional so nothing downstream scores them.
 EPOCH_REPORTING_LAG_MONTHS = 9
+
+# KEV opened on 2021-11-03 by loading a backlog of flaws exploited over the
+# years before; listings in its first months are history, not news. Declared
+# from the catalogue's launch, not measured.
+KEV_BACKLOG_END = "2022-07"
+# A CVE record's credits can be added after publication. Declared, not yet
+# measured: compare two extracts a few months apart to measure it.
+CVE_CREDIT_LAG_MONTHS = 3
 
 
 def monthly_12m_mean(obs: list[Observation], start: str) -> dict[str, float]:
@@ -800,6 +809,83 @@ def warheads_annual(f: Fetched, start: str) -> tuple[dict[str, dict], dict]:
     return years, newest
 
 
+def _months_between(first: str, last: str) -> list[str]:
+    out, m = [], first
+    while m <= last:
+        out.append(m)
+        m = _shift_month(m, 1)
+    return out
+
+
+def kev_monthly(obs: list[Observation], start: str, fetched_month: str) -> dict:
+    """Flaws CISA listed as exploited, by month listed, with trailing-12-month
+    sums. Every month from the catalogue's opening is filled, so a month with
+    no listing is a 0. The month of the fetch is provisional (not over)."""
+    keys = ("kev_added", "kev_ransomware_known")
+    raw: dict[str, dict[str, int]] = defaultdict(lambda: dict.fromkeys(keys, 0))
+    for o in obs:
+        raw[o.as_of][o.metric] += int(o.value)
+    months = _months_between(min(raw), fetched_month)
+    out = {}
+    for i, m in enumerate(months):
+        if m < start:
+            continue
+        win = months[max(0, i - 11):i + 1]
+        row = dict(raw[m])
+        for k in keys:
+            row[f"{k}_12mo"] = sum(raw[w][k] for w in win)
+        if m < KEV_BACKLOG_END:
+            row["backlog"] = True
+        if m == fetched_month:
+            row["provisional"] = True
+        out[m] = row
+    return out
+
+
+def cve_monthly(obs: list[Observation], start: str, fetched_month: str) -> dict:
+    """CVE records by publication month: all, the Linux kernel CNA's, those
+    with any credit, and those crediting AI (named_ai, ai_program; a floor).
+    Beside them, for flaws CISA listed as exploited in the month, the median
+    days from the CVE's publication to the listing, and how many were listed
+    within 30 days of publication (`kev_within_30d`): old flaws listed late
+    and new flaws exploited fast are different facts. `kev_ai_credited`
+    counts, by month listed, AI-credited flaws that CISA later listed as
+    exploited."""
+    keys = ("published", "linux_kernel", "with_credit", "named_ai", "ai_program",
+            "kev_ai_credited")
+    raw: dict[str, dict[str, int]] = defaultdict(lambda: dict.fromkeys(keys, 0))
+    lags: dict[str, list[int]] = defaultdict(list)
+    for o in obs:
+        if o.metric == "kev_days_after_publication":
+            lags[o.as_of].append(int(o.value))
+        else:
+            raw[o.as_of][o.metric] += int(o.value)
+    months = _months_between(min(start, min(raw)), fetched_month)
+    out = {}
+    for i, m in enumerate(months):
+        if m < start:
+            continue
+        win = months[max(0, i - 11):i + 1]
+        row = dict(raw[m])
+        row["ai_credited"] = row["named_ai"] + row["ai_program"]
+        for k in keys:
+            row[f"{k}_12mo"] = sum(raw[w][k] for w in win)
+        row["ai_credited_12mo"] = row["named_ai_12mo"] + row["ai_program_12mo"]
+        cr = row["with_credit_12mo"]
+        row["ai_share_of_credited_12mo"] = (
+            round(100 * row["ai_credited_12mo"] / cr, 2) if cr else None)
+        lag = sorted(lags.get(m, []))
+        row["kev_listed"] = len(lag)
+        row["kev_median_days_after_publication"] = (
+            lag[len(lag) // 2] if len(lag) % 2 else
+            (lag[len(lag) // 2 - 1] + lag[len(lag) // 2]) / 2) if lag else None
+        row["kev_within_30d"] = sum(1 for x in lag if x <= 30)
+        if m > _shift_month(fetched_month, -CVE_CREDIT_LAG_MONTHS):
+            row["provisional"] = True
+        out[m] = row
+    return out
+
+
 PROVISIONAL_NOTES = {
     "fas_warheads": ("the newest year is provisional: FAS revises earlier "
                      "estimates as information emerges, and OWID replaces the "
@@ -830,6 +916,14 @@ PROVISIONAL_NOTES = {
                          "last measured horizon as a FLOOR (metr_floor), not a "
                          "measurement; the last 3 months of ECI may still move as "
                          "benchmark runs accumulate"),
+    "cisa_kev": ("the month of the fetch is provisional (not over). Months before "
+                 f"{KEV_BACKLOG_END} are marked backlog: the catalogue opened by "
+                 "listing flaws exploited in earlier years"),
+    "cve_list": (f"last {CVE_CREDIT_LAG_MONTHS} months provisional: credits can be added "
+                 "to a record after it is published (declared, not yet measured). "
+                 "Separately, published volume roughly tripled in 2026 and the AI "
+                 "counts are a floor set by which CNAs fill the credits field; see "
+                 "docs/series.md"),
     "who_gho": ("the month of the fetch is provisional (not over). Separately, "
                 "bulletins per year fell from 154 in 2015 to 40 in 2025 as WHO "
                 "moved routine updates to situation reports; a fall in this "
@@ -1022,6 +1116,28 @@ def main() -> None:
                                     "ai_unintentional = Entity AI + Intent Unintentional, "
                                     "misuse = Entity Human + Intent Intentional; "
                                     "election_synthetic = word rule in election_rule")
+                elif sid == "cisa_kev":
+                    series = kev_monthly(obs, args.start, f.fetched_at[:7])
+                    doc = json.loads(f.text)
+                    extra = {"catalog_version": doc.get("catalogVersion"),
+                             "count": doc.get("count")}
+                    metric, unit = ("kev_exploited_monthly",
+                                    "CVEs added to CISA's Known Exploited Vulnerabilities "
+                                    "catalogue by month added; ransomware_known = CISA's "
+                                    "knownRansomwareCampaignUse flag")
+                elif sid == "cve_list":
+                    doc = json.loads(f.text)
+                    series = cve_monthly(obs, args.start, f.fetched_at[:7])
+                    extra = {"source": doc["source"], "records_read": doc["records_read"],
+                             "rule": doc["rule"], "kev": doc["kev"],
+                             "ai_records": (f"{len(doc['ai_rows'])} records, each with the "
+                                            "credits that matched: ai_rows in the "
+                                            "archived extract data/raw/YYYY-MM/cve_list.json.gz")}
+                    metric, unit = ("ai_found_vulnerabilities",
+                                    "CVE records by month published; named_ai / ai_program "
+                                    "= records whose credits match the word rule in rule "
+                                    "(a floor); kev_* = flaws CISA listed as exploited that "
+                                    "month, days from the CVE's publication")
                 elif sid == "who_gho":
                     doc = json.loads(f.text)
                     series = don_monthly(obs, args.start, f.fetched_at[:7])
