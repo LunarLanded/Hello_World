@@ -2015,6 +2015,96 @@ for it is pending. The band's "stalled" fits the BWC; for US oversight,
 "reversed" is closer. **Context for `biosecurity_governance`, not a
 sub-index.**
 
+## AI and cyber: flaws found with AI, flaws exploited, attacks reported
+
+Added 2026-12-17. **Context, not a sub-index.** Method v0.1 has no cyber
+indicator: the biological dial records AI uplift on pathogen tasks
+(`ai_bio_convergence`), and nothing records the same for attacks on
+computer systems. Adding one is a v0.2 decision; these three records are
+collected so that decision has evidence behind it. No dial reads them.
+
+**1. Flaws found with AI (`cve_list` → `ai_found_vulnerabilities.json`).**
+Every CVE record in the CVE Program's list (cvelistV5, CVE JSON 5), counted
+by month published, and those whose credits name an AI system, by the word
+rule in `data/reference/cve_ai_credit.yml`: `named_ai` when a model or
+product is named ("Claude Opus 5.5", "Google Big Sleep", "OpenAI Codex
+Security"), `ai_program` when an AI-driven research programme is named
+("AISLE Research", "ZAST.AI", "depthfirst").
+
+| Year | CVE records published | with any credit | AI-credited (named / programme) | share of credited |
+| ---- | ---------------------: | --------------: | ------------------------------: | ----------------: |
+| 2023 | 28,847 | 9,259 | 0 | 0% |
+| 2024 | 39,924 | 15,930 | 0 | 0% |
+| 2025 | 48,150 | 22,713 | 149 (17 / 132) | 0.7% |
+| 2026 to 17 Dec | 120,522 | 53,934 | 2,088 (743 / 1,345) | 3.9% |
+
+The first AI-credited record is March 2025 (XBOW). Monthly counts were in
+single digits until mid-2025, passed 100 in August 2026 and reached 527 in
+November 2026.
+
+Three things limit what this can say, and all three bias it low or make it
+jump:
+
+- **It is a floor.** Most records carry no credit, and a person who used AI
+  privately looks like any other person. Google's threat team's own example
+  of an AI-found flaw exploited in the wild, CVE-2026-1731 (found by
+  Hacktron AI), has no credit in its record and is not counted.
+- **The base tripled.** Published records went from 48,150 in 2025 to over
+  120,000 in 2026. Some of that is AI finding more; some is automated
+  numbering (the Linux kernel's CNA alone published 11,389 in 2026, counted
+  separately as `linux_kernel` so it can be set aside). Read the share of
+  credited records, not the count of all records.
+- **The rule was written after reading the credits.** Unlike the election
+  deepfake rule, this version was fitted to the 2025-26 strings it counts
+  (see the file's header). The next version must be fixed before it is run.
+
+**2. Flaws exploited (`cisa_kev` → `kev_exploited_monthly.json`, and the
+`kev_*` columns of the CVE series).** CISA's Known Exploited Vulnerabilities
+catalogue lists the flaws it has evidence attackers use. The catalogue
+opened in November 2021 by listing years of earlier exploitation at once,
+so months before 2022-07 are marked `backlog`. Joined to the CVE list, it
+gives the days from a flaw's publication to its listing:
+
+| Year listed | flaws listed | median days from publication | listed within 30 days |
+| ----------- | -----------: | ---------------------------: | --------------------: |
+| 2023 | 187 | 12 | 103 |
+| 2024 | 186 | 21.5 | 95 |
+| 2025 | 245 | 26 | 126 |
+| 2026 to 17 Dec | 366 | 12 | 220 |
+
+2026 lists half again as many flaws as 2025, and more of them within a
+month of publication. This is CISA's catalogue, not the world: it lists
+what affects US federal systems and what CISA can confirm, and its pace
+also moves with CISA's staffing and directives (its entries now cite a
+newer directive, BOD 26-04, with shorter deadlines). On its own it says nothing about AI.
+
+Where the two meet: **10 AI-credited flaws have since been listed as
+exploited**, the first in September 2025 and 8 in the twelve months to
+November 2026. Every one was found by a defender's tool or programme and
+exploited afterwards by someone else; the record does not say whether
+the attackers used AI.
+
+**3. Attacks reported (`data/events/ai_cyber_events.yml`).** A hand-kept
+record of real operations, not tests, that a model developer, threat team
+or government says used AI, each with the role AI played (`assisted`,
+`executed`, `autonomous`) and the actor as the reporter attributes it,
+beside published cyber evaluations. Seeded with 11 entries from
+Anthropic, Google's threat team and the UK AI Security Institute; OpenAI,
+Microsoft, CISA and NCSC are not yet read, so a month without an entry is
+not evidence of none. On the record so far, AI ran intrusion steps on
+victim systems from mid-2025 (APT28's PROMPTSTEAL; a criminal extortion
+crew), and the first operation its reporter called mostly AI-run was a
+Chinese state-sponsored campaign reported in November 2025 ("80-90% of the
+campaign"). These reports come from the vendors whose models were misused,
+and a count of them measures disclosure as much as attacks.
+
+**Not yet done:** the series have not been tested against the calibration
+anchors, and cannot be for most of them (no AI credit exists before 2025,
+no KEV before November 2021). The test that matters for v0.2 is whether
+the AI-credited share and the exploited-within-30-days count move together
+over the next year, and whether the share holds up once a second version of
+the word rule, fixed in advance, is run against the same records.
+
 ## What would make this a real trend line
 
 This section used to say that paging the point-in-time sources month by month

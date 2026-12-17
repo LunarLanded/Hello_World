@@ -45,6 +45,23 @@ sources:
   fr_presidential_docs: {status: public_domain, licence: US government work (Federal Register), checked: unconfirmed}
   congress_impeach:  {status: public_domain, licence: US government work (Congress.gov), checked: unconfirmed}
   congress_impeachment: {status: public_domain, licence: earlier name of congress_impeach, checked: unconfirmed}
+  cisa_kev:
+    status: public_domain
+    licence: US government work (CISA Known Exploited Vulnerabilities catalogue)
+    checked: unconfirmed
+    note: Confirm on cisa.gov that the catalogue carries no added terms.
+
+  # ---- AI and cyber -----------------------------------------------------------
+  cve_list:
+    status: open
+    licence: CVE Program Terms of Use (cve.org/Legal/TermsOfUse), from memory a no-charge licence to reproduce and distribute CVE records
+    checked: unconfirmed
+    note: >
+      cvelistV5's README says the records may be searched, downloaded and used
+      "per the CVE Program Terms of Use". The terms page did not render for an
+      automated read on 2026-12-17; read it, and its attribution wording, before
+      going public. The archive is an extract (counts and matched credit
+      strings), not whole records.
 
   # ---- open licences --------------------------------------------------------
   courtlistener:

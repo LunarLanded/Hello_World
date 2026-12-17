@@ -1,0 +1,11 @@
+{
+  "source_id": "cve_list",
+  "url": "https://github.com/CVEProject/cvelistV5/tree/3c86bb48dec1fea3196eaaf9c760b736eb3a5c09",
+  "status": 200,
+  "content_type": "application/json",
+  "fetched_at": "2026-12-17T08:09:29+00:00",
+  "sha256": "5dce45102202fc51c6a9b2ade0e90b55b05e0c7426991779ce2669376a6333ad",
+  "bytes": 360131,
+  "stored": "gzip; sha256 and bytes are of the uncompressed body",
+  "handler_version": "1"
+}

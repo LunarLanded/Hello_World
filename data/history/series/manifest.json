@@ -187,6 +187,22 @@
       "first": "2015",
       "last": "2026",
       "built_at": "2026-12-16T07:44:31+00:00"
+    },
+    "kev_exploited_monthly": {
+      "source_id": "cisa_kev",
+      "points": 62,
+      "provisional": 1,
+      "first": "2021-11",
+      "last": "2026-12",
+      "built_at": "2026-12-17T08:03:51+00:00"
+    },
+    "ai_found_vulnerabilities": {
+      "source_id": "cve_list",
+      "points": 144,
+      "provisional": 3,
+      "first": "2015-01",
+      "last": "2026-12",
+      "built_at": "2026-12-17T08:09:29+00:00"
     }
   },
   "not_backfillable": {

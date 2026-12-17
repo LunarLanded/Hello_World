@@ -2242,6 +2242,288 @@ def _aiid(f: Fetched) -> list[Observation]:
     return obs
 
 
+# ---- AI and cyber: exploited flaws (CISA KEV) and AI-found flaws (CVE) -----
+#
+# CONTEXT, NOT SCORED. Method v0.1 has no cyber indicator; these two feeds
+# are collected so a v0.2 can decide whether to add one, after the series
+# are tested on the months nobody chose (docs/series.md). The hand-kept
+# record of AI used in real attacks is data/events/ai_cyber_events.yml.
+#
+# CISA's Known Exploited Vulnerabilities catalogue: every flaw CISA has
+# evidence of attackers using, with the date it was listed. One JSON file
+# with the whole history. The catalogue opened in November 2021 by loading
+# a backlog, so 2021-22 additions are mostly old flaws listed late, not new
+# exploitation; see docs/series.md.
+KEV_URL = ("https://www.cisa.gov/sites/default/files/feeds/"
+           "known_exploited_vulnerabilities.json")
+KEV_FIELDS = {"cveID", "dateAdded", "knownRansomwareCampaignUse"}
+KEV_MAX_AGE_DAYS = 30    # CISA adds entries most weekdays
+KEV_MIN_ENTRIES = 1500   # 1,850 on 2026-12-16; it only grows
+
+
+def kev_entries(f: Fetched) -> list[dict]:
+    """The catalogue's entries, after checking its shape and freshness."""
+    assert_not_html(f, "JSON")
+    try:
+        doc = json.loads(f.text)
+        rows = doc["vulnerabilities"]
+    except (ValueError, KeyError, TypeError) as e:
+        raise SourceError("KEV feed is not the catalogue JSON") from e
+    if len(rows) != doc.get("count"):
+        raise SourceError(f"KEV says count {doc.get('count')} but lists {len(rows)}")
+    if len(rows) < KEV_MIN_ENTRIES:
+        raise SourceError(f"KEV lists only {len(rows)} entries — truncated?")
+    for r in rows:
+        if not KEV_FIELDS <= set(r):
+            raise SourceError(f"KEV entry missing {sorted(KEV_FIELDS - set(r))}: {r.get('cveID')}")
+        if not re.fullmatch(r"CVE-\d{4}-\d{4,}", r["cveID"]) or \
+                not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["dateAdded"]):
+            raise SourceError(f"KEV entry unreadable: {r['cveID']!r} {r['dateAdded']!r}")
+        if r["knownRansomwareCampaignUse"] not in ("Known", "Unknown"):
+            raise SourceError(f"{r['cveID']}: ransomware flag {r['knownRansomwareCampaignUse']!r}")
+    newest = max(date.fromisoformat(r["dateAdded"]) for r in rows)
+    if (datetime.now(timezone.utc).date() - newest).days > KEV_MAX_AGE_DAYS:
+        raise SourceError(f"newest KEV entry is {newest} — the catalogue has stalled")
+    return rows
+
+
+@handler("cisa_kev", dial="ai_shock", ext="json.gz", cadence="weekly", url=KEV_URL,
+         expect=("JSON catalogue whose count matches its entries, at least "
+                 f"{KEV_MIN_ENTRIES}, each with a CVE id, a date added and a ransomware "
+                 f"flag; newest entry within {KEV_MAX_AGE_DAYS} days"),
+         note=("CONTEXT, not scored: flaws CISA lists as exploited, by month listed, and "
+               "how many are known to be used in ransomware. Says nothing about AI on "
+               "its own; read beside cve_list. See docs/series.md."))
+def _cisa_kev(f: Fetched) -> list[Observation]:
+    by: dict[str, dict[str, int]] = {}
+    for r in kev_entries(f):
+        c = by.setdefault(r["dateAdded"][:7], {"kev_added": 0, "kev_ransomware_known": 0})
+        c["kev_added"] += 1
+        c["kev_ransomware_known"] += r["knownRansomwareCampaignUse"] == "Known"
+    return [Observation("cisa_kev", "ai_shock", k, v, "CVEs", m)
+            for m in sorted(by) for k, v in by[m].items()]
+
+
+# The CVE List (CVE Program, cvelistV5): every CVE record, in CVE JSON 5,
+# published daily as one baseline zip on GitHub (671 MB on 2026-12-17, a zip
+# holding cves.zip). Two things are read from it:
+#
+#   * which records credit an AI system as finder, by the fixed word rule in
+#     data/reference/cve_ai_credit.yml (named_ai = a model or product is
+#     named; ai_program = an AI-driven research programme is named). A FLOOR:
+#     most records carry no credit at all.
+#   * the publication date of every CVE in CISA's KEV catalogue, fetched in
+#     the same run, so the gap from publication to "known exploited" can be
+#     measured without a second source.
+#
+# Volumes are not comparable across 2026: published records went from 48,150
+# in 2025 to over 120,000 in 2026, and Google's threat team notes that
+# automated numbering for open-source projects alone (the Linux kernel CNA
+# assigned about 5,000 in January-August 2026) inflates the base. The kernel
+# CNA's records are counted separately so they can be set aside.
+#
+# EXTRACT, NOT RAW: the zip is far beyond GitHub's file limit, so the archive
+# keeps monthly counts, every AI-credited record with its matching credits,
+# and the KEV join, plus the zip's url, size and sha256 so the exact file can
+# be re-fetched and checked. Set CVELIST_DIR to a local checkout of cvelistV5
+# to read that instead of downloading (recorded in the extract).
+CVE_RELEASES = "https://api.github.com/repos/CVEProject/cvelistV5/releases/latest"
+CVE_ASSET = re.compile(r"^\d{4}-\d{2}-\d{2}_all_CVEs_at_midnight\.zip(\.zip)?$")
+CVE_RULE = ROOT / "data" / "reference" / "cve_ai_credit.yml"
+CVE_MIN_RECORDS = 400_000      # 448,943 files on 2026-12-17
+CVE_MAX_AGE_DAYS = 3           # the baseline is rebuilt every midnight
+CVE_KERNEL_CNA = "Linux"
+CVE_EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+
+
+def cve_ai_rule():
+    """Return (version, classify). classify takes a list of credit values and
+    returns ('named_ai' | 'ai_program' | None, the values that matched)."""
+    import yaml  # ingest otherwise runs on the standard library alone
+    spec = yaml.safe_load(CVE_RULE.read_text())
+    named, program = _term_pattern(spec["named_ai"]), _term_pattern(spec["ai_program"])
+    whole = {v.lower() for v in spec.get("named_ai_whole_value") or []}
+
+    def classify(values: list[str]) -> tuple[str | None, list[str]]:
+        hit = [v for v in values if v.strip().lower() in whole or named.search(v)]
+        if hit:
+            return "named_ai", hit
+        hit = [v for v in values if program.search(v)]
+        return ("ai_program", hit) if hit else (None, [])
+    return str(spec["version"]), classify
+
+
+def _cve_records(z: zipfile.ZipFile):
+    for info in z.infolist():
+        name = info.filename.rsplit("/", 1)[-1]
+        if name.startswith("CVE-") and name.endswith(".json"):
+            yield info.filename, z.read(info)
+
+
+def _cve_local(root: Path):
+    for p in root.rglob("CVE-*.json"):
+        yield str(p.relative_to(root)), p.read_bytes()
+
+
+def cve_extract(source_id: str, url: str = CVE_RELEASES) -> Fetched:
+    """Read every CVE record once and return the extract (see above)."""
+    import tempfile
+    version, classify = cve_ai_rule()
+    kev_f = fetch(source_id, KEV_URL)
+    kev = {r["cveID"]: r["dateAdded"] for r in kev_entries(kev_f)}
+
+    local = os.environ.get("CVELIST_DIR")
+    tmp = None
+    if local:
+        root = Path(local)
+        if not (root / "cves").is_dir():
+            raise SourceError(f"CVELIST_DIR={local} has no cves/ folder")
+        records = _cve_local(root / "cves")
+        head = root / ".git" / "HEAD"
+        commit = None
+        try:   # a checkout's commit identifies the exact records read
+            import subprocess
+            commit = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                                    capture_output=True, text=True, check=True).stdout.strip()
+        except Exception:
+            commit = head.read_text().strip() if head.exists() else None
+        origin = {"local_checkout_commit": commit,
+                  "url": f"https://github.com/CVEProject/cvelistV5/tree/{commit}" if commit else None,
+                  "note": "read from a local cvelistV5 checkout (CVELIST_DIR), not the "
+                          "release zip; the commit identifies the records read"}
+    else:
+        rel = fetch(source_id, url, headers={"Accept": "application/vnd.github+json"})
+        assert_not_html(rel, "JSON")
+        try:
+            rdoc = json.loads(rel.text)
+            asset = next(a for a in rdoc["assets"] if CVE_ASSET.match(a["name"]))
+        except (ValueError, KeyError, StopIteration) as e:
+            raise SourceError("cvelistV5 latest release has no all_CVEs_at_midnight zip") from e
+        stamp = date.fromisoformat(asset["name"][:10])
+        if (datetime.now(timezone.utc).date() - stamp).days > CVE_MAX_AGE_DAYS:
+            raise SourceError(f"newest baseline zip is {stamp} — releases have stopped")
+        zurl = asset["browser_download_url"]
+        tmp = tempfile.TemporaryDirectory()
+        outer = Path(tmp.name) / "outer.zip"
+        h, size = hashlib.sha256(), 0
+        try:
+            req = urllib.request.Request(zurl, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=600) as resp, outer.open("wb") as out:
+                while chunk := resp.read(1 << 20):
+                    h.update(chunk)
+                    size += len(chunk)
+                    out.write(chunk)
+        except Exception as e:
+            raise SourceError(f"baseline zip download failed after {size} bytes: {e}") from e
+        if size != asset.get("size"):
+            raise SourceError(f"baseline zip is {size} bytes, the release says {asset.get('size')}")
+        try:
+            z = zipfile.ZipFile(outer)
+            inner = [n for n in z.namelist() if n.endswith(".zip")]
+            if inner:   # the .zip.zip holds cves.zip
+                z.extract(inner[0], tmp.name)
+                z = zipfile.ZipFile(Path(tmp.name) / inner[0])
+        except zipfile.BadZipFile as e:
+            raise SourceError(f"baseline zip unreadable: {e}") from e
+        records = _cve_records(z)
+        origin = {"release": rdoc.get("tag_name"), "asset": asset["name"], "url": zurl,
+                  "bytes": size, "sha256": h.hexdigest(), "inner": inner[:1]}
+
+    zero = {"published": 0, "linux_kernel": 0, "with_credit": 0,
+            "named_ai": 0, "ai_program": 0}
+    months: dict[str, dict[str, int]] = {}
+    ai_rows, kev_rows, seen, rejected = [], [], 0, 0
+    try:
+        for name, raw in records:
+            try:
+                d = json.loads(raw)
+                meta = d["cveMetadata"]
+            except (ValueError, KeyError) as e:
+                raise SourceError(f"{name}: not a CVE JSON 5 record") from e
+            seen += 1
+            if meta.get("state") == "REJECTED":
+                rejected += 1
+                continue
+            if meta.get("state") != "PUBLISHED":
+                raise SourceError(f"{name}: state {meta.get('state')!r}")
+            cid, pub = meta["cveId"], (meta.get("datePublished") or "")[:10]
+            if cid in kev:
+                kev_rows.append([cid, pub or None, kev[cid]])
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", pub):
+                continue   # a few old records have no publication date
+            cna = (d.get("containers") or {}).get("cna") or {}
+            credits = [str(c.get("value") or "") for c in cna.get("credits") or []]
+            c = months.setdefault(pub[:7], dict(zero))
+            c["published"] += 1
+            c["linux_kernel"] += meta.get("assignerShortName") == CVE_KERNEL_CNA
+            c["with_credit"] += bool(credits)
+            tier, hit = classify(credits)
+            if tier:
+                c[tier] += 1
+                # Credits carry researchers' email addresses; the archive keeps
+                # who was credited, never how to reach them.
+                hit = [CVE_EMAIL.sub("<email>", v) for v in hit]
+                ai_rows.append([cid, pub, meta.get("assignerShortName"), tier, hit])
+    finally:
+        if tmp:
+            tmp.cleanup()
+    if seen < CVE_MIN_RECORDS:
+        raise SourceError(f"only {seen} CVE records read — the zip is incomplete")
+    missing = sorted(set(kev) - {r[0] for r in kev_rows})
+    body = json.dumps({
+        "_assembled_by": "tools/ingest.py",
+        "_note": ("EXTRACT, NOT RAW: monthly counts by publication month, every "
+                  "AI-credited record with the credits that matched, and the "
+                  "publication date of every KEV entry. The source's url, size and "
+                  "sha256 are recorded so the exact file can be re-fetched and checked."),
+        "source": origin,
+        "records_read": seen, "rejected": rejected,
+        "rule": {"file": "data/reference/cve_ai_credit.yml", "version": version},
+        "kev": {"url": KEV_URL, "sha256": kev_f.sha256,
+                "catalog_version": json.loads(kev_f.text).get("catalogVersion"),
+                "not_in_cve_list": missing},
+        "months": dict(sorted(months.items())),
+        "ai_columns": ["cve", "published", "assigner", "tier", "matched_credits"],
+        "ai_rows": sorted(ai_rows),
+        "kev_columns": ["cve", "published", "kev_added"],
+        "kev_rows": sorted(kev_rows)}).encode()
+    return Fetched(source_id=source_id, url=origin.get("url") or url, status=200,
+                   content_type="application/json", body=body,
+                   fetched_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                   sha256=hashlib.sha256(body).hexdigest())
+
+
+def _cve_fetch(source_id: str, url: str) -> Fetched:
+    return cve_extract(source_id, url)
+
+
+@handler("cve_list", dial="ai_shock", ext="json.gz", cadence="monthly",
+         url=CVE_RELEASES, fetcher=_cve_fetch,
+         expect=(f"newest baseline zip within {CVE_MAX_AGE_DAYS} days and its full "
+                 f"size; at least {CVE_MIN_RECORDS:,} CVE JSON 5 records, each "
+                 "PUBLISHED or REJECTED"),
+         note=("CONTEXT, not scored: CVE records published per month, those crediting "
+               "an AI finder by the word rule in data/reference/cve_ai_credit.yml (a "
+               "floor), and days from publication to CISA's exploited list. See "
+               "docs/series.md."))
+def _cve_list(f: Fetched) -> list[Observation]:
+    doc = json.loads(f.text)
+    if not doc.get("months"):
+        raise SourceError("no months in the CVE extract")
+    obs = [Observation("cve_list", "ai_shock", k, v, "CVE records", m)
+           for m, row in doc["months"].items() for k, v in row.items()]
+    ai = {r[0] for r in doc["ai_rows"]}
+    for cid, pub, added in doc["kev_rows"]:
+        if cid in ai:   # an AI-credited flaw that CISA later listed as exploited
+            obs.append(Observation("cve_list", "ai_shock", "kev_ai_credited", 1,
+                                   "CVE records", added[:7], notes=cid))
+        if pub:
+            lag = (date.fromisoformat(added) - date.fromisoformat(pub)).days
+            obs.append(Observation("cve_list", "ai_shock", "kev_days_after_publication",
+                                   lag, "days", added[:7], notes=cid))
+    return obs
+
+
 # ---- Nuclear warhead inventories (FAS, via Our World in Data) -------------
 #
 # The rubric's warhead_inventory: the Federation of American Scientists'
