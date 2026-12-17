@@ -16,7 +16,7 @@ has found a bug too.
 
 | | |
 | - | - |
-| Month under review | **2026-11** (headline 63.5, `draft: true`) |
+| Month under review | **2026-11** (headline 63.9, `draft: true`) |
 | Readers | none recruited yet |
 | Standing critic (plan §9) | none named yet |
 | Started | 2026-11-28 |

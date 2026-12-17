@@ -17,6 +17,14 @@
 # dial's rationale opens with a NOVEMBER CHECK saying what was looked at.
 # The rest of each rationale is the 2026-09 text, kept as the reasoning the
 # score still rests on.
+#
+# RE-POSITIONED 2026-12-16 with November's own data. Scored on 2026-11-20,
+# this reading could only use data through October. The December refresh
+# brought GISTEMP and Epoch through November, so the two data-positioned dials
+# were moved to the November figures: climate 69.3 to 70.9 (GISTEMP through
+# 2026-11) and ai_shock 51.0 to 51.6 (Epoch through 2026-11, concentration up).
+# Bands, confidence and the four judgement dials are unchanged; no news after
+# 2026-11-20 was used. Each changed rationale says so in a DECEMBER UPDATE line.
 # ---------------------------------------------------------------------------
 month: "2026-11"
 method_version: "0.1"
@@ -81,7 +89,7 @@ dials:
       - "Israel/US strikes on Iran from 2026-02-28 targeting nuclear infrastructure; conditional ceasefire 8 April, 14-point MOU 17 June, violations traded since — https://en.wikipedia.org/wiki/2026_Iran_war"
 
   climate:
-    score: 69.3
+    score: 70.9
     band: [60, 79]
     confidence: medium
     rationale: >
@@ -126,7 +134,15 @@ dials:
       close 2026-11-20 with its draft cover decision of 19 November dropping
       any direct reference to fossil fuels; the final text was not available
       when this was scored, and either outcome leaves condition (1) holding.
+
+      DECEMBER UPDATE (2026-12-16): re-positioned with November's own data.
+      NASA's November figure (1.72C, the warmest month of 2026) lifts the
+      12-month trailing anomaly to 1.2875C through 2026-11, four months rising:
+      1.181C, 1.203C, 1.216C, 1.245C, 1.288C from July. The same declared
+      endpoints give 70.9, up from 69.3 on data through October. The
+      climate_score() cross-check returns 70.7. Band and conditions unchanged.
     evidence:
+      - "DECEMBER UPDATE: GISTEMP 12-month trailing anomaly 1.2875C through 2026-11; November monthly anomaly 1.72C — data/history/series/temperature_anomaly_12mo.json, archived data/raw/2026-12/gistemp.csv"
       - "GISTEMP 12-month trailing anomaly 1.245C through 2026-10 (1.208C through 2026-08 in the 2026-09 reading) — data/history/series/temperature_anomaly_12mo.json, archived data/raw/2026-11/gistemp.csv"
       - "NOVEMBER: COP31 revised draft of 19 November keeps an electrification goal but drops fossil fuel references; not adopted when scored — https://www.climatechangenews.com/2026/11/19/cop31-antalya-turkiye-australia-ministers-agremeent-fossil-fuels-electrification/"
       - "US formally withdrew from the Paris Agreement 2026-01-27 and initiated UNFCCC withdrawal 2026-01-07, the first state to do so — https://practicalaction.org/learning/cop/cop31/"
@@ -283,7 +299,7 @@ dials:
       - "WHO Pandemic Agreement adopted May 2025 but not yet in force; PABS annex negotiations extended March and July 2026; needs 60 ratifications — https://www.who.int/news/item/20-07-2026-who-member-states-continue-negotiations-on-the-pathogen-access-and-benefit-sharing-annex"
 
   ai_shock:
-    score: 51.0
+    score: 51.6
     band: [40, 59]
     confidence: low
     rationale: >
@@ -330,7 +346,18 @@ dials:
       Labour, for context: US postings in the sectors most exposed to AI
       stood at 79.8 of the least exposed in October 2026, 80.0 in September;
       flat.
+
+      DECEMBER UPDATE (2026-12-16): re-positioned with November's own data.
+      The 2026-11 point is now the last full month. No new frontier run was
+      catalogued, so compute stays at 9.4e26 FLOP, but the activity
+      Herfindahl index rose to 0.0934 (about 11 effective actors), and the
+      same ai_score() mapping gives 51.6, up from 51.0. Still far from the
+      four-or-fewer actors band 60-79 requires; band and low confidence
+      unchanged. Labour: the postings gap was 78.0 in November (the refreshed
+      Indeed file puts September and October at 78.4 and 78.2); still flat.
     evidence:
+      - "DECEMBER UPDATE: frontier training compute 9.4e26 FLOP, activity Herfindahl 0.0934 (~11 effective actors), 2026-11 point flagged provisional — data/history/series/frontier_compute.json, archived data/raw/2026-12/epoch_models.csv"
+      - "DECEMBER UPDATE: postings gap 78.4 / 78.2 / 78.0 for September-November 2026 in the refreshed file — data/history/series/ai_exposed_postings.json, archived data/raw/2026-12/indeed_postings.csv.gz"
       - "Frontier training compute 9.4e26 FLOP (GPT-6 Astra, OpenAI, 2026-09-03), activity Herfindahl 0.0864 (~12 effective actors), 2026-10 point flagged provisional — data/history/series/frontier_compute.json, archived data/raw/2026-11/epoch_models.csv"
       - "NOVEMBER: postings gap (exposed / least exposed x 100) 80.0 in September, 79.8 in October 2026 — data/history/series/ai_exposed_postings.json, archived data/raw/2026-11/indeed_postings.csv.gz"
       - "EU AI Act in force; general-purpose models with systemic risk carry binding evaluation, mitigation and incident-reporting duties — https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
