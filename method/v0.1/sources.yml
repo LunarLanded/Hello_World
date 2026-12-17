@@ -356,6 +356,19 @@ indicators:
       2026-01-22: no US case appears after 2025-02, and a falling count since
       cannot distinguish less virus from less reporting. Last 3 months
       provisional by declared judgement; the reporting lag is not yet measured.
+    h5n1_series_stalled: >
+      FOUND 2026-12-17: the OWID file stopped at 2026-07 because its upstream
+      stopped, not OWID. OWID's indicator metadata (904798) names its origin
+      as CDC's "Global Human Cases with Avian Influenza A(H5N1)" chart, not WHO
+      directly; CDC's data file was last modified 2026-07-20 and OWID last
+      pulled 2026-07-27. WHO's own count continues. New handler who_wpro_h5n1
+      reads WHO's global running total (cumulative cases, deaths, countries,
+      with WHO's cut-off date) from the WHO Western Pacific weekly Avian
+      Influenza Update PDF. It is a different count from OWID's (cases enter
+      when WHO re-issues its table, every one to two months, not by month of
+      onset); over 2025-02..2026-12 WHO's total ran 1 to 12 below OWID's at
+      the same month. The two are never spliced. Still NOT A DIAL INPUT, for
+      every reason given above.
     don_series: >
       HISTORY, added 2026-10-05: the who_gho handler now pages every DON
       bulletin since 2015-01-01 (965 on 2026-10-05; $top is capped at 100, and

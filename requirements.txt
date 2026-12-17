@@ -2,3 +2,4 @@
 PyYAML>=6,<7
 xlrd>=2,<3            # tools/ingest.py gpr handler: the index ships only as legacy .xls
 rdata>=1.1,<2         # tools/ingest.py vdem handler: V-Dem ships only as an R data file (pulls in numpy, pandas, xarray)
+pypdf>=6,<8           # tools/ingest.py who_wpro_h5n1 handler: WHO's weekly update ships only as PDF

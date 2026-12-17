@@ -85,9 +85,13 @@ A few data feeds are worth knowing about:
 - **Global Trade Alert** is used for one indicator, but its licence is for
   internal use only. None of its data is in this repository, and no reading
   built on it can be published without its permission.
-- **H5N1 human cases** (Our World in Data) stopped updating after July 2026,
-  so the handler now fails on purpose rather than serve a stale figure. Its
-  history up to July is kept.
+- **H5N1 human cases** (Our World in Data) stopped updating after July 2026.
+  The stall is upstream: Our World in Data copies the figures from a US CDC
+  chart, and CDC stopped updating it in July, six months after the US left
+  WHO. WHO itself still publishes, so a new feed (`who_wpro_h5n1`) now reads
+  WHO's running total from its weekly bird flu update. The old feed still
+  fails on purpose, and its history up to July is kept; the two count
+  differently and are not joined.
 - **UCDP** (conflict data) now reads public file downloads and works, but does
   not yet feed a dial.
 

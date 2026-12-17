@@ -656,6 +656,32 @@ measure the real lag.
 Kept as a context series for `pandemic_potential_outbreaks`, beside the WHO
 Disease Outbreak News feed. Not wired into the dial.
 
+**The file stopped at 2026-07, and the cause is upstream.** Traced on
+2026-12-17: Our World in Data takes this series from a US CDC chart, not from
+WHO directly, and CDC stopped updating that chart's data in July 2026 (its data
+file was last modified on 2026-07-20; OWID last pulled on 2026-07-27). WHO
+itself kept publishing. A new handler, `who_wpro_h5n1`, reads WHO's own running
+total from the WHO Western Pacific weekly avian influenza update: cumulative
+cases, deaths and countries since 2003, with WHO's cut-off date.
+
+It is a different count, so the two are not joined into one line. OWID files a
+case under the month it began; WHO's total only moves when WHO re-issues its
+table, every one to two months. Over fifteen monthly updates from 2025-02 to
+2026-12, WHO's total ran between 1 and 12 cases below OWID's for the same month,
+the gap closing as WHO caught up:
+
+| WHO cut-off | WHO total since 2003 | OWID total to that month |
+| ----------- | -------------------: | -----------------------: |
+| 2024-12-12 | 954 | 966 |
+| 2025-07-01 | 985 | 993 |
+| 2026-01-22 | 993 | 998 |
+| 2026-07-07 | 1,000 | 1,006 |
+| 2026-10-07 | 1,005 | 1,006 |
+| 2026-11-18 | 1,009 | — (OWID stalled) |
+
+Monthly new cases on WHO's count are the change between successive monthly
+archives, starting with 2026-12. It is still not a dial input.
+
 ## WHO outbreak bulletins: what WHO chose to publish here
 
 `disease_outbreak_bulletins.json` counts WHO's Disease Outbreak News

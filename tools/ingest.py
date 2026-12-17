@@ -920,6 +920,21 @@ def _vdem(f: Fetched) -> list[Observation]:
 #
 # It also cannot see what the biological dial actually turns on: sustained
 # human-to-human transmission. It is one pathogen's spillover count.
+#
+# STALLED AT 2026-07, AND THE STALL IS UPSTREAM OF OWID. Traced 2026-12-17:
+# OWID's indicator metadata (api.ourworldindata.org/v1/indicators/904798)
+# says it last pulled on 2026-07-27, and its origin is not WHO directly but
+# CDC's chart "Global Human Cases with Avian Influenza A(H5N1), 1997-2026"
+# (cdc.gov/bird-flu/php/surveillance/chart-epi-curve-ah5n1.html), whose data
+# file, past-reported-global-cases_2.json, was last modified 2026-07-20. The
+# page still says "updated biweekly on Fridays" and is dated 2026-07-13. So
+# the chain is WHO -> CDC -> OWID, and CDC stopped republishing in July — six
+# months after the US left WHO. WHO's own figures carry on: see who_wpro_h5n1
+# below, which now carries the series forward. This handler is kept, and
+# still fails on purpose, so that it starts working again if CDC resumes.
+#
+# The licence is WHO's, CC BY-NC-SA 3.0 IGO per OWID's origin record, not
+# OWID's usual CC BY 4.0 (data/reference/redistribution.yml).
 H5N1_URL = "https://ourworldindata.org/grapher/h5n1-flu-reported-cases.csv"
 H5N1_COLUMN = "Human cases with highly pathogenic avian influenza A/H5N1 (monthly)"
 H5N1_REGIONS = ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"]
@@ -971,6 +986,116 @@ def _owid_h5n1(f: Fetched) -> list[Observation]:
                 obs.append(Observation("owid_h5n1", "biological", "h5n1_cases_country",
                                        n, "human cases", m, notes=country))
     return obs
+
+
+# ---- H5N1 human cases: WHO's own running total ---------------------------
+#
+# Replaces owid_h5n1 going forward (that file stalled at 2026-07 because CDC,
+# its upstream, stopped updating; see above). WHO's Western Pacific office
+# publishes an Avian Influenza Weekly Update every Friday, and each one
+# restates WHO's GLOBAL tally in one fixed sentence:
+#
+#   "Globally, from 1 January 2003 to 18 November 2026, 1 009 cases of human
+#    infection with avian influenza A(H5N1) virus were reported from 25
+#    countries. Of these 1 009 cases, 480 were fatal (CFR of 47.6%)."
+#
+# The handler takes that sentence: cumulative cases, deaths, countries, and
+# the cut-off date WHO gives. Monthly new cases are the difference between
+# successive monthly archives.
+#
+# NOT THE SAME COUNT AS owid_h5n1, so the two must never be spliced. OWID/CDC
+# assign a case to its month of onset and add cases as soon as they are
+# known; WHO's tally moves only when WHO HQ re-issues its cumulative table,
+# which happens every one to two months (the cut-off date can stand still for
+# eight weeks), and lags publication by three to eight weeks. Checked against
+# OWID on 2026-12-17 over 15 monthly updates (2025-02 to 2026-12): WHO's
+# total sat 1 to 12 cases BELOW OWID's at the same month, the gap narrowing
+# from 12 (2024-12) to 1 (2026-10) as WHO caught up. Both moved together.
+#
+# The update's own number and date are in the index page's links; the PDF's
+# link (with a version query) is on the publication's page. Three requests,
+# each checked: the index must list at least one update, the page must carry
+# exactly one cdn.who.int ai_YYYYMMDD.pdf, and the body must be a PDF.
+WPRO_AI_INDEX = "https://www.who.int/westernpacific/emergencies/surveillance/avian-influenza"
+WPRO_AI_ITEM = "https://www.who.int/westernpacific/publications/m/item/"
+WPRO_AI_SLUG = re.compile(r"avian-influenza-weekly-update---(\d+)--(\d{1,2})-([a-z]+)-(\d{4})")
+WPRO_AI_PDF = re.compile(r"https://cdn\.who\.int/media/docs/default-source/wpro---documents/"
+                         r"emergency/surveillance/avian-influenza/ai_\d{8}\.pdf")
+WPRO_H5N1_SENTENCE = re.compile(
+    r"Globally, from 1 January 2003 to (\d{1,2} [A-Z][a-z]+ \d{4}) ?, ([\d ]+?) cases of human "
+    r"infection with avian influenza A\(H5N1\) virus were reported from (\d+) countries\. "
+    r"Of these ([\d ]+?) cases, ([\d ]+?) were fatal")
+WPRO_H5N1_FLOOR = 1009          # WHO's total to 2026-11-18; a running total cannot fall
+WPRO_H5N1_MAX_LAG_DAYS = 120    # cut-off can stand still ~8 weeks and lags ~8 more
+
+
+def _wpro_ai_fetch(source_id: str, url: str) -> Fetched:
+    """Index page -> newest weekly update's page -> that update's PDF."""
+    idx = fetch(source_id, url)
+    slugs = {int(m.group(1)): m.group(0) for m in WPRO_AI_SLUG.finditer(idx.text)}
+    if not slugs:
+        raise SourceError("index page lists no Avian Influenza Weekly Update")
+    newest = slugs[max(slugs)]
+    page = fetch(source_id, WPRO_AI_ITEM + newest)
+    pdfs = sorted(set(WPRO_AI_PDF.findall(page.text)))
+    if len(pdfs) != 1:
+        raise SourceError(f"{newest}: expected one update PDF on its page, found {pdfs}")
+    return fetch(source_id, pdfs[0])
+
+
+@handler("who_wpro_h5n1", dial="biological", ext="pdf", cadence="weekly",
+         url=WPRO_AI_INDEX, fetcher=_wpro_ai_fetch,
+         expect=("the newest WPRO Avian Influenza Weekly Update as a PDF, holding WHO's "
+                 "global H5N1 sentence once; total not below the last known; cut-off "
+                 f"within {WPRO_H5N1_MAX_LAG_DAYS} days"),
+         note=("WHO's own cumulative H5N1 tally; carries the series on after owid_h5n1 "
+               "stalled. A different count from OWID's — never splice the two."))
+def _who_wpro_h5n1(f: Fetched) -> list[Observation]:
+    assert_not_html(f, "PDF")
+    if not f.body.startswith(b"%PDF"):
+        raise SourceError(f"not a PDF (first bytes {f.body[:8]!r})")
+    try:
+        import pypdf  # only this handler needs it
+    except ImportError as e:
+        raise SourceError("pypdf not installed — pip install -r requirements.txt") from e
+    try:
+        reader = pypdf.PdfReader(io.BytesIO(f.body))
+        text = " ".join(pg.extract_text() or "" for pg in reader.pages)
+    except Exception as e:  # pypdf raises a zoo of types on a damaged file
+        raise SourceError(f"PDF could not be read: {e}") from e
+    text = re.sub(r"\s+", " ", text)
+    found = WPRO_H5N1_SENTENCE.findall(text)
+    if len({m for m in found}) != 1:
+        raise SourceError(f"expected WHO's global H5N1 sentence once, found {len(found)} — "
+                          "the update's wording has changed")
+    cutoff_s, cases_s, countries_s, again_s, deaths_s = found[0]
+    num = lambda x: int(x.replace(" ", ""))
+    cases, countries, deaths = num(cases_s), int(countries_s), num(deaths_s)
+    if num(again_s) != cases:
+        raise SourceError(f"sentence disagrees with itself: {cases} then {num(again_s)} cases")
+    try:
+        cutoff = datetime.strptime(cutoff_s, "%d %B %Y").date()
+    except ValueError as e:
+        raise SourceError(f"unreadable cut-off date {cutoff_s!r}") from e
+    if cases < WPRO_H5N1_FLOOR:
+        raise SourceError(f"global total {cases} is below {WPRO_H5N1_FLOOR}, WHO's total "
+                          "to 2026-11-18 — a running total cannot fall")
+    if not (0 <= deaths <= cases) or not (20 <= countries <= 60):
+        raise SourceError(f"implausible: {cases} cases, {deaths} deaths, {countries} countries")
+    lag = (datetime.now(timezone.utc).date() - cutoff).days
+    if lag > WPRO_H5N1_MAX_LAG_DAYS:
+        raise SourceError(f"WHO's cut-off is {cutoff} ({lag} days ago) — stalled")
+
+    as_of = cutoff.isoformat()
+    note = f"WHO global tally 2003-01-01..{as_of}, via WPRO weekly update"
+    return [
+        Observation("who_wpro_h5n1", "biological", "h5n1_cumulative_cases", cases,
+                    "human cases since 2003", as_of, notes=note),
+        Observation("who_wpro_h5n1", "biological", "h5n1_cumulative_deaths", deaths,
+                    "deaths since 2003", as_of, notes=note),
+        Observation("who_wpro_h5n1", "biological", "h5n1_countries_ever", countries,
+                    "countries with >=1 case since 2003", as_of, notes=note),
+    ]
 
 
 # ---- WHO FluNet: who is still testing ------------------------------------
