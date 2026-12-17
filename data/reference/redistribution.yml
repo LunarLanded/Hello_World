@@ -57,7 +57,12 @@ sources:
     licence: derived from CourtListener (see courtlistener)
     checked: unconfirmed
   owid_co2:          {status: open, licence: CC BY 4.0 (Our World in Data), checked: unconfirmed}
-  owid_h5n1:         {status: open, licence: CC BY 4.0 (Our World in Data, data from WHO), checked: unconfirmed}
+  owid_h5n1:
+    status: open
+    licence: CC BY-NC-SA 3.0 IGO (WHO's terms, carried through CDC and Our World in Data)
+    checked: "2026-12-17, OWID indicator metadata 904798 (origin licence field)"
+    note: Previously listed as CC BY 4.0; OWID's own record gives WHO's non-commercial licence.
+  who_wpro_h5n1:     {status: open, licence: "WHO terms, typically CC BY-NC-SA 3.0 IGO (non-commercial)", checked: unconfirmed}
   fas_warheads:
     status: open
     licence: CC BY 4.0 via Our World in Data

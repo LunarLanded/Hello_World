@@ -83,10 +83,10 @@ changed at a redesign, **did not hold**: both are current.
 
 ## What is actually running
 
-`tools/ingest.py` registers **twenty-nine handlers**: the seven verified open
+`tools/ingest.py` registers **thirty handlers**: the seven verified open
 endpoints above, Census BTOS, the UN Security Council veto and voting datasets,
 the two UCDP file downloads, the Geopolitical Risk and Trade Policy Uncertainty
-indices, OWID's H5N1 case counts, WHO FluNet, WHO's IHR self-assessments, V-Dem's democracy indices, FAS's warhead estimates (via Our World in Data), Epoch's benchmarking hub, the
+indices, OWID's H5N1 case counts and WHO's own H5N1 running total, WHO FluNet, WHO's IHR self-assessments, V-Dem's democracy indices, FAS's warhead estimates (via Our World in Data), Epoch's benchmarking hub, the
 Anthropic Economic Index, Indeed Hiring Lab's job postings, the AI Incident
 Database, and six key-gated sources (BLS, ACLED, Global Trade
 Alert, Congress.gov impeachment resolutions, and two from the WTO Timeseries
@@ -108,17 +108,19 @@ against.
 `indeed_postings` archives its 12 MB file gzipped, with the SHA-256 of the file
 as downloaded.
 
-**Twenty-seven of the twenty-nine return observations.** The unkeyed handlers do,
+**Twenty-seven of the thirty return observations.** The unkeyed handlers do,
 `bls_labour` joined them on 2026-09-13, the two UCDP handlers,
 `unsc_votes`, `gpr`, `owid_h5n1` and `who_flunet` on 2026-09-23,
 `epoch_benchmarks`, `anthropic_aei` and `tpu` on 2026-09-24, and
 `congress_impeach` on 2026-10-02, and `indeed_postings` and `aiid` on 2026-10-04, and `wto_imports`, `wto_tariffs`, `who_spar`, `vdem` and
-`fas_warheads` on 2026-10-05.
-The two that do not:
+`fas_warheads` on 2026-10-05, and `who_wpro_h5n1` on 2026-12-17.
+`owid_h5n1` returned observations until its file stopped moving.
+The three that do not:
 
 | Handler | State | Why |
 | ------- | ----- | --- |
 | `gta` | **key works, history complete (2021-01 to 2026-04); monthly pull fails visibly** | Global Trade Alert API. The account counts every record returned against 1,000 a day, so most history months were counted with one-record probes and six spot-check months downloaded whole, all agreeing; fails the anchor test (`docs/series.md`); and the key sees nothing announced after 2026-04-13 (re-checked 2026-10-10) although GTA's own site lists measures from October 2026, so the cut-off is in what the key is served, not in GTA's publishing. The 3-month monthly window comes back empty and is recorded as a failure, not as zero. Internal Use licence — see `trade_regime` in `sources.yml`. |
+| `owid_h5n1` | **fails on purpose: file stalled at 2026-07** | Traced 2026-12-17: OWID takes this series not from WHO but from a CDC chart, and CDC stopped updating that chart's data in July 2026 (data file last modified 2026-07-20; OWID last pulled 2026-07-27). WHO's own count carries on, so `who_wpro_h5n1` now carries the series forward. Kept, failing, so it recovers by itself if CDC resumes. |
 | `acled_conflict` | **blocked, and will stay blocked** | Mints a valid token, then 403s at every read: the API is a membership-tier feature this account's Open tier does not include. An access request, not a bug. |
 
 `ucdp_ged` and `ucdp_prio` used to be listed here as never run for want of a
